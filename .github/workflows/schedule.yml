@@ -1,0 +1,37 @@
+name: Schedule posts in Buffer
+
+on:
+  schedule:
+    - cron: "17 12 * * *"   # every day ~12:17 UTC (GitHub may run it a little late)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schedule next videos
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 schedule.py
+      - name: Save schedule state
+        if: always()
+        run: |
+          git config user.name "neyen-autopost"
+          git config user.email "neyen-autopost@users.noreply.github.com"
+          git add state.json || true
+          git diff --cached --quiet || (git commit -m "Update schedule state" && git push)

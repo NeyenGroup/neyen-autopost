@@ -1,0 +1,202 @@
+"""
+NEYEN GROUP auto-poster: keeps the next N days of videos scheduled in Buffer (Instagram Reels, TikTok, YouTube Shorts).
+
+Runs daily from GitHub Actions (.github/workflows/schedule.yml). Standard library only.
+
+  BUFFER_API_KEY   Buffer personal API key (GitHub secret; never commit it)
+  MEDIA_BASE_URL   public base URL of the media/ folder, e.g. https://<user>.github.io/neyen-autopost
+  DRY_RUN=1        print what would be scheduled, call nothing
+
+Each run: picks the next unscheduled videos from queue.json, one per day at settings.post_time_utc, until the schedule
+reaches today + settings.lookahead_days, creates one Buffer post per channel, and records the result in state.json.
+A channel that fails is retried on the next run (if its date is still in the future).
+"""
+import datetime as dt
+import json
+import os
+import struct
+import sys
+import urllib.error
+import urllib.request
+
+API = "https://api.buffer.com"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SERVICES = ("instagram", "tiktok", "youtube")
+COVER_TAIL_MS = 600  # each post video ends on its cover for 0.6 s
+
+
+def load(name, default):
+    p = os.path.join(ROOT, name)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
+
+
+def save(name, data):
+    with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def mp4_duration_ms(path):
+    """Read the duration from the mp4 'mvhd' box (no ffprobe needed)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    i = data.find(b"mvhd")
+    if i < 0:
+        raise ValueError(f"no mvhd box in {path}")
+    version = data[i + 4]
+    if version == 1:
+        timescale, duration = struct.unpack(">IQ", data[i + 24 : i + 36])
+    else:
+        timescale, duration = struct.unpack(">II", data[i + 16 : i + 24])
+    return int(duration * 1000 / timescale)
+
+
+def gql(key, query, variables=None):
+    body = json.dumps({"query": query, "variables": variables or {}}).encode()
+    req = urllib.request.Request(API, data=body, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Buffer API HTTP {e.code}: {e.read().decode(errors='replace')[:500]}")
+    if out.get("errors"):
+        raise RuntimeError(f"Buffer API error: {json.dumps(out['errors'])[:500]}")
+    return out["data"]
+
+
+def url_ok(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def get_channels(key):
+    orgs = gql(key, "query { account { organizations { id name } } }")["account"]["organizations"]
+    found = {}
+    for org in orgs:
+        chans = gql(key, "query($id: OrganizationId!) { channels(input: { organizationId: $id }) { id name service } }", {"id": org["id"]})["channels"]
+        for c in chans:
+            svc = c["service"].lower()
+            if svc in SERVICES and svc not in found:
+                found[svc] = c
+    return found
+
+
+CREATE = """
+mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
+    tags = " ".join(x for x in (v.get("extra_tags", ""), settings.get("hashtags", "")) if x).strip()
+    text = f"{v['caption']}\n\n{tags}".strip()
+    inp = {
+        "channelId": channel_id,
+        "text": text,
+        "schedulingType": "automatic",
+        "mode": "customScheduled",
+        "dueAt": due,
+        "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumb_ms}}}],
+    }
+    if svc == "instagram":
+        inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+    elif svc == "youtube":
+        inp["metadata"] = {
+            "youtube": {
+                "title": v["youtube_title"][:100],
+                "categoryId": settings.get("youtube_category_id", "27"),
+                "privacy": "public",
+                "type": "short",
+                "madeForKids": False,
+                "notifySubscribers": True,
+            }
+        }
+    return inp
+
+
+def main():
+    dry = os.environ.get("DRY_RUN") == "1"
+    key = os.environ.get("BUFFER_API_KEY", "")
+    base = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+    if not dry and (not key or not base):
+        sys.exit("BUFFER_API_KEY and MEDIA_BASE_URL must be set (or DRY_RUN=1)")
+
+    queue = load("queue.json", None)
+    state = load("state.json", {"scheduled": {}})
+    settings = queue["settings"]
+    hh, mm = map(int, settings["post_time_utc"].split(":"))
+    now = dt.datetime.now(dt.timezone.utc)
+    horizon = now.date() + dt.timedelta(days=int(settings.get("lookahead_days", 7)))
+
+    channels = {s: {"id": f"<{s}-channel>", "name": s} for s in SERVICES} if dry else get_channels(key)
+    missing = [s for s in SERVICES if s not in channels]
+    if missing:
+        print(f"WARNING: no Buffer channel connected for: {', '.join(missing)}")
+
+    # next free day: the day after the last scheduled post, but never today or earlier
+    dates = [dt.date.fromisoformat(x["date"]) for x in state["scheduled"].values()]
+    next_day = max([now.date()] + dates) + dt.timedelta(days=1)
+
+    failures = 0
+    # 1) retry channels that failed earlier, while their date is still in the future
+    # 2) schedule new videos
+    work = []
+    for v in queue["videos"]:
+        rec = state["scheduled"].get(v["id"])
+        if rec:
+            due_dt = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
+            todo = [s for s in channels if s not in rec["posts"]]
+            if todo and due_dt > now + dt.timedelta(minutes=30):
+                work.append((v, rec, todo))
+        elif next_day <= horizon:
+            due = dt.datetime(next_day.year, next_day.month, next_day.day, hh, mm, tzinfo=dt.timezone.utc)
+            rec = {"date": next_day.isoformat(), "due": due.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
+            work.append((v, rec, list(channels)))
+            next_day += dt.timedelta(days=1)
+
+    if not work:
+        print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
+    for v, rec, todo in work:
+        path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
+        thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
+        url = f"{base}/media/{v['file']}.mp4" if base else f"<MEDIA_BASE_URL>/media/{v['file']}.mp4"
+        print(f"\n{v['id']}  ->  {rec['due']}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
+        if not dry and not url_ok(url):
+            print(f"  SKIP: media not reachable yet at {url} (GitHub Pages may still be deploying)")
+            failures += 1
+            continue
+        for svc in todo:
+            inp = build_input(svc, channels[svc]["id"], v, settings, rec["due"], url, thumb)
+            if dry:
+                print(f"  [dry-run] {svc}: {json.dumps(inp, ensure_ascii=False)[:300]}...")
+                continue
+            try:
+                res = gql(key, CREATE, {"input": inp})["createPost"]
+                if res["__typename"] == "PostActionSuccess":
+                    rec["posts"][svc] = res["post"]["id"]
+                    print(f"  OK   {svc}: post {res['post']['id']}")
+                else:
+                    failures += 1
+                    print(f"  FAIL {svc}: {res.get('message')}")
+            except Exception as e:  # keep going with the other channels
+                failures += 1
+                print(f"  FAIL {svc}: {e}")
+        if not dry and rec["posts"]:
+            state["scheduled"][v["id"]] = rec
+
+    if not dry:
+        save("state.json", state)
+    left = [v["id"] for v in queue["videos"] if v["id"] not in state["scheduled"]]
+    print(f"\nUnscheduled videos left in queue: {len(left)}" + ("  <- add a new batch soon" if len(left) < 3 else ""))
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
