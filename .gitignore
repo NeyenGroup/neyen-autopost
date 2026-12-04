@@ -1,3 +1,8 @@
 .env
 *.key
 __pycache__/
+# never commit keys or local env files
+*.env
+.env.*
+secrets*
+credentials*

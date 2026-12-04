@@ -1,17 +1,19 @@
 name: Schedule posts in Buffer
 
+# Runs only on a timer or when the repo owner clicks "Run workflow".
+# It never runs for pull requests, so nobody outside this account can trigger it or reach the secret.
 on:
   schedule:
     - cron: "17 12 * * *"   # every day ~12:17 UTC (GitHub may run it a little late)
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run (print only)"
+        description: "Dry run (print only, post nothing)"
         type: boolean
         default: false
 
-permissions:
-  contents: write
+# No permissions by default; the one job below asks only for what it needs.
+permissions: {}
 
 concurrency:
   group: schedule
@@ -20,18 +22,35 @@ concurrency:
 jobs:
   schedule:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # only to save state.json (which videos are already scheduled)
     steps:
-      - uses: actions/checkout@v4
+      # pinned to an exact commit of actions/checkout v4.2.2, so it can't change underneath us
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Safety check - the Buffer key must never be inside the repo files
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          if [ -z "$BUFFER_API_KEY" ]; then echo "BUFFER_API_KEY secret is not set"; exit 1; fi
+          if git grep -qF -- "$BUFFER_API_KEY"; then
+            echo "STOP: the Buffer key was found inside a repo file. Revoke it in Buffer now and make a new one."
+            exit 1
+          fi
+          echo "OK: key is only in GitHub secrets"
+
       - name: Schedule next videos
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 schedule.py
+
       - name: Save schedule state
         if: always()
         run: |
           git config user.name "neyen-autopost"
           git config user.email "neyen-autopost@users.noreply.github.com"
-          git add state.json || true
+          git add state.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Update schedule state" && git push)
