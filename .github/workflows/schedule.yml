@@ -31,9 +31,9 @@ jobs:
 
       - name: Safety check - the Buffer key must never be inside the repo files
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFERAPIKEY }}
         run: |
-          if [ -z "$BUFFER_API_KEY" ]; then echo "BUFFER_API_KEY secret is not set"; exit 1; fi
+          if [ -z "$BUFFER_API_KEY" ]; then echo "BUFFERAPIKEY secret is not set"; exit 1; fi
           if git grep -qF -- "$BUFFER_API_KEY"; then
             echo "STOP: the Buffer key was found inside a repo file. Revoke it in Buffer now and make a new one."
             exit 1
@@ -42,7 +42,7 @@ jobs:
 
       - name: Schedule next videos
         env:
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFERAPIKEY }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 schedule.py

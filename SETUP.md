@@ -20,7 +20,7 @@ You do steps 1–4 yourself. Each one is a sign-in or a terms screen I'm not all
 ## 4. After the push (repo Settings)
 1. **Settings → Pages:** Source = "Deploy from a branch", Branch = `main` / root → Save. Note the site URL, e.g. `https://<you>.github.io/neyen-autopost`.
 2. **Settings → Secrets and variables → Actions:**
-   - **Secrets** tab → New repository secret → Name `BUFFER_API_KEY`, Value = the key from step 2.3.
+   - **Secrets** tab → New repository secret → Name `BUFFERAPIKEY`, Value = the key from step 2.3.
    - **Variables** tab → New repository variable → Name `MEDIA_BASE_URL`, Value = the Pages URL from 4.1 (no trailing slash).
 3. **Actions** tab → enable workflows if asked.
 
