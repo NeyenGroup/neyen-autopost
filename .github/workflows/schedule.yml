@@ -48,17 +48,17 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 schedule.py
 
-      - name: Low-stock alert (opens an issue + emails the owner when fewer than 20 videos are left)
+      - name: Low-stock alert (opens an issue + emails the owner when 20 or fewer content ideas are left, or videos run out)
         if: always() && inputs.dry_run != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           [ -f .stock_left ] || exit 0
-          read LEFT LIMIT < .stock_left
-          TITLE="Video stock low - make more videos"
+          read IDEAS LIMIT VIDEOS < .stock_left
+          TITLE="Content running low - add more ideas or videos"
           NUM=$(gh issue list --state open --label stock-alert --json number -q '.[0].number' 2>/dev/null || true)
-          if [ "$LEFT" -lt "$LIMIT" ]; then
-            BODY="Only **$LEFT** videos are left that haven't been published yet (alert threshold: $LIMIT). At 1 post a day that's about $LEFT days of content. Time to make the next batch. This issue closes by itself once there are $LIMIT or more videos in stock."
+          if [ "$IDEAS" -le "$LIMIT" ] || [ "$VIDEOS" -lt 3 ]; then
+            BODY="Content ideas left: **$IDEAS** (alert at $LIMIT or fewer). Videos made but not yet published: **$VIDEOS** (about $VIDEOS days of posts). Time to add new ideas or make the next batch. This issue closes by itself once both are back above the limits."
             if [ -z "$NUM" ]; then
               gh label create stock-alert --color D93F0B --description "Low video stock" 2>/dev/null || true
               gh issue create --title "$TITLE" --body "$BODY" --label stock-alert --assignee "$GITHUB_REPOSITORY_OWNER"

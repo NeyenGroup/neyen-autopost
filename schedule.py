@@ -208,10 +208,11 @@ def main():
         if v["id"] not in state["scheduled"]
         or dt.datetime.fromisoformat(state["scheduled"][v["id"]]["due"].replace("Z", "+00:00")) > now
     ]
-    threshold = int(settings.get("low_stock_alert", 20))
-    print(f"\nUnscheduled in queue: {len(unscheduled)} · not yet published: {len(left)} (alert below {threshold})")
+    ideas = int(queue.get("ideas_left", 999))
+    threshold = int(settings.get("ideas_alert", 20))
+    print(f"\nUnscheduled in queue: {len(unscheduled)} · not yet published: {len(left)} · content ideas left: {ideas} (alert at {threshold})")
     with open(os.path.join(ROOT, ".stock_left"), "w") as f:
-        f.write(f"{len(left)} {threshold}\n")
+        f.write(f"{ideas} {threshold} {len(left)}\n")
     sys.exit(1 if failures else 0)
 
 
