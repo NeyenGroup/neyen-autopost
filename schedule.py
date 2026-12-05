@@ -135,7 +135,12 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     horizon = now.date() + dt.timedelta(days=int(settings.get("lookahead_days", 7)))
 
-    channels = {s: {"id": f"<{s}-channel>", "name": s} for s in SERVICES} if dry else get_channels(key)
+    # A dry run with a key still talks to Buffer read-only (checks the key and lists channels) but creates nothing.
+    if key:
+        channels = get_channels(key)
+        print("Buffer channels found: " + ", ".join(f"{s} = {c['name']}" for s, c in channels.items()))
+    else:
+        channels = {s: {"id": f"<{s}-channel>", "name": s} for s in SERVICES}
     missing = [s for s in SERVICES if s not in channels]
     if missing:
         print(f"WARNING: no Buffer channel connected for: {', '.join(missing)}")
@@ -168,10 +173,12 @@ def main():
         thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
         url = f"{base}/media/{v['file']}.mp4" if base else f"<MEDIA_BASE_URL>/media/{v['file']}.mp4"
         print(f"\n{v['id']}  ->  {rec['due']}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
-        if not dry and not url_ok(url):
-            print(f"  SKIP: media not reachable yet at {url} (GitHub Pages may still be deploying)")
-            failures += 1
-            continue
+        if base:
+            if not url_ok(url):
+                print(f"  SKIP: media not reachable yet at {url} (GitHub Pages may still be deploying)")
+                failures += 1
+                continue
+            print(f"  media OK: {url}")
         for svc in todo:
             inp = build_input(svc, channels[svc]["id"], v, settings, rec["due"], url, thumb)
             if dry:
