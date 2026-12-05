@@ -12,6 +12,7 @@ reaches today + settings.lookahead_days, creates one Buffer post per channel, an
 A channel that fails is retried on the next run (if its date is still in the future).
 """
 import datetime as dt
+import hashlib
 import json
 import os
 import struct
@@ -94,6 +95,22 @@ mutation CreatePost($input: CreatePostInput!) {
 }"""
 
 
+EDIT = """
+mutation EditPost($input: EditPostInput!) {
+  editPost(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+def sig(inp):
+    """Fingerprint of the editable text of a post (caption + YouTube title)."""
+    title = inp.get("metadata", {}).get("youtube", {}).get("title", "")
+    return hashlib.sha1((inp["text"] + "|" + title).encode()).hexdigest()[:12]
+
+
 def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     tags = " ".join(x for x in (v.get("extra_tags", ""), settings.get("hashtags", "")) if x).strip()
     text = f"{v['caption']}\n\n{tags}".strip()
@@ -166,6 +183,36 @@ def main():
             work.append((v, rec, list(channels)))
             next_day += dt.timedelta(days=1)
 
+    # 0) captions/titles changed in queue.json? update posts already queued in Buffer (future ones only)
+    by_id = {v["id"]: v for v in queue["videos"]}
+    for vid, rec in state["scheduled"].items():
+        v = by_id.get(vid)
+        due_dt = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
+        if not v or due_dt <= now + dt.timedelta(minutes=30):
+            continue
+        sigs = rec.setdefault("sig", {})
+        for svc, post_id in rec["posts"].items():
+            want = build_input(svc, channels.get(svc, {}).get("id", ""), v, settings, rec["due"], "", 0)
+            if sigs.get(svc) == sig(want):
+                continue
+            edit = {"id": post_id, "text": want["text"]}
+            if "metadata" in want:
+                edit["metadata"] = want["metadata"]
+            if dry:
+                print(f"  [dry-run] would update text of {vid} on {svc}")
+                continue
+            try:
+                res = gql(key, EDIT, {"input": edit})["editPost"]
+                if res["__typename"] == "PostActionSuccess":
+                    sigs[svc] = sig(want)
+                    print(f"  UPDATED {vid} on {svc}")
+                else:
+                    failures += 1
+                    print(f"  FAIL update {vid} on {svc}: {res.get('message')}")
+            except Exception as e:
+                failures += 1
+                print(f"  FAIL update {vid} on {svc}: {e}")
+
     if not work:
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
     for v, rec, todo in work:
@@ -188,6 +235,7 @@ def main():
                 res = gql(key, CREATE, {"input": inp})["createPost"]
                 if res["__typename"] == "PostActionSuccess":
                     rec["posts"][svc] = res["post"]["id"]
+                    rec.setdefault("sig", {})[svc] = sig(inp)
                     print(f"  OK   {svc}: post {res['post']['id']}")
                 else:
                     failures += 1
