@@ -1,0 +1,67 @@
+{
+  "scheduled": {
+    "01-weep-holes": {
+      "date": "2026-12-06",
+      "due": "2026-12-06T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d57a9e9f3efc0eff612",
+        "tiktok": "6b136d57553e4aa09cda62e8",
+        "instagram": "6b136d58791eaf0af23fbdc8"
+      }
+    },
+    "02-white-powder-on-brick": {
+      "date": "2026-12-07",
+      "due": "2026-12-07T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d59a9e9f3efc0eff6bd",
+        "tiktok": "6b136d59440ea314294f2c10",
+        "instagram": "6b136d5a791eaf0af23fbe44"
+      }
+    },
+    "03-vinyl-siding-nailed-loose": {
+      "date": "2026-12-08",
+      "due": "2026-12-08T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d5a7dfe7571aa1abebb",
+        "tiktok": "6b136d5b440ea314294f2cae",
+        "instagram": "6b136d5b553e4aa09cda6441"
+      }
+    },
+    "04-wet-basement": {
+      "date": "2026-12-09",
+      "due": "2026-12-09T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d5c791eaf0af23fbeeb",
+        "tiktok": "6b136d5d791eaf0af23fbf24",
+        "instagram": "6b136d5d7dfe7571aa1abf7a"
+      }
+    },
+    "05-deck-ledger-board": {
+      "date": "2026-12-10",
+      "due": "2026-12-10T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d5eeaa13026b62c43e7",
+        "tiktok": "6b136d5e791eaf0af23fbf6b",
+        "instagram": "6b136d5e440ea314294f2d9b"
+      }
+    },
+    "06-see-your-foundation": {
+      "date": "2026-12-11",
+      "due": "2026-12-11T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d5f7dfe7571aa1ac07a",
+        "tiktok": "6b136d60a9e9f3efc0eff84c",
+        "instagram": "6b136d60a9e9f3efc0eff87b"
+      }
+    },
+    "07-retaining-walls-lean-back": {
+      "date": "2026-12-12",
+      "due": "2026-12-12T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b136d617dfe7571aa1ac0e5",
+        "tiktok": "6b136d61791eaf0af23fc066",
+        "instagram": "6b136d627dfe7571aa1ac1b5"
+      }
+    }
+  }
+}
