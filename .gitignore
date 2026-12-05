@@ -6,3 +6,4 @@ __pycache__/
 .env.*
 secrets*
 credentials*
+.stock_left

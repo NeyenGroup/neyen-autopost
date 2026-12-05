@@ -4,7 +4,8 @@
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
     "lookahead_days": 7,
     "youtube_category_id": "27",
-    "hashtags": "#construction #homeinspection #buildingscience #homeowner #howitworks"
+    "hashtags": "#construction #homeinspection #buildingscience #homeowner #howitworks",
+    "low_stock_alert": 20
   },
   "videos": [
     {

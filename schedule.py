@@ -200,8 +200,18 @@ def main():
 
     if not dry:
         save("state.json", state)
-    left = [v["id"] for v in queue["videos"] if v["id"] not in state["scheduled"]]
-    print(f"\nUnscheduled videos left in queue: {len(left)}" + ("  <- add a new batch soon" if len(left) < 3 else ""))
+    unscheduled = [v["id"] for v in queue["videos"] if v["id"] not in state["scheduled"]]
+    # "left" = videos that have not been published yet (not scheduled, or scheduled for a future time)
+    left = [
+        v["id"]
+        for v in queue["videos"]
+        if v["id"] not in state["scheduled"]
+        or dt.datetime.fromisoformat(state["scheduled"][v["id"]]["due"].replace("Z", "+00:00")) > now
+    ]
+    threshold = int(settings.get("low_stock_alert", 20))
+    print(f"\nUnscheduled in queue: {len(unscheduled)} · not yet published: {len(left)} (alert below {threshold})")
+    with open(os.path.join(ROOT, ".stock_left"), "w") as f:
+        f.write(f"{len(left)} {threshold}\n")
     sys.exit(1 if failures else 0)
 
 

@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write   # only to save state.json (which videos are already scheduled)
+      issues: write     # only to open/close the "video stock low" alert issue
     steps:
       # pinned to an exact commit of actions/checkout v4.2.2, so it can't change underneath us
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -46,6 +47,27 @@ jobs:
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python3 schedule.py
+
+      - name: Low-stock alert (opens an issue + emails the owner when fewer than 20 videos are left)
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f .stock_left ] || exit 0
+          read LEFT LIMIT < .stock_left
+          TITLE="Video stock low - make more videos"
+          NUM=$(gh issue list --state open --label stock-alert --json number -q '.[0].number' 2>/dev/null || true)
+          if [ "$LEFT" -lt "$LIMIT" ]; then
+            BODY="Only **$LEFT** videos are left that haven't been published yet (alert threshold: $LIMIT). At 1 post a day that's about $LEFT days of content. Time to make the next batch. This issue closes by itself once there are $LIMIT or more videos in stock."
+            if [ -z "$NUM" ]; then
+              gh label create stock-alert --color D93F0B --description "Low video stock" 2>/dev/null || true
+              gh issue create --title "$TITLE" --body "$BODY" --label stock-alert --assignee "$GITHUB_REPOSITORY_OWNER"
+            else
+              gh issue edit "$NUM" --body "$BODY"
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "Stock is back to $LEFT videos. Closing."
+          fi
 
       - name: Save schedule state
         if: always()
