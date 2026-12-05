@@ -5,58 +5,59 @@
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
     "lookahead_days": 7,
     "youtube_category_id": "27",
-    "hashtags": "#construction #homeinspection #buildingscience #homeowner #howitworks",
+    "hashtags": "#homeinspection #homeowner #buildingscience",
     "ideas_alert": 20,
-    "_ideas_note": "ideas_left = unused ideas in construction-reels/IDEAS.md; updated with each batch"
+    "_ideas_note": "ideas_left = unused ideas in construction-reels/IDEAS.md; updated with each batch",
+    "_hashtag_note": "Instagram allows 5 hashtags per post: 3 here + 2 extra_tags per video. Caption line 1 = the searchable phrase (IG cuts off at ~125 chars)."
   },
   "videos": [
     {
       "id": "01-weep-holes",
       "file": "WeepHoles",
-      "youtube_title": "Why Are There Gaps in Brick Walls? (Weep Holes)",
-      "caption": "Those little gaps along the bottom of a brick wall aren't missing mortar. They're weep holes, and they let water out from behind the brick. Filling them in can trap that water inside the wall.\n\nNext time you see a brick wall, you'll know what you're looking at.",
-      "extra_tags": "#brick #masonry"
+      "youtube_title": "Weep Holes Explained: Why Brick Walls Have Gaps at the Bottom",
+      "caption": "Weep holes explained: why brick walls have little gaps along the bottom.\n\nThey aren't missing mortar. Weep holes let water drain out from behind the brick, so filling them in can trap moisture inside the wall.\n\nNext time you see a brick wall, you'll know what you're looking at.",
+      "extra_tags": "#brick #weepholes"
     },
     {
       "id": "02-white-powder-on-brick",
       "file": "WhitePowderOnBrick",
-      "youtube_title": "White Stuff on Brick? Efflorescence Explained",
-      "caption": "That white, chalky stuff on brick is efflorescence: salt left behind as water moves through the wall and dries. The powder itself usually isn't harmful, but it's a clue that part of the wall keeps getting wet.\n\nNext time you see it, follow the water.",
+      "youtube_title": "White Powder on Brick? Efflorescence Explained",
+      "caption": "White powder on brick walls? It's called efflorescence, and here's what causes it.\n\nIt's salt left behind as water moves through the masonry and dries. The powder itself usually isn't harmful, but it's a sign that part of the wall keeps getting wet.\n\nNext time you see it, follow the water.",
       "extra_tags": "#brick #efflorescence"
     },
     {
       "id": "03-vinyl-siding-nailed-loose",
       "file": "WhyVinylSidingIsNailedLoose",
-      "youtube_title": "Why Vinyl Siding Is Nailed Loose (On Purpose)",
-      "caption": "Vinyl siding expands and shrinks as the temperature changes, so it's hung loose on purpose, with room to slide. Nailed on tight, it buckles into waves that can let water and pests in.\n\nAnd now you know why installers leave it that way.",
-      "extra_tags": "#siding #vinylsiding"
+      "youtube_title": "Wavy Vinyl Siding? Why It Must Be Nailed Loose",
+      "caption": "Wavy or buckled vinyl siding? It's usually nailed on too tight.\n\nVinyl expands and shrinks as the temperature changes, so it's hung loose on purpose, with room to slide. Nailed tight, it buckles into waves that can let water and pests in.\n\nNow you know why installers leave it loose.",
+      "extra_tags": "#vinylsiding #siding"
     },
     {
       "id": "04-wet-basement",
       "file": "WetBasementLookOutsideFirst",
-      "youtube_title": "Wet Basement? Look Outside First",
-      "caption": "A wet basement is the most common complaint home inspectors hear, and the cause is often outside. The ground should slope away from the house, and downspouts shouldn't dump water right beside the foundation.\n\nKeep water moving away from the house. That's the whole idea.",
-      "extra_tags": "#basement #drainage"
+      "youtube_title": "Wet Basement? Check Your Grading and Downspouts First",
+      "caption": "Wet basement? Before you call a waterproofer, check the grading and downspouts outside.\n\nA wet basement is the most common complaint home inspectors hear. The ground should slope away from the house, and downspouts shouldn't dump water right beside the foundation.\n\nKeep water moving away from the house.",
+      "extra_tags": "#wetbasement #drainage"
     },
     {
       "id": "05-deck-ledger-board",
       "file": "WhatsHoldingYourDeckUp",
-      "youtube_title": "What's Holding Your Deck Up? The Ledger Board",
-      "caption": "On an attached deck, one whole side hangs on the ledger board. Loose or rusting fasteners, rotting framing behind it, and missing flashing are warning signs.\n\nDon't judge a deck by its boards. If anything looks off, have a pro take a look.",
-      "extra_tags": "#deck #framing"
+      "youtube_title": "Deck Ledger Board: What's Really Holding Your Deck Up",
+      "caption": "Deck safety: the ledger board is what holds an attached deck to your house.\n\nOne whole side of the deck hangs on it. Loose or rusting fasteners, rot behind it, and missing flashing are warning signs.\n\nDon't judge a deck by its boards. If anything looks off, have a pro take a look.",
+      "extra_tags": "#deck #decksafety"
     },
     {
       "id": "06-see-your-foundation",
       "file": "CanYouSeeYourFoundation",
-      "youtube_title": "Can You See Your Foundation? The 6-Inch Gap",
-      "caption": "On most homes, siding should sit about 6 to 8 inches above the ground, and brick at least 6. Built-up soil and garden beds against the house can bury that gap and let water and insects into the wall.\n\nNext time you're in the garden, check the gap.",
+      "youtube_title": "Siding Clearance: Why You Should See 6 Inches of Foundation",
+      "caption": "Siding clearance: you should be able to see about 6 inches of foundation above the ground.\n\nOn most homes, siding should sit 6 to 8 inches above the soil, and brick at least 6. Garden beds and built-up soil can bury that gap and let water and insects into the wall.\n\nNext time you're in the garden, check the gap.",
       "extra_tags": "#foundation #landscaping"
     },
     {
       "id": "07-retaining-walls-lean-back",
       "file": "RetainingWallsShouldLeanBack",
-      "youtube_title": "Which Way Should a Retaining Wall Lean?",
-      "caption": "A good retaining wall leans slightly back into the hill. One that's leaning out, bowing, or cracking has moved, and a wall that's moved is failing.\n\nNext time you walk past one, check which way it leans.",
+      "youtube_title": "Retaining Wall Leaning? Which Way It Should Lean",
+      "caption": "Retaining wall leaning or bowing? A good one leans slightly back into the hill.\n\nA wall that's leaning out, bowing, or cracking has moved, and a wall that's moved is failing.\n\nNext time you walk past one, check which way it leans.",
       "extra_tags": "#retainingwall #landscaping"
     }
   ]
