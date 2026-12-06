@@ -5,11 +5,13 @@
       "due": "2026-12-06T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d57553e4aa09cda62e8",
-        "instagram": "6b136d58791eaf0af23fbdc8"
+        "instagram": "6b136d58791eaf0af23fbdc8",
+        "youtube": "6b14b1711835e1e9e9008772"
       },
       "sig": {
         "tiktok": "ee4d13ec500e",
-        "instagram": "ee4d13ec500e"
+        "instagram": "ee4d13ec500e",
+        "youtube": "fe26467231e5"
       }
     },
     "02-white-powder-on-brick": {
@@ -17,11 +19,13 @@
       "due": "2026-12-07T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d59440ea314294f2c10",
-        "instagram": "6b136d5a791eaf0af23fbe44"
+        "instagram": "6b136d5a791eaf0af23fbe44",
+        "youtube": "6b14b1718f3fff7d72a52fbf"
       },
       "sig": {
         "tiktok": "26934a1af6df",
-        "instagram": "26934a1af6df"
+        "instagram": "26934a1af6df",
+        "youtube": "18c24d1dc32c"
       }
     },
     "03-vinyl-siding-nailed-loose": {
@@ -29,11 +33,13 @@
       "due": "2026-12-08T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d5b440ea314294f2cae",
-        "instagram": "6b136d5b553e4aa09cda6441"
+        "instagram": "6b136d5b553e4aa09cda6441",
+        "youtube": "6b14b1721835e1e9e90087bd"
       },
       "sig": {
         "tiktok": "8b1fe1b3b97b",
-        "instagram": "8b1fe1b3b97b"
+        "instagram": "8b1fe1b3b97b",
+        "youtube": "7a28122191b9"
       }
     },
     "04-wet-basement": {
@@ -41,11 +47,13 @@
       "due": "2026-12-09T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d5d791eaf0af23fbf24",
-        "instagram": "6b136d5d7dfe7571aa1abf7a"
+        "instagram": "6b136d5d7dfe7571aa1abf7a",
+        "youtube": "6b14b1721c202fc1dc3c72b5"
       },
       "sig": {
         "tiktok": "492c27e455a2",
-        "instagram": "492c27e455a2"
+        "instagram": "492c27e455a2",
+        "youtube": "92bb086cd2fa"
       }
     },
     "05-deck-ledger-board": {
@@ -53,11 +61,13 @@
       "due": "2026-12-10T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d5e791eaf0af23fbf6b",
-        "instagram": "6b136d5e440ea314294f2d9b"
+        "instagram": "6b136d5e440ea314294f2d9b",
+        "youtube": "6b14b1731c202fc1dc3c7306"
       },
       "sig": {
         "tiktok": "78c266d49786",
-        "instagram": "78c266d49786"
+        "instagram": "78c266d49786",
+        "youtube": "8c43a33ebb19"
       }
     },
     "06-see-your-foundation": {
@@ -65,11 +75,13 @@
       "due": "2026-12-11T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d60a9e9f3efc0eff84c",
-        "instagram": "6b136d60a9e9f3efc0eff87b"
+        "instagram": "6b136d60a9e9f3efc0eff87b",
+        "youtube": "6b14b1731835e1e9e9008811"
       },
       "sig": {
         "tiktok": "bdc76943c794",
-        "instagram": "bdc76943c794"
+        "instagram": "bdc76943c794",
+        "youtube": "dddda0afab8d"
       }
     },
     "07-retaining-walls-lean-back": {
@@ -77,11 +89,27 @@
       "due": "2026-12-12T22:00:00.000Z",
       "posts": {
         "tiktok": "6b136d61791eaf0af23fc066",
-        "instagram": "6b136d627dfe7571aa1ac1b5"
+        "instagram": "6b136d627dfe7571aa1ac1b5",
+        "youtube": "6b14b1741835e1e9e9008864"
       },
       "sig": {
         "tiktok": "e3cdc69f8178",
-        "instagram": "e3cdc69f8178"
+        "instagram": "e3cdc69f8178",
+        "youtube": "f730094fc1ef"
+      }
+    },
+    "08-wood-rot-is-alive": {
+      "date": "2026-12-13",
+      "due": "2026-12-13T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b14b1756f7991d6c5fac1ce",
+        "tiktok": "6b14b1768f3fff7d72a531ac",
+        "instagram": "6b14b1786f7991d6c5fac98e"
+      },
+      "sig": {
+        "youtube": "4e944ed9ec77",
+        "tiktok": "5001b57a85af",
+        "instagram": "5001b57a85af"
       }
     }
   }
