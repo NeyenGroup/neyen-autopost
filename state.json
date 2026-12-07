@@ -111,6 +111,20 @@
         "tiktok": "5001b57a85af",
         "instagram": "5001b57a85af"
       }
+    },
+    "09-real-vs-synthetic-stucco": {
+      "date": "2026-12-14",
+      "due": "2026-12-14T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b16b73f9d5edcdc743af951",
+        "tiktok": "6b16b740068eed2d776fef7b",
+        "instagram": "6b16b74055cdef4d6c391744"
+      },
+      "sig": {
+        "youtube": "80531803b034",
+        "tiktok": "61b30a284b81",
+        "instagram": "61b30a284b81"
+      }
     }
   }
 }
