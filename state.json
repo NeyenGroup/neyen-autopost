@@ -125,6 +125,20 @@
         "tiktok": "61b30a284b81",
         "instagram": "61b30a284b81"
       }
+    },
+    "10-clogged-gutters": {
+      "date": "2026-12-15",
+      "due": "2026-12-15T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b1807e0c8594894df8092b0",
+        "tiktok": "6b1807e08a30e5efa6d26a49",
+        "instagram": "6b1807e137d5e8c5125e32d3"
+      },
+      "sig": {
+        "youtube": "658f3b745d24",
+        "tiktok": "064cf6f47983",
+        "instagram": "064cf6f47983"
+      }
     }
   }
 }
