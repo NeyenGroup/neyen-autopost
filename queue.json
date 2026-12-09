@@ -1,5 +1,5 @@
 {
-  "ideas_left": 133,
+  "ideas_left": 130,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -101,6 +101,27 @@
       "youtube_title": "Brick Veneer vs Solid Brick: Is Your House Really Brick?",
       "caption": "Brick veneer vs solid brick: most brick houses are wood houses in a brick jacket.\n\nThat's brick veneer: one layer of brick tied to a wood frame wall and resting on the foundation. Older homes can have solid brick walls, two or three layers thick, where the brick holds up the floors and roof.\n\nHow to tell: rows of bricks with their short ends facing out (headers) usually mean solid brick. Weep holes along the bottom suggest veneer.",
       "extra_tags": "#brick #brickveneer"
+    },
+    {
+      "id": "14-spot-the-problem-1-window",
+      "file": "SpotTheProblem1Window",
+      "youtube_title": "Can You Spot the Window Problem?",
+      "caption": "Foggy window between the panes? Spot the problem #1: you've got 3 seconds.\n\nMany windows have two panes of glass with a sealed space between them. When that seal fails, moist air gets in and you see fog or water between the panes. It's trapped inside the glass, so cleaning won't fix it.\n\nFog you can't wipe off usually means a failed seal.",
+      "extra_tags": "#windows #spottheproblem"
+    },
+    {
+      "id": "15-spot-the-problem-2-sill",
+      "file": "SpotTheProblem2Sill",
+      "youtube_title": "Can You Spot the Sill Problem?",
+      "caption": "Window sill slope: spot the problem #2. Two sills, one is wrong.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.",
+      "extra_tags": "#windowsill #spottheproblem"
+    },
+    {
+      "id": "16-spot-the-problem-3-tree",
+      "file": "SpotTheProblem3Tree",
+      "youtube_title": "Can You Spot This Yard Problem?",
+      "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.",
+      "extra_tags": "#trees #spottheproblem"
     }
   ]
 }
