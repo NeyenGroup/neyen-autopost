@@ -1,0 +1,13 @@
+{
+ "_note": "own = NEYEN (snapshotted every day). The rest are benchmarks, snapshotted on Mondays. The weekly review may add or swap benchmarks; keep 'why' filled in.",
+ "max_shorts": 30,
+ "channels": [
+  {"handle": "NeyenGroup-f7k", "own": true, "max_shorts": 200, "why": "our channel"},
+  {"handle": "MrBeast", "why": "biggest Shorts channel; format and title patterns"},
+  {"handle": "inspectorjordan", "why": "home inspector, 107K subs, story-style inspection finds"},
+  {"handle": "truvisioninspections", "why": "home inspection finds, 93K subs"},
+  {"handle": "foundationrepair1", "why": "foundation/drainage Shorts, overlaps our water topics"},
+  {"handle": "HomeRapidRepair", "why": "homeowner repair Shorts, 62K subs"},
+  {"handle": "PinwheelBuilds", "why": "building-science explainers, closest format to ours"}
+ ]
+}

@@ -148,7 +148,10 @@ def main():
     queue = load("queue.json", None)
     state = load("state.json", {"scheduled": {}})
     settings = queue["settings"]
-    hh, mm = map(int, settings["post_time_utc"].split(":"))
+    # post_times_utc: one or more daily slots, e.g. ["15:00", "22:00"] for two posts a day.
+    # Falls back to the single post_time_utc.
+    times = sorted(settings.get("post_times_utc") or [settings["post_time_utc"]])
+    slots_of_day = [tuple(map(int, t.split(":"))) for t in times]
     now = dt.datetime.now(dt.timezone.utc)
     horizon = now.date() + dt.timedelta(days=int(settings.get("lookahead_days", 7)))
 
@@ -162,9 +165,18 @@ def main():
     if missing:
         print(f"WARNING: no Buffer channel connected for: {', '.join(missing)}")
 
-    # next free day: the day after the last scheduled post, but never today or earlier
-    dates = [dt.date.fromisoformat(x["date"]) for x in state["scheduled"].values()]
-    next_day = max([now.date()] + dates) + dt.timedelta(days=1)
+    # next free slot: the first daily slot after the last scheduled post, and at least 2 hours from now
+    def next_slot(after):
+        day = after.date()
+        while True:
+            for h, m in slots_of_day:
+                t = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=dt.timezone.utc)
+                if t > after:
+                    return t
+            day += dt.timedelta(days=1)
+
+    dues = [dt.datetime.fromisoformat(x["due"].replace("Z", "+00:00")) for x in state["scheduled"].values()]
+    slot = next_slot(max([now + dt.timedelta(hours=2)] + dues))
 
     failures = 0
     # 1) retry channels that failed earlier, while their date is still in the future
@@ -177,11 +189,10 @@ def main():
             todo = [s for s in channels if s not in rec["posts"]]
             if todo and due_dt > now + dt.timedelta(minutes=30):
                 work.append((v, rec, todo))
-        elif next_day <= horizon:
-            due = dt.datetime(next_day.year, next_day.month, next_day.day, hh, mm, tzinfo=dt.timezone.utc)
-            rec = {"date": next_day.isoformat(), "due": due.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
+        elif slot.date() <= horizon:
+            rec = {"date": slot.date().isoformat(), "due": slot.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
             work.append((v, rec, list(channels)))
-            next_day += dt.timedelta(days=1)
+            slot = next_slot(slot)
 
     # 0) captions/titles changed in queue.json? update posts already queued in Buffer (future ones only)
     by_id = {v["id"]: v for v in queue["videos"]}

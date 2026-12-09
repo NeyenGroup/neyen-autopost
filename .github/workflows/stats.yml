@@ -1,0 +1,43 @@
+name: Collect YouTube stats
+
+# Reads public YouTube pages only (no key, no login). NEYEN every day; benchmark channels on Mondays.
+# Runs only on a timer or when the repo owner clicks "Run workflow".
+on:
+  schedule:
+    - cron: "41 6 * * *"   # every day ~06:41 UTC
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Also snapshot the benchmark channels today"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # only to commit the stats/ snapshot files
+    steps:
+      # pinned to an exact commit of actions/checkout v4.2.2, same as schedule.yml
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Snapshot public Shorts stats
+        run: python3 stats/collect.py ${{ inputs.all && '--all' || '' }}
+
+      - name: Save snapshot
+        if: always()
+        run: |
+          git config user.name "neyen-autopost"
+          git config user.email "neyen-autopost@users.noreply.github.com"
+          git add stats/ 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Stats snapshot $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done
+          exit 1
