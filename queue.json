@@ -122,6 +122,14 @@
       "youtube_title": "Can You Spot This Yard Problem?",
       "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.",
       "extra_tags": "#trees #spottheproblem"
+    },
+    {
+      "id": "13b-brick-hook-test",
+      "file": "MostBrickHousesArentBrick_HookB",
+      "youtube_title": "Brick Veneer vs Solid Brick: Is Your House Really Brick?",
+      "caption": "Brick veneer vs solid brick: most brick houses are wood houses in a brick jacket.\n\nThat's brick veneer: one layer of brick tied to a wood frame wall and resting on the foundation. Older homes can have solid brick walls, two or three layers thick, where the brick holds up the floors and roof.\n\nHow to tell: rows of bricks with their short ends facing out (headers) usually mean solid brick. Weep holes along the bottom suggest veneer.",
+      "extra_tags": "#brick #brickveneer",
+      "_note": "Hook A/B test (2026-12-12): same reel and caption as #13, only the first ~5 s differ (question hook). Results: NEYEN sheet tab 5 row 7 / tab 1."
     }
   ]
 }
