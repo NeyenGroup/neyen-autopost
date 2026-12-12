@@ -181,6 +181,20 @@
         "tiktok": "def3041894e1",
         "instagram": "def3041894e1"
       }
+    },
+    "14-spot-the-problem-1-window": {
+      "date": "2026-12-19",
+      "due": "2026-12-19T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b1d4ec2f30f22d706cb601c",
+        "tiktok": "6b1d4ec3eb81417f370ff3de",
+        "instagram": "6b1d4ec36424bceeb21c9edd"
+      },
+      "sig": {
+        "youtube": "41b16fc31b38",
+        "tiktok": "990bf6cde458",
+        "instagram": "990bf6cde458"
+      }
     }
   }
 }
