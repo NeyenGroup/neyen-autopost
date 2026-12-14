@@ -209,6 +209,20 @@
         "tiktok": "6e07101ce902",
         "instagram": "6e07101ce902"
       }
+    },
+    "16-spot-the-problem-3-tree": {
+      "date": "2026-12-21",
+      "due": "2026-12-21T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b1ff8eb0341c2c04f34d05a",
+        "tiktok": "6b1ff8ebfbcd0651a0c1496e",
+        "instagram": "6b1ff8ec2311d6634967f490"
+      },
+      "sig": {
+        "youtube": "d2149ccb084e",
+        "tiktok": "90c569032d6a",
+        "instagram": "90c569032d6a"
+      }
     }
   }
 }
