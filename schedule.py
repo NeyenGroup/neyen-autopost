@@ -176,6 +176,42 @@ def main():
             day += dt.timedelta(days=1)
 
     dues = [dt.datetime.fromisoformat(x["due"].replace("Z", "+00:00")) for x in state["scheduled"].values()]
+
+    # youtube_max_per_day (D, 2026-12-15, after hitting a YouTube upload limit): at most N YouTube uploads per UTC day.
+    # A video whose day is full gets its YouTube post on the next day with room, at youtube_time_utc; Instagram and
+    # TikTok keep the video's own slot. A YouTube post past the lookahead horizon waits for a later run.
+    yt_max = int(settings.get("youtube_max_per_day") or 0)
+    yh, ym = map(int, settings.get("youtube_time_utc", settings.get("post_time_utc", "22:00")).split(":"))
+    def svc_due(rec, svc):
+        return rec.get("due_by", {}).get(svc, rec["due"])
+    yt_count = {}
+    for x in state["scheduled"].values():
+        if "youtube" in x["posts"] or "youtube" in x.get("due_by", {}):
+            d = svc_due(x, "youtube")[:10]
+            yt_count[d] = yt_count.get(d, 0) + 1
+    def yt_slot(rec):
+        """Assign (once) the YouTube due time for rec; None if it falls past the horizon."""
+        if "youtube" in rec.get("due_by", {}):
+            return rec["due_by"]["youtube"]
+        own = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
+        day = max(own.date(), (now + dt.timedelta(hours=2)).date())
+        while yt_count.get(day.isoformat(), 0) >= yt_max:
+            day += dt.timedelta(days=1)
+        if day == own.date() and own > now + dt.timedelta(hours=2):
+            t = own
+        else:
+            t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
+            if t <= now + dt.timedelta(hours=2):
+                day += dt.timedelta(days=1)
+                while yt_count.get(day.isoformat(), 0) >= yt_max:
+                    day += dt.timedelta(days=1)
+                t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
+        if t.date() > horizon:
+            return None
+        due = t.strftime("%Y-%m-%dT%H:%M:00.000Z")
+        rec.setdefault("due_by", {})["youtube"] = due
+        yt_count[t.date().isoformat()] = yt_count.get(t.date().isoformat(), 0) + 1
+        return due
     slot = next_slot(max([now + dt.timedelta(hours=2)] + dues))
 
     failures = 0
@@ -185,25 +221,33 @@ def main():
     for v in queue["videos"]:
         rec = state["scheduled"].get(v["id"])
         if rec:
-            due_dt = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
-            todo = [s for s in channels if s not in rec["posts"]]
-            if todo and due_dt > now + dt.timedelta(minutes=30):
+            todo = []
+            for s in channels:
+                if s in rec["posts"]:
+                    continue
+                if s == "youtube" and yt_max and not yt_slot(rec):
+                    continue
+                if dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) > now + dt.timedelta(minutes=30):
+                    todo.append(s)
+            if todo:
                 work.append((v, rec, todo))
         elif slot.date() <= horizon:
             rec = {"date": slot.date().isoformat(), "due": slot.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
-            work.append((v, rec, list(channels)))
+            todo = [s for s in channels if not (s == "youtube" and yt_max and not yt_slot(rec))]
+            work.append((v, rec, todo))
             slot = next_slot(slot)
 
     # 0) captions/titles changed in queue.json? update posts already queued in Buffer (future ones only)
     by_id = {v["id"]: v for v in queue["videos"]}
     for vid, rec in state["scheduled"].items():
         v = by_id.get(vid)
-        due_dt = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
-        if not v or due_dt <= now + dt.timedelta(minutes=30):
+        if not v:
             continue
         sigs = rec.setdefault("sig", {})
         for svc, post_id in rec["posts"].items():
-            want = build_input(svc, channels.get(svc, {}).get("id", ""), v, settings, rec["due"], "", 0)
+            if dt.datetime.fromisoformat(svc_due(rec, svc).replace("Z", "+00:00")) <= now + dt.timedelta(minutes=30):
+                continue
+            want = build_input(svc, channels.get(svc, {}).get("id", ""), v, settings, svc_due(rec, svc), "", 0)
             if sigs.get(svc) == sig(want):
                 continue
             edit = {"id": post_id, "text": want["text"]}
@@ -230,7 +274,8 @@ def main():
         path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
         thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
         url = f"{base}/media/{v['file']}.mp4" if base else f"<MEDIA_BASE_URL>/media/{v['file']}.mp4"
-        print(f"\n{v['id']}  ->  {rec['due']}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
+        yt_note = f" (YouTube {rec['due_by']['youtube']})" if "youtube" in todo and rec.get("due_by", {}).get("youtube", rec["due"]) != rec["due"] else ""
+        print(f"\n{v['id']}  ->  {rec['due']}{yt_note}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
         if base:
             if not url_ok(url):
                 print(f"  SKIP: media not reachable yet at {url} (GitHub Pages may still be deploying)")
@@ -238,7 +283,7 @@ def main():
                 continue
             print(f"  media OK: {url}")
         for svc in todo:
-            inp = build_input(svc, channels[svc]["id"], v, settings, rec["due"], url, thumb)
+            inp = build_input(svc, channels[svc]["id"], v, settings, svc_due(rec, svc), url, thumb)
             if dry:
                 print(f"  [dry-run] {svc}: {json.dumps(inp, ensure_ascii=False)[:300]}...")
                 continue
@@ -254,7 +299,7 @@ def main():
             except Exception as e:  # keep going with the other channels
                 failures += 1
                 print(f"  FAIL {svc}: {e}")
-        if not dry and rec["posts"]:
+        if not dry and (rec["posts"] or rec.get("due_by")):
             state["scheduled"][v["id"]] = rec
 
     if not dry:

@@ -13,7 +13,10 @@
       "17:00",
       "22:00"
     ],
-    "_post_times_note": "2026-12-15 growth mandate: 2 a day (12:00 + 5 pm Toronto) from Dec 23. Buffer free = 10 scheduled posts per channel, so slots x lookahead_days must stay <= 9. Rules in neyen-growth/STRATEGY.md section 4."
+    "_post_times_note": "2026-12-15 growth mandate: 2 a day (12:00 + 5 pm Toronto) from Dec 23. Buffer free = 10 scheduled posts per channel, so slots x lookahead_days must stay <= 9. Rules in neyen-growth/STRATEGY.md section 4.",
+    "youtube_max_per_day": 1,
+    "youtube_time_utc": "22:00",
+    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. Extra videos get their YouTube post on the next free day at youtube_time_utc; TikTok/Instagram keep the video's own slot."
   },
   "videos": [
     {
