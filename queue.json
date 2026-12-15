@@ -1,14 +1,19 @@
 {
-  "ideas_left": 130,
+  "ideas_left": 126,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
-    "lookahead_days": 7,
+    "lookahead_days": 4,
     "youtube_category_id": "27",
     "hashtags": "#homeinspection #homeowner #buildingscience",
     "ideas_alert": 20,
     "_ideas_note": "ideas_left = unused ideas in construction-reels/IDEAS.md; updated with each batch",
-    "_hashtag_note": "Instagram allows 5 hashtags per post: 3 here + 2 extra_tags per video. Caption line 1 = the searchable phrase (IG cuts off at ~125 chars)."
+    "_hashtag_note": "Instagram allows 5 hashtags per post: 3 here + 2 extra_tags per video. Caption line 1 = the searchable phrase (IG cuts off at ~125 chars).",
+    "post_times_utc": [
+      "17:00",
+      "22:00"
+    ],
+    "_post_times_note": "2026-12-15 growth mandate: 2 a day (12:00 + 5 pm Toronto) from Dec 23. Buffer free = 10 scheduled posts per channel, so slots x lookahead_days must stay <= 9. Rules in neyen-growth/STRATEGY.md section 4."
   },
   "videos": [
     {
@@ -130,6 +135,34 @@
       "caption": "Brick veneer vs solid brick: most brick houses are wood houses in a brick jacket.\n\nThat's brick veneer: one layer of brick tied to a wood frame wall and resting on the foundation. Older homes can have solid brick walls, two or three layers thick, where the brick holds up the floors and roof.\n\nHow to tell: rows of bricks with their short ends facing out (headers) usually mean solid brick. Weep holes along the bottom suggest veneer.",
       "extra_tags": "#brick #brickveneer",
       "_note": "Hook A/B test (2026-12-12): same reel and caption as #13, only the first ~5 s differ (question hook). Results: NEYEN sheet tab 5 row 7 / tab 1."
+    },
+    {
+      "id": "18-winter-ceiling-crack",
+      "file": "WinterCeilingCrack",
+      "youtube_title": "Ceiling Crack Only in Winter?",
+      "caption": "Ceiling crack that opens in winter and closes in summer: truss uplift.\n\nIn cold weather the bottom of a roof truss can arch up in the middle and lift the ceiling off an inside wall. The best explanation: the bottom chord stays warm in the insulation while the top sits in the cold, damp attic, soaks up moisture and gets a little longer. The ends are fixed, so it bows up.\n\nIt's cosmetic, not structural. In warmer weather the ceiling drops back down.\n\nSend this to someone who owns a house.",
+      "extra_tags": "#trussuplift #drywall"
+    },
+    {
+      "id": "19-weeping-tile-holes",
+      "file": "WhichWayDoDrainHolesFace",
+      "youtube_title": "Which Way Do Drain Pipe Holes Face?",
+      "caption": "Weeping tile holes: up or down? Down.\n\nThe perforated drain pipe around a basement sits beside the footing under crushed stone. Its job is draining water that rises up toward the foundation, not catching water falling on it. So the holes face down.\n\nSend this to someone who owns a house.",
+      "extra_tags": "#basement #foundation"
+    },
+    {
+      "id": "20-dark-stripes-on-walls",
+      "file": "DarkStripesOnOldWalls",
+      "youtube_title": "Dark Stripes on an Old Wall?",
+      "caption": "Dark stripes on walls that follow the studs: thermal bridging.\n\nWood studs carry heat through a wall more easily than insulation, so the surface over each stud runs a little cooler. Cool spots collect a little moisture, moisture holds dust, and over years without paint the dust shows the framing. In old plaster walls the lines can follow the wood lath instead.\n\nSend this to someone who owns a house.",
+      "extra_tags": "#insulation #oldhouse"
+    },
+    {
+      "id": "21-nail-pops",
+      "file": "NailPopsExplained",
+      "youtube_title": "Nail Pops: The Nail Didn't Move",
+      "caption": "Drywall nail pops: why nails pop out of new walls.\n\nIn newer homes the studs are still drying. They shrink and pull away from the drywall while the nail stays put. When someone leans on the wall, the drywall moves back to the stud and the nail head sticks out.\n\nCommon and cosmetic: drive the nail flush and touch up the surface.\n\nSend this to someone who owns a house.",
+      "extra_tags": "#drywall #newhome"
     }
   ]
 }
