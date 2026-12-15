@@ -223,6 +223,20 @@
         "tiktok": "90c569032d6a",
         "instagram": "90c569032d6a"
       }
+    },
+    "13b-brick-hook-test": {
+      "date": "2026-12-22",
+      "due": "2026-12-22T22:00:00.000Z",
+      "posts": {
+        "youtube": "6b21479718da75b414daa805",
+        "tiktok": "6b214798994ccb788178fdbb",
+        "instagram": "6b21479967c669f021e716c7"
+      },
+      "sig": {
+        "youtube": "6aaa19b4bec3",
+        "tiktok": "def3041894e1",
+        "instagram": "def3041894e1"
+      }
     }
   }
 }
