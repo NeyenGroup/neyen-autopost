@@ -3,20 +3,26 @@
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
-    "lookahead_days": 4,
+    "lookahead_days": 5,
     "youtube_category_id": "27",
     "hashtags": "#homeinspection #homeowner #buildingscience",
     "ideas_alert": 20,
     "_ideas_note": "ideas_left = unused ideas in construction-reels/IDEAS.md; updated with each batch",
     "_hashtag_note": "Instagram allows 5 hashtags per post: 3 here + 2 extra_tags per video. Caption line 1 = the searchable phrase (IG cuts off at ~125 chars).",
     "post_times_utc": [
-      "17:00",
       "22:00"
     ],
-    "_post_times_note": "2026-12-15 growth mandate: 2 a day (12:00 + 5 pm Toronto) from Dec 23. Buffer free = 10 scheduled posts per channel, so slots x lookahead_days must stay <= 9. Rules in neyen-growth/STRATEGY.md section 4.",
+    "_post_times_note": "2026-12-16 (D): Claude's own videos (lane 'growth') post alongside D's queue: growth slots 17:00 + 20:00 UTC (noon + 3 pm Toronto), D's videos keep 22:00 (5 pm). Never more than max_scheduled_per_channel (9) future posts per channel, because Buffer free holds 10. YouTube max 1/day. Rules: neyen-growth/STRATEGY.md section 4.",
     "youtube_max_per_day": 1,
     "youtube_time_utc": "22:00",
-    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. Extra videos get their YouTube post on the next free day at youtube_time_utc; TikTok/Instagram keep the video's own slot."
+    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. Extra videos get their YouTube post on the next free day at youtube_time_utc; TikTok/Instagram keep the video's own slot.",
+    "lanes": {
+      "growth": [
+        "17:00",
+        "20:00"
+      ]
+    },
+    "max_scheduled_per_channel": 9
   },
   "videos": [
     {
@@ -144,42 +150,48 @@
       "file": "WinterCeilingCrack",
       "youtube_title": "Ceiling Crack Only in Winter?",
       "caption": "Ceiling crack that opens in winter and closes in summer: truss uplift.\n\nIn cold weather the bottom of a roof truss can arch up in the middle and lift the ceiling off an inside wall. The best explanation: the bottom chord stays warm in the insulation while the top sits in the cold, damp attic, soaks up moisture and gets a little longer. The ends are fixed, so it bows up.\n\nIt's cosmetic, not structural. In warmer weather the ceiling drops back down.\n\nSend this to someone who owns a house.",
-      "extra_tags": "#trussuplift #drywall"
+      "extra_tags": "#trussuplift #drywall",
+      "lane": "growth"
     },
     {
       "id": "19-weeping-tile-holes",
       "file": "WhichWayDoDrainHolesFace",
       "youtube_title": "Which Way Do Drain Pipe Holes Face?",
       "caption": "Weeping tile holes: up or down? Down.\n\nThe perforated drain pipe around a basement sits beside the footing under crushed stone. Its job is draining water that rises up toward the foundation, not catching water falling on it. So the holes face down.\n\nSend this to someone who owns a house.",
-      "extra_tags": "#basement #foundation"
+      "extra_tags": "#basement #foundation",
+      "lane": "growth"
     },
     {
       "id": "20-dark-stripes-on-walls",
       "file": "DarkStripesOnOldWalls",
       "youtube_title": "Dark Stripes on an Old Wall?",
       "caption": "Dark stripes on walls that follow the studs: thermal bridging.\n\nWood studs carry heat through a wall more easily than insulation, so the surface over each stud runs a little cooler. Cool spots collect a little moisture, moisture holds dust, and over years without paint the dust shows the framing. In old plaster walls the lines can follow the wood lath instead.\n\nSend this to someone who owns a house.",
-      "extra_tags": "#insulation #oldhouse"
+      "extra_tags": "#insulation #oldhouse",
+      "lane": "growth"
     },
     {
       "id": "21-nail-pops",
       "file": "NailPopsExplained",
       "youtube_title": "Nail Pops: The Nail Didn't Move",
       "caption": "Drywall nail pops: why nails pop out of new walls.\n\nIn newer homes the studs are still drying. They shrink and pull away from the drywall while the nail stays put. When someone leans on the wall, the drywall moves back to the stud and the nail head sticks out.\n\nCommon and cosmetic: drive the nail flush and touch up the surface.\n\nSend this to someone who owns a house.",
-      "extra_tags": "#drywall #newhome"
+      "extra_tags": "#drywall #newhome",
+      "lane": "growth"
     },
     {
       "id": "22-wet-windows-inside",
       "file": "WaterInsideYourWindows",
       "youtube_title": "Water Inside Your Windows?",
       "caption": "Condensation on the inside of windows in winter: where the water comes from.\n\nA family of four puts 10 to 12 gallons of water into the air every week from showers, cooking, laundry and breathing. When that damp air touches cold glass, it cools to its dew point and turns back into water.\n\nVapour does no damage; liquid water does. Wet glass is a sign the air is too humid, so run your exhaust fans.\n\nSend this to someone who wakes up to wet windows.",
-      "extra_tags": "#condensation #winterhome"
+      "extra_tags": "#condensation #winterhome",
+      "lane": "growth"
     },
     {
       "id": "23-ice-dams",
       "file": "IceOnYourRoofEdge",
       "youtube_title": "Ice on Your Roof Edge?",
       "caption": "Ice dams on the roof: why ice builds up along the edge.\n\nWarm air escapes into the attic and melts the snow from underneath. The water runs down to the cold edge of the roof and freezes again. The next melt gets trapped behind that ice and can back up under the shingles and into the insulation.\n\nA good attic stays cold. Next time you see thick ice at the eaves, think attic, not weather.\n\nSend this to someone with icicles on their house.",
-      "extra_tags": "#icedam #roofing"
+      "extra_tags": "#icedam #roofing",
+      "lane": "growth"
     }
   ]
 }

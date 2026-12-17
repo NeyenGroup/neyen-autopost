@@ -166,10 +166,10 @@ def main():
         print(f"WARNING: no Buffer channel connected for: {', '.join(missing)}")
 
     # next free slot: the first daily slot after the last scheduled post, and at least 2 hours from now
-    def next_slot(after):
+    def next_slot(after, slots=None):
         day = after.date()
         while True:
-            for h, m in slots_of_day:
+            for h, m in (slots or slots_of_day):
                 t = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=dt.timezone.utc)
                 if t > after:
                     return t
@@ -212,7 +212,23 @@ def main():
         rec.setdefault("due_by", {})["youtube"] = due
         yt_count[t.date().isoformat()] = yt_count.get(t.date().isoformat(), 0) + 1
         return due
-    slot = next_slot(max([now + dt.timedelta(hours=2)] + dues))
+    # Lanes (2026-12-16, D: Claude's own videos run alongside D's queue). A video with "lane": "<name>" uses
+    # settings.lanes[name] as its daily slots and its own cursor; videos without a lane use post_times_utc.
+    lanes = settings.get("lanes") or {}
+    lane_of = {v["id"]: (v.get("lane") if v.get("lane") in lanes else None) for v in queue["videos"]}
+    def lane_slots(lane):
+        return [tuple(map(int, t.split(":"))) for t in sorted(lanes[lane])] if lane else slots_of_day
+    cursor = {}
+    for lane in [None] + list(lanes):
+        ld = [dt.datetime.fromisoformat(x["due"].replace("Z", "+00:00")) for k, x in state["scheduled"].items() if lane_of.get(k) == lane]
+        cursor[lane] = next_slot(max([now + dt.timedelta(hours=2)] + ld), lane_slots(lane))
+    # Buffer's free plan holds 10 scheduled posts per channel: never go past max_scheduled_per_channel (default 9).
+    cap = int(settings.get("max_scheduled_per_channel", 9))
+    future = {sv: 0 for sv in SERVICES}
+    for x in state["scheduled"].values():
+        for sv in x["posts"]:
+            if dt.datetime.fromisoformat(svc_due(x, sv).replace("Z", "+00:00")) > now:
+                future[sv] = future.get(sv, 0) + 1
 
     failures = 0
     # 1) retry channels that failed earlier, while their date is still in the future
@@ -225,17 +241,27 @@ def main():
             for s in channels:
                 if s in rec["posts"]:
                     continue
-                if s == "youtube" and yt_max and not yt_slot(rec):
-                    continue
+                if s == "youtube" and yt_max and "youtube" not in rec.get("due_by", {}):
+                    if future.get("youtube", 0) >= cap or not yt_slot(rec):
+                        continue
+                    future["youtube"] = future.get("youtube", 0) + 1
                 if dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) > now + dt.timedelta(minutes=30):
                     todo.append(s)
             if todo:
                 work.append((v, rec, todo))
-        elif slot.date() <= horizon:
+        else:
+            lane = lane_of.get(v["id"])
+            slot = cursor[lane]
+            if slot.date() > horizon or any(future.get(sv, 0) >= cap for sv in channels if sv != "youtube"):
+                continue
             rec = {"date": slot.date().isoformat(), "due": slot.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
-            todo = [s for s in channels if not (s == "youtube" and yt_max and not yt_slot(rec))]
+            todo = [sv for sv in channels if sv != "youtube"]
+            if "youtube" in channels and future.get("youtube", 0) < cap and not (yt_max and not yt_slot(rec)):
+                todo.append("youtube")
+            for sv in todo:
+                future[sv] = future.get(sv, 0) + 1
             work.append((v, rec, todo))
-            slot = next_slot(slot)
+            cursor[lane] = next_slot(slot, lane_slots(lane))
 
     # 0) captions/titles changed in queue.json? update posts already queued in Buffer (future ones only)
     by_id = {v["id"]: v for v in queue["videos"]}
