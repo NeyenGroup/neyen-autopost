@@ -172,14 +172,19 @@
       "date": "2026-12-18",
       "due": "2026-12-18T22:00:00.000Z",
       "posts": {
-        "youtube": "6b1c017284fb75f5440393ae",
-        "tiktok": "6b1c0172eadb57b0699c5986",
-        "instagram": "6b1c017384fb75f5440393b0"
+        "youtube": "6b25833d2b182f5020bf69eb",
+        "tiktok": "6b25833e44cf8408dadd1ddf",
+        "instagram": "6b25833fe7c97fdf6b2c0459"
       },
       "sig": {
-        "youtube": "6aaa19b4bec3",
-        "tiktok": "def3041894e1",
-        "instagram": "def3041894e1"
+        "youtube": "e9a5e6c66902",
+        "tiktok": "0563447d220c",
+        "instagram": "0563447d220c"
+      },
+      "media_rev": {
+        "youtube": 1,
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "14-spot-the-problem-1-window": {
@@ -228,14 +233,19 @@
       "date": "2026-12-22",
       "due": "2026-12-22T22:00:00.000Z",
       "posts": {
-        "youtube": "6b21479718da75b414daa805",
-        "tiktok": "6b214798994ccb788178fdbb",
-        "instagram": "6b21479967c669f021e716c7"
+        "youtube": "6b258340582f23ac1bff4ffe",
+        "tiktok": "6b2583412b182f5020bf6a84",
+        "instagram": "6b258342e7c97fdf6b2c045c"
       },
       "sig": {
-        "youtube": "6aaa19b4bec3",
-        "tiktok": "def3041894e1",
-        "instagram": "def3041894e1"
+        "youtube": "e9a5e6c66902",
+        "tiktok": "0563447d220c",
+        "instagram": "0563447d220c"
+      },
+      "media_rev": {
+        "youtube": 1,
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "18-winter-ceiling-crack": {
@@ -313,6 +323,18 @@
       "sig": {
         "tiktok": "6f4083079545",
         "instagram": "6f4083079545"
+      }
+    },
+    "24-which-way-air-leaks": {
+      "date": "2026-12-20",
+      "due": "2026-12-20T17:00:00.000Z",
+      "posts": {
+        "tiktok": "6b258343e7c97fdf6b2c047c",
+        "instagram": "6b258343582f23ac1bff501b"
+      },
+      "sig": {
+        "tiktok": "1d0e37b032df",
+        "instagram": "1d0e37b032df"
       }
     }
   }
