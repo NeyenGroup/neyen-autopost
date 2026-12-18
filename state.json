@@ -243,11 +243,16 @@
       "due": "2026-12-17T17:00:00.000Z",
       "posts": {
         "tiktok": "6b23dfd71faaa09d20abe5bc",
-        "instagram": "6b23dfd701454e4db359049f"
+        "instagram": "6b23dfd701454e4db359049f",
+        "youtube": "6b2530d418f908a548d58fae"
       },
       "sig": {
         "tiktok": "14255678563a",
-        "instagram": "14255678563a"
+        "instagram": "14255678563a",
+        "youtube": "8896823f852a"
+      },
+      "due_by": {
+        "youtube": "2026-12-23T22:00:00.000Z"
       }
     },
     "19-weeping-tile-holes": {
@@ -272,6 +277,42 @@
       "sig": {
         "tiktok": "9d5083c69413",
         "instagram": "9d5083c69413"
+      }
+    },
+    "21-nail-pops": {
+      "date": "2026-12-18",
+      "due": "2026-12-18T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b2530d6897aab219c5d2be8",
+        "instagram": "6b2530d7860507697dea0606"
+      },
+      "sig": {
+        "tiktok": "ca81b7a9a93a",
+        "instagram": "ca81b7a9a93a"
+      }
+    },
+    "22-wet-windows-inside": {
+      "date": "2026-12-19",
+      "due": "2026-12-19T17:00:00.000Z",
+      "posts": {
+        "tiktok": "6b2530d860466eaf3e73ebc0",
+        "instagram": "6b2530d8170ef80f0f236c62"
+      },
+      "sig": {
+        "tiktok": "4486289ed3b3",
+        "instagram": "4486289ed3b3"
+      }
+    },
+    "23-ice-dams": {
+      "date": "2026-12-19",
+      "due": "2026-12-19T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b2530d93eb12fc3b6f414c0",
+        "instagram": "6b2530da18f908a548d59111"
+      },
+      "sig": {
+        "tiktok": "6f4083079545",
+        "instagram": "6f4083079545"
       }
     }
   }
