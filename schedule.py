@@ -105,6 +105,15 @@ mutation EditPost($input: EditPostInput!) {
 }"""
 
 
+DELETE = """
+mutation DeletePost($input: DeletePostInput!) {
+  deletePost(input: $input) {
+    __typename
+    ... on MutationError { message }
+  }
+}"""
+
+
 def sig(inp):
     """Fingerprint of the editable text of a post (caption + YouTube title)."""
     title = inp.get("metadata", {}).get("youtube", {}).get("title", "")
@@ -293,6 +302,58 @@ def main():
             except Exception as e:
                 failures += 1
                 print(f"  FAIL update {vid} on {svc}: {e}")
+
+    # 0b) video swapped in queue.json (media_rev raised)? Buffer can't change the video of a queued post,
+    #     so delete the future post and re-create it with the same time + caption and the new file.
+    for vid, rec in state["scheduled"].items():
+        v = by_id.get(vid)
+        want_rev = int((v or {}).get("media_rev", 0))
+        if not v or want_rev == 0:
+            continue
+        revs = rec.setdefault("media_rev", {})
+        svcs = [sv for sv in channels if sv in rec["posts"] or sv in rec.get("swap_pending", [])]
+        for svc in svcs:
+            if revs.get(svc, 0) >= want_rev:
+                continue
+            if dt.datetime.fromisoformat(svc_due(rec, svc).replace("Z", "+00:00")) <= now + dt.timedelta(minutes=45):
+                continue  # too close to (or past) posting time: leave the old version
+            path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
+            url = f"{base}/media/{v['file']}.mp4"
+            if not base or not os.path.exists(path) or not url_ok(url):
+                print(f"  SWAP WAIT {vid} on {svc}: new media not reachable yet ({url})")
+                continue
+            if dry:
+                print(f"  [dry-run] would swap video of {vid} on {svc} -> {v['file']}.mp4 (rev {want_rev})")
+                continue
+            try:
+                old = rec["posts"].get(svc)
+                if old:
+                    res = gql(key, DELETE, {"input": {"id": old}})["deletePost"]
+                    if "Error" in res["__typename"]:
+                        failures += 1
+                        print(f"  FAIL swap-delete {vid} on {svc}: {res.get('message')}")
+                        continue
+                    del rec["posts"][svc]
+                    rec.setdefault("swap_pending", [])
+                    if svc not in rec["swap_pending"]:
+                        rec["swap_pending"].append(svc)
+                thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
+                inp = build_input(svc, channels[svc]["id"], v, settings, svc_due(rec, svc), url, thumb)
+                res = gql(key, CREATE, {"input": inp})["createPost"]
+                if res["__typename"] == "PostActionSuccess":
+                    rec["posts"][svc] = res["post"]["id"]
+                    rec.setdefault("sig", {})[svc] = sig(inp)
+                    revs[svc] = want_rev
+                    rec["swap_pending"] = [x for x in rec.get("swap_pending", []) if x != svc]
+                    if not rec["swap_pending"]:
+                        rec.pop("swap_pending")
+                    print(f"  SWAPPED video of {vid} on {svc}: post {res['post']['id']}")
+                else:
+                    failures += 1
+                    print(f"  FAIL swap-create {vid} on {svc}: {res.get('message')} (will retry next run)")
+            except Exception as e:
+                failures += 1
+                print(f"  FAIL swap {vid} on {svc}: {e}")
 
     if not work:
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")

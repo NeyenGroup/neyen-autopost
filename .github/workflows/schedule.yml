@@ -5,6 +5,7 @@ name: Schedule posts in Buffer
 on:
   schedule:
     - cron: "17 12 * * *"   # every day ~12:17 UTC (GitHub may run it a little late)
+    - cron: "17 18 * * *"   # second pass ~18:17 UTC: picks up videos/swaps pushed by the 8:30 local daily run
   workflow_dispatch:
     inputs:
       dry_run:
