@@ -270,11 +270,16 @@
       "due": "2026-12-17T20:00:00.000Z",
       "posts": {
         "tiktok": "6b23dfd81faaa09d20abe8fd",
-        "instagram": "6b23dfd901454e4db35904af"
+        "instagram": "6b23dfd901454e4db35904af",
+        "youtube": "6b267fcea35e6e409dc54c34"
       },
       "sig": {
         "tiktok": "9d36cbacfa6c",
-        "instagram": "9d36cbacfa6c"
+        "instagram": "9d36cbacfa6c",
+        "youtube": "ccde889ebf31"
+      },
+      "due_by": {
+        "youtube": "2026-12-24T22:00:00.000Z"
       }
     },
     "20-dark-stripes-on-walls": {
@@ -335,6 +340,18 @@
       "sig": {
         "tiktok": "1d0e37b032df",
         "instagram": "1d0e37b032df"
+      }
+    },
+    "25-mildew-behind-couch": {
+      "date": "2026-12-20",
+      "due": "2026-12-20T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b267fd0d0c4ec9f2a5fb7db",
+        "instagram": "6b267fd087352906be24de8e"
+      },
+      "sig": {
+        "tiktok": "aeec697900ad",
+        "instagram": "aeec697900ad"
       }
     }
   }
