@@ -127,17 +127,21 @@
     },
     {
       "id": "15-spot-the-problem-2-sill",
-      "file": "SpotTheProblem2Sill",
+      "file": "SpotTheProblem2Sill_v4",
       "youtube_title": "Can You Spot the Sill Problem?",
-      "caption": "Window sill slope: spot the problem #2. Two sills, one is wrong.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.",
-      "extra_tags": "#windowsill #spottheproblem"
+      "caption": "Window sill slope: spot the problem #2. Two sills, one is wrong.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.\n\nSend this to someone with an older house.",
+      "extra_tags": "#windowsill #spottheproblem",
+      "media_rev": 1,
+      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/SillStory.tsx, BATCH11_FOR_REVIEW.md)."
     },
     {
       "id": "16-spot-the-problem-3-tree",
-      "file": "SpotTheProblem3Tree",
+      "file": "SpotTheProblem3Tree_v4",
       "youtube_title": "Can You Spot This Yard Problem?",
-      "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.",
-      "extra_tags": "#trees #spottheproblem"
+      "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.\n\nSend this to someone with a big tree by the house.",
+      "extra_tags": "#trees #spottheproblem",
+      "media_rev": 1,
+      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/TreeStory.tsx, BATCH11_FOR_REVIEW.md)."
     },
     {
       "id": "13b-brick-hook-test",
