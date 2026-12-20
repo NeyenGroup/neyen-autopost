@@ -205,28 +205,38 @@
       "date": "2026-12-20",
       "due": "2026-12-20T22:00:00.000Z",
       "posts": {
-        "youtube": "6b1ea0f257640054287f1fb2",
-        "tiktok": "6b1ea0f24e5641fbccc5fb29",
-        "instagram": "6b1ea0f24e5641fbccc5fb2b"
+        "youtube": "6b27d2618853afb10b322529",
+        "tiktok": "6b27d262544619e1600be527",
+        "instagram": "6b27d263544619e1600be667"
       },
       "sig": {
-        "youtube": "1e22ac89e061",
-        "tiktok": "6e07101ce902",
-        "instagram": "6e07101ce902"
+        "youtube": "10f30f1fdd8d",
+        "tiktok": "f86cf30679ce",
+        "instagram": "f86cf30679ce"
+      },
+      "media_rev": {
+        "youtube": 1,
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "16-spot-the-problem-3-tree": {
       "date": "2026-12-21",
       "due": "2026-12-21T22:00:00.000Z",
       "posts": {
-        "youtube": "6b1ff8eb0341c2c04f34d05a",
-        "tiktok": "6b1ff8ebfbcd0651a0c1496e",
-        "instagram": "6b1ff8ec2311d6634967f490"
+        "youtube": "6b27d265425e7504c4a75a1e",
+        "tiktok": "6b27d266425e7504c4a75a1f",
+        "instagram": "6b27d267544619e1600be72c"
       },
       "sig": {
-        "youtube": "d2149ccb084e",
-        "tiktok": "90c569032d6a",
-        "instagram": "90c569032d6a"
+        "youtube": "994eaaba79bb",
+        "tiktok": "7150a11bbbeb",
+        "instagram": "7150a11bbbeb"
+      },
+      "media_rev": {
+        "youtube": 1,
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "13b-brick-hook-test": {
@@ -287,11 +297,16 @@
       "due": "2026-12-18T17:00:00.000Z",
       "posts": {
         "tiktok": "6b23dfda1faaa09d20abe900",
-        "instagram": "6b23dfda01454e4db35906a3"
+        "instagram": "6b23dfda01454e4db35906a3",
+        "youtube": "6b27d269425e7504c4a75abb"
       },
       "sig": {
         "tiktok": "9d5083c69413",
-        "instagram": "9d5083c69413"
+        "instagram": "9d5083c69413",
+        "youtube": "df7aa07dccac"
+      },
+      "due_by": {
+        "youtube": "2026-12-25T22:00:00.000Z"
       }
     },
     "21-nail-pops": {
