@@ -7,8 +7,9 @@ Runs daily from GitHub Actions (.github/workflows/schedule.yml). Standard librar
   MEDIA_BASE_URL   public base URL of the media/ folder, e.g. https://<user>.github.io/neyen-autopost
   DRY_RUN=1        print what would be scheduled, call nothing
 
-Each run: picks the next unscheduled videos from queue.json, one per day at settings.post_time_utc, until the schedule
-reaches today + settings.lookahead_days, creates one Buffer post per channel, and records the result in state.json.
+Each run: picks the next unscheduled videos from queue.json for TikTok + Instagram at their slots, until the schedule
+reaches today + settings.lookahead_days, and records the result in state.json. YouTube gets one "pick" a day: the best
+TikTok/Instagram performer not yet on YouTube (see the YOUTUBE comment in main).
 A channel that fails is retried on the next run (if its date is still in the future).
 """
 import datetime as dt
@@ -140,6 +141,39 @@ def failed_posts(key, channel):
     return [e["node"] for e in edges]
 
 
+METRICS = """
+query Sent($org: OrganizationId!, $ch: ChannelId!, $after: String) {
+  posts(first: 50, after: $after, input: { organizationId: $org, filter: { status: [sent], channelIds: [$ch] } }) {
+    edges { node { id metrics { type value unit } metricsUpdatedAt } }
+    pageInfo { hasNextPage endCursor }
+  }
+}"""
+
+
+def sent_posts_metrics(key, channel, pages=3):
+    """Read-only: sent posts on this channel with Buffer's normalized metrics."""
+    out, after = [], None
+    for _ in range(pages):
+        res = gql(key, METRICS, {"org": channel["org"], "ch": channel["id"], "after": after})["posts"]
+        out += [e["node"] for e in (res["edges"] or [])]
+        if not res["pageInfo"]["hasNextPage"]:
+            break
+        after = res["pageInfo"]["endCursor"]
+    return out
+
+
+WEIGHTS = {"views": 1, "reactions": 3, "comments": 5, "shares": 10, "reposts": 10, "saves": 10}
+
+
+def pick_score(rec):
+    """TikTok + Instagram performance of one video, weighted toward shares and saves."""
+    total = 0.0
+    for m in (rec.get("metrics") or {}).values():
+        views = m.get("views") or m.get("impressions") or m.get("reach") or 0
+        total += views + sum(w * (m.get(k) or 0) for k, w in WEIGHTS.items() if k != "views")
+    return total
+
+
 def sig(inp):
     """Fingerprint of the editable text of a post (caption + YouTube title)."""
     title = inp.get("metadata", {}).get("youtube", {}).get("title", "")
@@ -162,7 +196,7 @@ def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     elif svc == "youtube":
         inp["metadata"] = {
             "youtube": {
-                "title": v["youtube_title"][:100],
+                "title": (v.get("youtube_title_short") or v["youtube_title"])[:100],
                 "categoryId": settings.get("youtube_category_id", "27"),
                 "privacy": "public",
                 "type": "short",
@@ -212,13 +246,14 @@ def main():
 
     dues = [dt.datetime.fromisoformat(x["due"].replace("Z", "+00:00")) for x in state["scheduled"].values()]
 
-    # youtube_max_per_day (D, 2026-12-15, after hitting a YouTube upload limit): at most N YouTube uploads per UTC day.
-    # A video whose day is full gets its YouTube post on the next day with room, at youtube_time_utc; Instagram and
-    # TikTok keep the video's own slot. A YouTube post past the lookahead horizon waits for a later run.
-    # 2026-12-20 (D, Buffer still sent "limit" notices): days are counted in Toronto time, Claude's growth-lane videos
-    # wait for YouTube while any of D's videos still waits for its YouTube slot, a video with "youtube": false never goes
-    # to YouTube, and a YouTube post Buffer could not publish is retried once on a later free day.
-    # Buffer's own error text for failed YouTube posts is saved in state.json "youtube_errors".
+    # YOUTUBE (D, 2026-12-20): Buffer free + YouTube allow 1 Short a day, so YouTube is a daily "pick":
+    # new videos go to TikTok + Instagram only; each run fills the next empty YouTube day (today or tomorrow, Toronto
+    # time, at youtube_time_utc) with the best-performing video that has been on TikTok/IG for youtube_pick_min_hours
+    # and was never on YouTube. Score = Buffer's TikTok + Instagram metrics, weighted toward shares and saves
+    # (see pick_score). No metrics yet -> the oldest such video from D's queue (no lane), else the oldest of all.
+    # Each pick is logged in state.json "youtube_picks". "youtube": false on a video keeps it off YouTube.
+    # A YouTube post Buffer could not publish goes back into the pool (once, youtube_retries); Buffer's error text
+    # is saved in state.json "youtube_errors".
     def svc_due(rec, svc):
         return rec.get("due_by", {}).get(svc, rec["due"])
 
@@ -244,12 +279,31 @@ def main():
                     rec["youtube_failed"] = rec.get("youtube_failed", 0) + 1
                     if rec["youtube_failed"] > int(settings.get("youtube_retries", 1)):
                         rec["youtube_skipped"] = "failed in Buffer"
-                    print(f"  {vid}: YouTube {'gives up' if rec.get('youtube_skipped') else 'will retry on the next free day'}")
+                    print(f"  {vid}: YouTube {'gives up' if rec.get('youtube_skipped') else 'goes back into the YouTube pick pool'}")
             state["youtube_errors"] = log[-15:]
         except Exception as e:  # reading errors must never stop the posting
             print(f"  (could not read failed YouTube posts: {e})")
 
-    yt_max = int(settings.get("youtube_max_per_day") or 0)
+    # TikTok/Instagram performance from Buffer (read-only), saved per video in state.json "metrics"
+    if key:
+        by_post = {}
+        for k, x in state["scheduled"].items():
+            for sv in ("tiktok", "instagram"):
+                if x["posts"].get(sv):
+                    by_post[x["posts"][sv]] = (k, x, sv)
+        for sv in ("tiktok", "instagram"):
+            if sv not in channels:
+                continue
+            try:
+                for p in sent_posts_metrics(key, channels[sv]):
+                    if p["id"] in by_post:
+                        k, x, s = by_post[p["id"]]
+                        m = {q["type"]: q["value"] for q in (p.get("metrics") or []) if q.get("unit") == "count"}
+                        x.setdefault("metrics", {})[s] = dict(m, at=p.get("metricsUpdatedAt"))
+            except Exception as e:
+                print(f"  (could not read {sv} metrics from Buffer: {e})")
+
+    yt_max = int(settings.get("youtube_max_per_day") or 1)
     yh, ym = map(int, settings.get("youtube_time_utc", settings.get("post_time_utc", "22:00")).split(":"))
     yt_count = {}
     for x in state["scheduled"].values():
@@ -258,54 +312,11 @@ def main():
         if "youtube" in x["posts"] or "youtube" in x.get("due_by", {}):
             d = tday(svc_due(x, "youtube")).isoformat()
             yt_count[d] = yt_count.get(d, 0) + 1
-    def yt_slot(rec):
-        """Assign (once) the YouTube due time for rec; None if it falls past the horizon."""
-        if "youtube" in rec.get("due_by", {}):
-            return rec["due_by"]["youtube"]
-        own = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
-        # youtube_time_utc (22:00) falls on the same Toronto date as the UTC date, so `day` works as both
-        day = max(tday(own), tday(now + dt.timedelta(hours=2)))
-        while yt_count.get(day.isoformat(), 0) >= yt_max:
-            day += dt.timedelta(days=1)
-        if day == tday(own) and own > now + dt.timedelta(hours=2):
-            t = own
-        else:
-            t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
-            if t <= now + dt.timedelta(hours=2):
-                day += dt.timedelta(days=1)
-                while yt_count.get(day.isoformat(), 0) >= yt_max:
-                    day += dt.timedelta(days=1)
-                t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
-        if t.date() > horizon:
-            return None
-        due = t.strftime("%Y-%m-%dT%H:%M:00.000Z")
-        rec.setdefault("due_by", {})["youtube"] = due
-        yt_count[tday(t).isoformat()] = yt_count.get(tday(t).isoformat(), 0) + 1
-        return due
+
     # Lanes (2026-12-16, D: Claude's own videos run alongside D's queue). A video with "lane": "<name>" uses
     # settings.lanes[name] as its daily slots and its own cursor; videos without a lane use post_times_utc.
     lanes = settings.get("lanes") or {}
     lane_of = {v["id"]: (v.get("lane") if v.get("lane") in lanes else None) for v in queue["videos"]}
-    # D's videos (no lane) that still wait for a YouTube slot; while any do, growth-lane videos don't take one.
-    def wants_yt(v):
-        rec = state["scheduled"].get(v["id"])
-        return v.get("youtube", True) is not False and not (rec and (
-            "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}) or rec.get("youtube_skipped")))
-    d_waiting = {v["id"] for v in queue["videos"] if lane_of[v["id"]] is None and wants_yt(v)}
-    def yt_allowed(v, rec):
-        if v.get("youtube", True) is False:
-            rec["youtube_skipped"] = 'queue.json "youtube": false'
-            return False
-        if rec.get("youtube_skipped"):
-            return False
-        return lane_of[v["id"]] is None or not d_waiting
-    def take_yt(v, rec):
-        """Reserve a YouTube slot for v (sets rec due_by youtube); False if it has to wait or skip."""
-        if not yt_allowed(v, rec) or future.get("youtube", 0) >= cap or (yt_max and not yt_slot(rec)):
-            return False
-        d_waiting.discard(v["id"])
-        future["youtube"] = future.get("youtube", 0) + 1
-        return True
     def lane_slots(lane):
         return [tuple(map(int, t.split(":"))) for t in sorted(lanes[lane])] if lane else slots_of_day
     cursor = {}
@@ -322,21 +333,17 @@ def main():
 
     failures = 0
     # 1) retry channels that failed earlier, while their date is still in the future
-    # 2) schedule new videos
+    # 2) schedule new videos (TikTok + Instagram only; YouTube comes from the daily pick below)
     work = []
-    # D's videos first, so they claim YouTube days before growth-lane videos (TikTok/IG slots are per lane, unaffected)
-    for v in sorted(queue["videos"], key=lambda v: lane_of[v["id"]] is not None):
+    for v in queue["videos"]:
         rec = state["scheduled"].get(v["id"])
         if rec:
             todo = []
             for s in channels:
                 if s in rec["posts"]:
                     continue
-                if s == "youtube" and (rec.get("youtube_skipped") or v.get("youtube", True) is False):
-                    continue
-                if s == "youtube" and yt_max and "youtube" not in rec.get("due_by", {}):
-                    if not take_yt(v, rec):
-                        continue
+                if s == "youtube" and "youtube" not in rec.get("due_by", {}):
+                    continue  # not picked for YouTube (yet)
                 if dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) > now + dt.timedelta(minutes=30):
                     todo.append(s)
             if todo:
@@ -350,10 +357,65 @@ def main():
             todo = [sv for sv in channels if sv != "youtube"]
             for sv in todo:
                 future[sv] = future.get(sv, 0) + 1
-            if "youtube" in channels and take_yt(v, rec):
-                todo.append("youtube")
             work.append((v, rec, todo))
             cursor[lane] = next_slot(slot, lane_slots(lane))
+
+    # 3) the daily YouTube pick
+    min_age = dt.timedelta(hours=float(settings.get("youtube_pick_min_hours", 48)))
+    retries = int(settings.get("youtube_retries", 1))
+    def first_post(rec):
+        return min(dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) for s in ("tiktok", "instagram") if s in rec["posts"])
+    pool = []
+    for v in queue["videos"]:
+        rec = state["scheduled"].get(v["id"])
+        if not rec or not any(s in rec["posts"] for s in ("tiktok", "instagram")):
+            continue
+        if "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}) or rec.get("youtube_skipped"):
+            continue
+        if v.get("youtube", True) is False or rec.get("youtube_failed", 0) > retries:
+            continue
+        if now - first_post(rec) < min_age:
+            continue
+        title = v.get("youtube_title_short") or v["youtube_title"]
+        if len(title) >= 40:
+            print(f"  (YouTube pick skips {v['id']}: title is {len(title)} chars, needs youtube_title_short under 40)")
+            continue
+        pool.append((pick_score(rec), first_post(rec), v, rec))
+    have_stats = any(sc > 0 for sc, *_ in pool)
+    def rank(item):
+        sc, first, v, rec = item
+        if have_stats:
+            return (-sc, first)
+        return (lane_of[v["id"]] is not None, first)  # no stats: D's oldest first, then the oldest of ours
+    pool.sort(key=rank)
+    if pool:
+        print("\nYouTube pick pool (" + ("score = TikTok+IG views + 3 likes + 5 comments + 10 shares + 10 saves" if have_stats
+              else "no TikTok/IG stats yet: oldest of D's queue first") + "):")
+        for sc, first, v, rec in pool[:8]:
+            print(f"  {v['id']:<32} score {sc:>7.0f}   on TikTok/IG since {first:%Y-%m-%d}")
+    for add in range(2):  # today, then tomorrow (Toronto)
+        day = tday(now) + dt.timedelta(days=add)
+        t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
+        if t <= now + dt.timedelta(hours=1) or yt_count.get(day.isoformat(), 0) >= yt_max:
+            continue
+        if not pool or "youtube" not in channels:
+            print(f"YouTube pick for {day}: nothing eligible")
+            break
+        if future.get("youtube", 0) >= cap:
+            break
+        sc, first, v, rec = pool.pop(0)
+        due = t.strftime("%Y-%m-%dT%H:%M:00.000Z")
+        rec.setdefault("due_by", {})["youtube"] = due
+        yt_count[day.isoformat()] = yt_count.get(day.isoformat(), 0) + 1
+        future["youtube"] = future.get("youtube", 0) + 1
+        why = f"score {sc:.0f}" if have_stats else "fallback: no TikTok/IG stats, oldest " + ("of D's queue" if lane_of[v["id"]] is None else "video")
+        print(f"YouTube pick for {day}: {v['id']} ({why})")
+        if not dry:
+            state.setdefault("youtube_picks", []).append({"day": day.isoformat(), "video": v["id"], "score": round(sc), "why": why,
+                                                          "picked_at": now.strftime("%Y-%m-%dT%H:%MZ")})
+            state["youtube_picks"] = state["youtube_picks"][-60:]
+        work.append((v, rec, ["youtube"]))
+        break  # one pick per run; the next run fills the next day with fresher numbers
 
     # 0) captions/titles changed in queue.json? update posts already queued in Buffer (future ones only)
     by_id = {v["id"]: v for v in queue["videos"]}

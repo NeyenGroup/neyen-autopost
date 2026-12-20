@@ -15,7 +15,7 @@
     "_post_times_note": "2026-12-16 (D): Claude's own videos (lane 'growth') post alongside D's queue: growth slots 17:00 + 20:00 UTC (noon + 3 pm Toronto), D's videos keep 22:00 (5 pm). Never more than max_scheduled_per_channel (9) future posts per channel, because Buffer free holds 10. YouTube max 1/day. Rules: neyen-growth/STRATEGY.md section 4.",
     "youtube_max_per_day": 1,
     "youtube_time_utc": "22:00",
-    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. 2026-12-20 (D, still getting Buffer limit notices): the day is the Toronto calendar day; D's videos (no lane) get the YouTube slot first and growth-lane videos wait while any of D's videos still waits for YouTube; \"youtube\": false on a video keeps it off YouTube; a YouTube post Buffer could not publish is retried once (youtube_retries) on the next free day, and Buffer's error text is saved in state.json youtube_errors. TikTok/Instagram keep each video's own slot.",
+    "_youtube_note": "2026-12-20 (D: channel verified, staying on Buffer free): YouTube gets 1 Short per Toronto day, chosen by a daily pick. New videos go to TikTok + Instagram only. Each workflow run fills the next empty YouTube day (today or tomorrow, at youtube_time_utc) with the best TikTok+IG performer (Buffer metrics: views + 3 likes + 5 comments + 10 shares + 10 saves) that has been out youtube_pick_min_hours and was never on YouTube; no stats -> oldest of D's queue. Picks are logged in state.json youtube_picks. \"youtube\": false keeps a video off YouTube; youtube_title_short overrides a title of 40+ chars. A failed YouTube post goes back into the pool once (youtube_retries); Buffer's error text is in state.json youtube_errors.",
     "lanes": {
       "growth": [
         "17:00",
@@ -23,7 +23,8 @@
       ]
     },
     "max_scheduled_per_channel": 9,
-    "youtube_retries": 1
+    "youtube_retries": 1,
+    "youtube_pick_min_hours": 48
   },
   "videos": [
     {
