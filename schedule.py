@@ -24,6 +24,18 @@ API = "https://api.buffer.com"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SERVICES = ("instagram", "tiktok", "youtube")
 COVER_TAIL_MS = 600  # each post video ends on its cover for 0.6 s
+try:
+    from zoneinfo import ZoneInfo
+    TORONTO = ZoneInfo("America/Toronto")
+except Exception:  # no tz database (e.g. Windows without tzdata): EST is close enough for day counting
+    TORONTO = dt.timezone(dt.timedelta(hours=-5))
+
+
+def tday(when):
+    """Toronto calendar date of a datetime or an ISO 'Z' string."""
+    if isinstance(when, str):
+        when = dt.datetime.fromisoformat(when.replace("Z", "+00:00"))
+    return when.astimezone(TORONTO).date()
 
 
 def load(name, default):
@@ -81,7 +93,7 @@ def get_channels(key):
         for c in chans:
             svc = c["service"].lower()
             if svc in SERVICES and svc not in found:
-                found[svc] = c
+                found[svc] = dict(c, org=org["id"])
     return found
 
 
@@ -112,6 +124,20 @@ mutation DeletePost($input: DeletePostInput!) {
     ... on MutationError { message }
   }
 }"""
+
+
+FAILED = """
+query Failed($org: OrganizationId!, $ch: ChannelId!) {
+  posts(first: 50, input: { organizationId: $org, filter: { status: [error], channelIds: [$ch] } }) {
+    edges { node { id dueAt error { message supportUrl } } }
+  }
+}"""
+
+
+def failed_posts(key, channel):
+    """Read-only: posts on this channel that Buffer could not publish, with Buffer's error message."""
+    edges = gql(key, FAILED, {"org": channel["org"], "ch": channel["id"]})["posts"]["edges"] or []
+    return [e["node"] for e in edges]
 
 
 def sig(inp):
@@ -189,24 +215,59 @@ def main():
     # youtube_max_per_day (D, 2026-12-15, after hitting a YouTube upload limit): at most N YouTube uploads per UTC day.
     # A video whose day is full gets its YouTube post on the next day with room, at youtube_time_utc; Instagram and
     # TikTok keep the video's own slot. A YouTube post past the lookahead horizon waits for a later run.
-    yt_max = int(settings.get("youtube_max_per_day") or 0)
-    yh, ym = map(int, settings.get("youtube_time_utc", settings.get("post_time_utc", "22:00")).split(":"))
+    # 2026-12-20 (D, Buffer still sent "limit" notices): days are counted in Toronto time, Claude's growth-lane videos
+    # wait for YouTube while any of D's videos still waits for its YouTube slot, a video with "youtube": false never goes
+    # to YouTube, and a YouTube post Buffer could not publish is retried once on a later free day.
+    # Buffer's own error text for failed YouTube posts is saved in state.json "youtube_errors".
     def svc_due(rec, svc):
         return rec.get("due_by", {}).get(svc, rec["due"])
+
+    if key and "youtube" in channels:
+        try:
+            fails = failed_posts(key, channels["youtube"])
+            by_post = {x["posts"].get("youtube"): (k, x) for k, x in state["scheduled"].items() if x["posts"].get("youtube")}
+            log = state.setdefault("youtube_errors", [])
+            seen = {e.get("post") for e in log}
+            for p in fails:
+                msg = (p.get("error") or {}).get("message", "")
+                if p["id"] not in seen:
+                    log.append({"post": p["id"], "due": p.get("dueAt"), "video": by_post.get(p["id"], ("?",))[0],
+                                "message": msg, "help": (p.get("error") or {}).get("supportUrl")})
+                    print(f"  YouTube post failed in Buffer ({p.get('dueAt')}): {msg}")
+                if p["id"] in by_post and not dry:
+                    vid, rec = by_post[p["id"]]
+                    # the failed try still used that day's YouTube slot
+                    rec.setdefault("youtube_failed_days", []).append(tday(svc_due(rec, "youtube")).isoformat())
+                    del rec["posts"]["youtube"]
+                    rec.get("due_by", {}).pop("youtube", None)
+                    rec.get("sig", {}).pop("youtube", None)
+                    rec["youtube_failed"] = rec.get("youtube_failed", 0) + 1
+                    if rec["youtube_failed"] > int(settings.get("youtube_retries", 1)):
+                        rec["youtube_skipped"] = "failed in Buffer"
+                    print(f"  {vid}: YouTube {'gives up' if rec.get('youtube_skipped') else 'will retry on the next free day'}")
+            state["youtube_errors"] = log[-15:]
+        except Exception as e:  # reading errors must never stop the posting
+            print(f"  (could not read failed YouTube posts: {e})")
+
+    yt_max = int(settings.get("youtube_max_per_day") or 0)
+    yh, ym = map(int, settings.get("youtube_time_utc", settings.get("post_time_utc", "22:00")).split(":"))
     yt_count = {}
     for x in state["scheduled"].values():
+        for d in x.get("youtube_failed_days", []):
+            yt_count[d] = yt_count.get(d, 0) + 1
         if "youtube" in x["posts"] or "youtube" in x.get("due_by", {}):
-            d = svc_due(x, "youtube")[:10]
+            d = tday(svc_due(x, "youtube")).isoformat()
             yt_count[d] = yt_count.get(d, 0) + 1
     def yt_slot(rec):
         """Assign (once) the YouTube due time for rec; None if it falls past the horizon."""
         if "youtube" in rec.get("due_by", {}):
             return rec["due_by"]["youtube"]
         own = dt.datetime.fromisoformat(rec["due"].replace("Z", "+00:00"))
-        day = max(own.date(), (now + dt.timedelta(hours=2)).date())
+        # youtube_time_utc (22:00) falls on the same Toronto date as the UTC date, so `day` works as both
+        day = max(tday(own), tday(now + dt.timedelta(hours=2)))
         while yt_count.get(day.isoformat(), 0) >= yt_max:
             day += dt.timedelta(days=1)
-        if day == own.date() and own > now + dt.timedelta(hours=2):
+        if day == tday(own) and own > now + dt.timedelta(hours=2):
             t = own
         else:
             t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
@@ -219,12 +280,32 @@ def main():
             return None
         due = t.strftime("%Y-%m-%dT%H:%M:00.000Z")
         rec.setdefault("due_by", {})["youtube"] = due
-        yt_count[t.date().isoformat()] = yt_count.get(t.date().isoformat(), 0) + 1
+        yt_count[tday(t).isoformat()] = yt_count.get(tday(t).isoformat(), 0) + 1
         return due
     # Lanes (2026-12-16, D: Claude's own videos run alongside D's queue). A video with "lane": "<name>" uses
     # settings.lanes[name] as its daily slots and its own cursor; videos without a lane use post_times_utc.
     lanes = settings.get("lanes") or {}
     lane_of = {v["id"]: (v.get("lane") if v.get("lane") in lanes else None) for v in queue["videos"]}
+    # D's videos (no lane) that still wait for a YouTube slot; while any do, growth-lane videos don't take one.
+    def wants_yt(v):
+        rec = state["scheduled"].get(v["id"])
+        return v.get("youtube", True) is not False and not (rec and (
+            "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}) or rec.get("youtube_skipped")))
+    d_waiting = {v["id"] for v in queue["videos"] if lane_of[v["id"]] is None and wants_yt(v)}
+    def yt_allowed(v, rec):
+        if v.get("youtube", True) is False:
+            rec["youtube_skipped"] = 'queue.json "youtube": false'
+            return False
+        if rec.get("youtube_skipped"):
+            return False
+        return lane_of[v["id"]] is None or not d_waiting
+    def take_yt(v, rec):
+        """Reserve a YouTube slot for v (sets rec due_by youtube); False if it has to wait or skip."""
+        if not yt_allowed(v, rec) or future.get("youtube", 0) >= cap or (yt_max and not yt_slot(rec)):
+            return False
+        d_waiting.discard(v["id"])
+        future["youtube"] = future.get("youtube", 0) + 1
+        return True
     def lane_slots(lane):
         return [tuple(map(int, t.split(":"))) for t in sorted(lanes[lane])] if lane else slots_of_day
     cursor = {}
@@ -243,17 +324,19 @@ def main():
     # 1) retry channels that failed earlier, while their date is still in the future
     # 2) schedule new videos
     work = []
-    for v in queue["videos"]:
+    # D's videos first, so they claim YouTube days before growth-lane videos (TikTok/IG slots are per lane, unaffected)
+    for v in sorted(queue["videos"], key=lambda v: lane_of[v["id"]] is not None):
         rec = state["scheduled"].get(v["id"])
         if rec:
             todo = []
             for s in channels:
                 if s in rec["posts"]:
                     continue
+                if s == "youtube" and (rec.get("youtube_skipped") or v.get("youtube", True) is False):
+                    continue
                 if s == "youtube" and yt_max and "youtube" not in rec.get("due_by", {}):
-                    if future.get("youtube", 0) >= cap or not yt_slot(rec):
+                    if not take_yt(v, rec):
                         continue
-                    future["youtube"] = future.get("youtube", 0) + 1
                 if dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) > now + dt.timedelta(minutes=30):
                     todo.append(s)
             if todo:
@@ -265,10 +348,10 @@ def main():
                 continue
             rec = {"date": slot.date().isoformat(), "due": slot.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
             todo = [sv for sv in channels if sv != "youtube"]
-            if "youtube" in channels and future.get("youtube", 0) < cap and not (yt_max and not yt_slot(rec)):
-                todo.append("youtube")
             for sv in todo:
                 future[sv] = future.get(sv, 0) + 1
+            if "youtube" in channels and take_yt(v, rec):
+                todo.append("youtube")
             work.append((v, rec, todo))
             cursor[lane] = next_slot(slot, lane_slots(lane))
 
@@ -386,7 +469,7 @@ def main():
             except Exception as e:  # keep going with the other channels
                 failures += 1
                 print(f"  FAIL {svc}: {e}")
-        if not dry and (rec["posts"] or rec.get("due_by")):
+        if not dry and (rec["posts"] or rec.get("due_by") or rec.get("youtube_skipped")):
             state["scheduled"][v["id"]] = rec
 
     if not dry:

@@ -15,14 +15,15 @@
     "_post_times_note": "2026-12-16 (D): Claude's own videos (lane 'growth') post alongside D's queue: growth slots 17:00 + 20:00 UTC (noon + 3 pm Toronto), D's videos keep 22:00 (5 pm). Never more than max_scheduled_per_channel (9) future posts per channel, because Buffer free holds 10. YouTube max 1/day. Rules: neyen-growth/STRATEGY.md section 4.",
     "youtube_max_per_day": 1,
     "youtube_time_utc": "22:00",
-    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. Extra videos get their YouTube post on the next free day at youtube_time_utc; TikTok/Instagram keep the video's own slot.",
+    "_youtube_note": "2026-12-15 (D): YouTube upload limit hit, so at most 1 YouTube upload per day. 2026-12-20 (D, still getting Buffer limit notices): the day is the Toronto calendar day; D's videos (no lane) get the YouTube slot first and growth-lane videos wait while any of D's videos still waits for YouTube; \"youtube\": false on a video keeps it off YouTube; a YouTube post Buffer could not publish is retried once (youtube_retries) on the next free day, and Buffer's error text is saved in state.json youtube_errors. TikTok/Instagram keep each video's own slot.",
     "lanes": {
       "growth": [
         "17:00",
         "20:00"
       ]
     },
-    "max_scheduled_per_channel": 9
+    "max_scheduled_per_channel": 9,
+    "youtube_retries": 1
   },
   "videos": [
     {
