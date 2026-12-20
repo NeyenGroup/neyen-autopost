@@ -368,6 +368,30 @@
         "tiktok": "aeec697900ad",
         "instagram": "aeec697900ad"
       }
+    },
+    "26-where-pipes-freeze-first": {
+      "date": "2026-12-21",
+      "due": "2026-12-21T17:00:00.000Z",
+      "posts": {
+        "tiktok": "6b2825abf2c012c1b7744078",
+        "instagram": "6b2825ac8a72b0de19052d57"
+      },
+      "sig": {
+        "tiktok": "1c38b54c4e55",
+        "instagram": "1c38b54c4e55"
+      }
+    },
+    "27-attic-hatch-sealed": {
+      "date": "2026-12-21",
+      "due": "2026-12-21T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b2825ad8a72b0de19052d60",
+        "instagram": "6b2825adf2c012c1b774407c"
+      },
+      "sig": {
+        "tiktok": "6a99049c8b5a",
+        "instagram": "6a99049c8b5a"
+      }
     }
   }
 }
