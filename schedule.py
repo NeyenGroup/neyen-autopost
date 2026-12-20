@@ -500,6 +500,15 @@ def main():
                 failures += 1
                 print(f"  FAIL swap {vid} on {svc}: {e}")
 
+    # every video needs a YouTube-ready title (<40 chars) and its cover image (media/<file>_Cover.png, also the last
+    # 0.6 s of the video, which thumbnailOffset points at for TikTok/Instagram)
+    for v in queue["videos"]:
+        t = v.get("youtube_title_short") or v.get("youtube_title", "")
+        if not t or len(t) >= 40:
+            print(f"  WARNING {v['id']}: YouTube title missing or {len(t)} chars (needs youtube_title_short under 40)")
+        if not os.path.exists(os.path.join(ROOT, "media", f"{v['file']}_Cover.png")):
+            print(f"  WARNING {v['id']}: no cover image media/{v['file']}_Cover.png")
+
     if not work:
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
     for v, rec, todo in work:
