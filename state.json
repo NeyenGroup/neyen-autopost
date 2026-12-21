@@ -575,28 +575,28 @@
       "date": "2026-12-21",
       "due": "2026-12-21T22:00:00.000Z",
       "posts": {
-        "youtube": "6b2927a4a4e740bf158b8fce",
-        "tiktok": "6b2927a5a4e740bf158b90b7",
-        "instagram": "6b2927a6a0a7dec2fdcebaf2"
+        "youtube": "6b297837559f09b033cdab4d",
+        "tiktok": "6b2978383a7452f35c560d10",
+        "instagram": "6b2978393a7452f35c560f2d"
       },
       "sig": {
-        "youtube": "994eaaba79bb",
-        "tiktok": "7150a11bbbeb",
-        "instagram": "7150a11bbbeb"
+        "youtube": "a6be98e88255",
+        "tiktok": "e54411fe8cb3",
+        "instagram": "e54411fe8cb3"
       },
       "media_rev": {
-        "youtube": 2,
-        "tiktok": 2,
-        "instagram": 2
+        "youtube": 4,
+        "tiktok": 4,
+        "instagram": 4
       }
     },
     "13b-brick-hook-test": {
       "date": "2026-12-22",
       "due": "2026-12-22T22:00:00.000Z",
       "posts": {
-        "youtube": "6b2927a94241eed151a3a8dc",
-        "tiktok": "6b2927ab3f25fd601ec561f4",
-        "instagram": "6b2927acfef3598bb3e85b82"
+        "youtube": "6b29783d98a1fe2d5a729a83",
+        "tiktok": "6b29783e90c82cff0323c3a3",
+        "instagram": "6b29783f559f09b033cdad30"
       },
       "sig": {
         "youtube": "e9a5e6c66902",
@@ -604,9 +604,9 @@
         "instagram": "0563447d220c"
       },
       "media_rev": {
-        "youtube": 2,
-        "tiktok": 2,
-        "instagram": 2
+        "youtube": 3,
+        "tiktok": 3,
+        "instagram": 3
       }
     },
     "18-winter-ceiling-crack": {
@@ -615,7 +615,7 @@
       "posts": {
         "tiktok": "6b23dfd71faaa09d20abe5bc",
         "instagram": "6b23dfd701454e4db359049f",
-        "youtube": "6b2927ae4241eed151a3a92a"
+        "youtube": "6b29784198a1fe2d5a729c42"
       },
       "sig": {
         "tiktok": "14255678563a",
@@ -649,7 +649,7 @@
         }
       },
       "media_rev": {
-        "youtube": 1
+        "youtube": 2
       }
     },
     "19-weeping-tile-holes": {
@@ -658,7 +658,7 @@
       "posts": {
         "tiktok": "6b23dfd81faaa09d20abe8fd",
         "instagram": "6b23dfd901454e4db35904af",
-        "youtube": "6b2927af4241eed151a3a9ea"
+        "youtube": "6b29784398a1fe2d5a729c4a"
       },
       "sig": {
         "tiktok": "9d36cbacfa6c",
@@ -692,7 +692,7 @@
         }
       },
       "media_rev": {
-        "youtube": 1
+        "youtube": 2
       }
     },
     "20-dark-stripes-on-walls": {
@@ -701,7 +701,7 @@
       "posts": {
         "tiktok": "6b23dfda1faaa09d20abe900",
         "instagram": "6b23dfda01454e4db35906a3",
-        "youtube": "6b2927b0fef3598bb3e85d79"
+        "youtube": "6b29784609c616b361b08b3c"
       },
       "sig": {
         "tiktok": "9d5083c69413",
@@ -735,7 +735,7 @@
         }
       },
       "media_rev": {
-        "youtube": 1
+        "youtube": 2
       }
     },
     "21-nail-pops": {
@@ -927,70 +927,101 @@
       "media_rev": {
         "tiktok": 1,
         "instagram": 1
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-21T13:20:50.121Z"
+        },
+        "instagram": {
+          "at": "2026-12-21T13:20:51.060Z"
+        }
       }
     },
     "27-attic-hatch-sealed": {
       "date": "2026-12-21",
       "due": "2026-12-21T20:00:00.000Z",
       "posts": {
-        "tiktok": "6b2927b4a4e740bf158b918d",
-        "instagram": "6b2927b5a0a7dec2fdcebf1c"
+        "tiktok": "6b29784890c82cff0323c3ea",
+        "instagram": "6b29784a3a7452f35c561149"
       },
       "sig": {
         "tiktok": "6a99049c8b5a",
         "instagram": "6a99049c8b5a"
       },
       "media_rev": {
-        "tiktok": 1,
-        "instagram": 1
+        "tiktok": 3,
+        "instagram": 3
       }
     },
     "28-floors-rot-around-toilets": {
       "date": "2026-12-22",
       "due": "2026-12-22T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2927b67c33a659f783727e",
-        "instagram": "6b2927b7a0a7dec2fdcec20a"
+        "tiktok": "6b29784d3a7452f35c5613d5",
+        "instagram": "6b29784e559f09b033cdb5c3"
       },
       "sig": {
         "tiktok": "7c81bb9d729c",
         "instagram": "7c81bb9d729c"
+      },
+      "media_rev": {
+        "tiktok": 2,
+        "instagram": 2
       }
     },
     "29-new-windows-heating-bill": {
       "date": "2026-12-23",
       "due": "2026-12-23T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2927b8a0a7dec2fdcec20b",
-        "instagram": "6b2927b8a4e740bf158b9191"
+        "tiktok": "6b297850559f09b033cdb5ec",
+        "instagram": "6b29785109c616b361b08c2b"
       },
       "sig": {
         "tiktok": "b588b2fa2351",
         "instagram": "b588b2fa2351"
+      },
+      "media_rev": {
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "30-old-drafty-houses-didnt-rot": {
       "date": "2026-12-24",
       "due": "2026-12-24T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2927ba3f25fd601ec56c69",
-        "instagram": "6b2927ba3f25fd601ec56c6a"
+        "tiktok": "6b29785490c82cff0323c87d",
+        "instagram": "6b29785590c82cff0323c880"
       },
       "sig": {
         "tiktok": "62cbdf6dd061",
         "instagram": "62cbdf6dd061"
+      },
+      "media_rev": {
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "31-range-hood-backdrafting": {
       "date": "2026-12-25",
       "due": "2026-12-25T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2927bba0a7dec2fdcec570",
-        "instagram": "6b2927bcfef3598bb3e8608f"
+        "tiktok": "6b29785898a1fe2d5a72a02c",
+        "instagram": "6b2978593a7452f35c561d3e"
       },
       "sig": {
         "tiktok": "8a21ed4dd82d",
         "instagram": "8a21ed4dd82d"
+      },
+      "media_rev": {
+        "tiktok": 1,
+        "instagram": 1
       }
     },
     "32-icicles-heat-loss": {
