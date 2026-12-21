@@ -18,8 +18,7 @@
     "_youtube_note": "2026-12-20 (D: channel verified, staying on Buffer free): YouTube gets 1 Short per Toronto day, chosen by a daily pick. New videos go to TikTok + Instagram only. Each workflow run fills the next empty YouTube day (today or tomorrow, at youtube_time_utc) with the best TikTok+IG performer (Buffer metrics: views + 3 likes + 5 comments + 10 shares + 10 saves) that has been out youtube_pick_min_hours and was never on YouTube; no stats -> oldest of D's queue. Picks are logged in state.json youtube_picks. \"youtube\": false keeps a video off YouTube; youtube_title_short overrides a title of 40+ chars. A failed YouTube post goes back into the pool once (youtube_retries); Buffer's error text is in state.json youtube_errors.",
     "lanes": {
       "growth": [
-        "17:00",
-        "20:00"
+        "17:00"
       ]
     },
     "max_scheduled_per_channel": 9,
@@ -169,27 +168,30 @@
     },
     {
       "id": "18-winter-ceiling-crack",
-      "file": "WinterCeilingCrack",
+      "file": "WinterCeilingCrack_v4",
       "youtube_title": "Ceiling Crack Only in Winter?",
       "caption": "Ceiling crack that opens in winter and closes in summer: truss uplift.\n\nIn cold weather the bottom of a roof truss can arch up in the middle and lift the ceiling off an inside wall. The best explanation: the bottom chord stays warm in the insulation while the top sits in the cold, damp attic, soaks up moisture and gets a little longer. The ends are fixed, so it bows up.\n\nIt's cosmetic, not structural. In warmer weather the ceiling drops back down.\n\nSend this to someone who owns a house.",
       "extra_tags": "#trussuplift #drywall",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1
     },
     {
       "id": "19-weeping-tile-holes",
-      "file": "WhichWayDoDrainHolesFace",
+      "file": "WhichWayDoDrainHolesFace_v4",
       "youtube_title": "Which Way Do Drain Pipe Holes Face?",
       "caption": "Weeping tile holes: up or down? Down.\n\nThe perforated drain pipe around a basement sits beside the footing under crushed stone. Its job is draining water that rises up toward the foundation, not catching water falling on it. So the holes face down.\n\nSend this to someone who owns a house.",
       "extra_tags": "#basement #foundation",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1
     },
     {
       "id": "20-dark-stripes-on-walls",
-      "file": "DarkStripesOnOldWalls",
+      "file": "DarkStripesOnOldWalls_v4",
       "youtube_title": "Dark Stripes on an Old Wall?",
       "caption": "Dark stripes on walls that follow the studs: thermal bridging.\n\nWood studs carry heat through a wall more easily than insulation, so the surface over each stud runs a little cooler. Cool spots collect a little moisture, moisture holds dust, and over years without paint the dust shows the framing. In old plaster walls the lines can follow the wood lath instead.\n\nSend this to someone who owns a house.",
       "extra_tags": "#insulation #oldhouse",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1
     },
     {
       "id": "21-nail-pops",
