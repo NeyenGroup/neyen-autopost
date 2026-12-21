@@ -282,6 +282,25 @@
       "caption": "Range hood backdrafting: can a kitchen fan pull exhaust into your house?\n\nA big exhaust fan pushes air out of the house and lowers the pressure inside. With low enough pressure, air can be pulled back down the chimney, bringing exhaust gases from a furnace, water heater or fireplace with it. That's backdrafting. Many newer appliances take their air from outside or use a fan to push exhaust out, so it's less of a worry.\n\nOlder gas water heater or a fireplace, plus a big new fan? Have a pro check for backdrafting.\n\nSend this to someone redoing their kitchen.",
       "extra_tags": "#homesafety #kitchen",
       "lane": "growth"
+    },
+    {
+      "id": "32-icicles-heat-loss",
+      "file": "IciclesMeanHeatLoss",
+      "youtube_title": "Big Icicles on Your Roof?",
+      "caption": "Big icicles and ice dams on your roof edge: often a sign of heat leaking into the attic.\n\nWarm air gets into the attic and melts the snow from underneath. The water runs down to the cold roof edge and freezes again. That's an ice dam. The next melt backs up under the shingles and can soak the insulation. A good attic stays cold.\n\nSend this to someone with icicles on their roof right now.",
+      "extra_tags": "#icedam #winterhome",
+      "lane": "growth",
+      "test": "real-footage A (free Pexels stock), audit 2026-12-21"
+    },
+    {
+      "id": "33-black-spots-behind-couch",
+      "file": "BlackSpotsBehindTheCouch",
+      "youtube_title": "Black Spots Behind Your Couch?",
+      "caption": "Black spots or mildew behind the couch on an outside wall: why that corner gets it.\n\nFurniture against an outside wall keeps the room's heat off that patch, so it stays colder. Damp house air reaches the cold spot and condenses, and mildew grows on the wet surface. No leak needed: the water was already in your air. Give furniture a gap from outside walls and keep the humidity down.\n\nScenes in this video are AI-generated; the facts are from building-science sources.\n\nSend this to someone with a couch on an outside wall.",
+      "extra_tags": "#mildew #condensation",
+      "lane": "growth",
+      "youtube": false,
+      "test": "real-footage B (AI clips, labelled), audit 2026-12-21"
     }
   ]
 }
