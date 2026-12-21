@@ -19,11 +19,15 @@
     "lanes": {
       "growth": [
         "17:00"
+      ],
+      "remake": [
+        "15:00"
       ]
     },
     "max_scheduled_per_channel": 9,
     "youtube_retries": 1,
-    "youtube_pick_min_hours": 48
+    "youtube_pick_min_hours": 48,
+    "_remake_lane_note": "2026-12-21 (D approved the #15 sill remake: 'Delete the old and replace with new'): lane 'remake' = replacements of posted videos, 15:00 UTC (10 am Toronto), on top of the normal lanes; a replacement, not an extra episode."
   },
   "videos": [
     {
@@ -145,7 +149,20 @@
       "caption": "Window sill slope: spot the problem #2. Two sills, one is wrong.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.\n\nSend this to someone with an older house.",
       "extra_tags": "#windowsill #spottheproblem",
       "media_rev": 1,
-      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/SillStory.tsx, BATCH11_FOR_REVIEW.md)."
+      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/SillStory.tsx, BATCH11_FOR_REVIEW.md).",
+      "youtube": false,
+      "_replaced": "2026-12-21: replaced by 15b-sill-remake-v10 (D approved); old TikTok/IG posts to be deleted in the apps; kept off YouTube."
+    },
+    {
+      "id": "15b-sill-remake-v10",
+      "file": "SpotTheProblem2Sill_v10",
+      "youtube_title": "Can You Spot the Sill Problem?",
+      "caption": "Window sill slope: which sill is wrong? Two sills, one holds water.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.\n\nSend this to someone with an older house.",
+      "extra_tags": "#windowsill #spottheproblem",
+      "lane": "remake",
+      "youtube": false,
+      "cover_ms": 6900,
+      "_note": "2026-12-21: remake of #15 after D's feedback (sloppy animation, A/B looked the same). construction-reels src/story/SillStoryV9.tsx, render SpotTheProblem2Sill_v10 (QA PASS). Cover = the 'It's B' frame. Replaces #15 on TikTok + Instagram; no YouTube."
     },
     {
       "id": "16-spot-the-problem-3-tree",
