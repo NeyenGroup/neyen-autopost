@@ -149,12 +149,12 @@
     },
     {
       "id": "16-spot-the-problem-3-tree",
-      "file": "SpotTheProblem3Tree_v5",
-      "youtube_title": "Can You Spot This Yard Problem?",
-      "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.\n\nSend this to someone with a big tree by the house.",
-      "extra_tags": "#trees #spottheproblem",
-      "media_rev": 2,
-      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/TreeStory.tsx, BATCH11_FOR_REVIEW.md)."
+      "file": "TreeTooCloseToHouse_v6",
+      "youtube_title": "Is Your Tree Too Close to the House?",
+      "caption": "Trees too close to your house: what they can damage.\n\nBranches that touch a house can scrape the siding and the roof. The shade keeps them from drying out, the leaves end up in the gutters, and large roots can damage the drains.\n\nThe tree doesn't have to go. Keep it trimmed back so the branches don't touch the house.\n\nSend this to someone with a big tree by the house.",
+      "extra_tags": "#trees #gutters",
+      "media_rev": 3,
+      "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/TreeStory.tsx, BATCH11_FOR_REVIEW.md). | 2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md)."
     },
     {
       "id": "13b-brick-hook-test",
@@ -244,20 +244,23 @@
     },
     {
       "id": "27-attic-hatch-sealed",
-      "file": "IsYourAtticHatchSealed_v5",
+      "file": "IsYourAtticHatchSealed_v6",
       "youtube_title": "Is Your Attic Hatch Sealed?",
       "caption": "Attic hatch mildew and stains: why they show up in winter.\n\nWarm house air pushes up and out near the top of the house. A loose attic hatch with no insulation lets that warm, moist air into the cold attic, where it condenses on the wood. That's where the stains and mildew come from.\n\nA good hatch is insulated on top, fits tight and has weather-stripping around the edge. Pull-down attic stairs need the same.\n\nSend this to someone with a hatch in their closet ceiling.",
       "extra_tags": "#attic #insulation",
       "lane": "growth",
-      "media_rev": 1
+      "media_rev": 2,
+      "_redo": "2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md)."
     },
     {
       "id": "28-floors-rot-around-toilets",
-      "file": "WhyFloorsRotAroundToilets",
+      "file": "WhyFloorsRotAroundToilets_v6",
       "youtube_title": "Why Floors Rot Around Toilets",
       "caption": "Soft floor by the toilet: what it can mean.\n\nInspectors find more rotted subfloors and joists around toilets than around any other fixture. A toilet can leak onto the floor, and through it, every time it's flushed. Wood can hold some water, but past about 20% moisture, rot can start. And the floor can look dry the day you check.\n\nA soft spot or a stain on the ceiling below? Get the leak fixed and have a pro check the floor.\n\nSend this to someone with an old bathroom.",
       "extra_tags": "#bathroom #waterdamage",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1,
+      "_redo": "2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md)."
     },
     {
       "id": "29-new-windows-heating-bill",
