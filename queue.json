@@ -150,21 +150,21 @@
     },
     {
       "id": "16-spot-the-problem-3-tree",
-      "file": "SpotTheProblem3Tree_v4",
+      "file": "SpotTheProblem3Tree_v5",
       "youtube_title": "Can You Spot This Yard Problem?",
       "caption": "Trees too close to your house: spot the problem #3.\n\nBranches rubbing on a house can damage the siding and roof. The shade keeps them from drying out, leaves clog the gutters, and large roots can damage drains.\n\nThe tree doesn't have to go. Keep it trimmed back from the house.\n\nSend this to someone with a big tree by the house.",
       "extra_tags": "#trees #spottheproblem",
-      "media_rev": 1,
+      "media_rev": 2,
       "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/TreeStory.tsx, BATCH11_FOR_REVIEW.md)."
     },
     {
       "id": "13b-brick-hook-test",
-      "file": "MostBrickHousesArentBrick_HookB_v4",
+      "file": "MostBrickHousesArentBrick_HookB_v5",
       "youtube_title": "Is Your Brick House Really Brick?",
       "caption": "Brick veneer vs solid brick: is your brick house really brick?\n\nMost brick houses are wood frame houses with one layer of brick in front, held on with small metal ties and resting on the foundation. That's brick veneer. Older homes can have solid brick walls, two or three layers thick, that hold up the floors and roof.\n\nHow to tell: rows of short brick ends (headers) usually mean solid brick.\n\nSend this to someone who owns a brick house.",
       "extra_tags": "#brick #brickveneer",
       "_note": "Hook A/B test (2026-12-12): same reel and caption as #13, only the first ~5 s differ (question hook). Results: NEYEN sheet tab 5 row 7 / tab 1.",
-      "media_rev": 1,
+      "media_rev": 2,
       "_redo": "2026-12-18: redone in the hook-story-explanation-CTA format, v4 style (construction-reels src/story/BrickStory.tsx, BATCH10_FOR_REVIEW.md). A/B test kept: only the hook line differs."
     },
     {
@@ -233,19 +233,21 @@
     },
     {
       "id": "26-where-pipes-freeze-first",
-      "file": "WherePipesFreezeFirst",
+      "file": "WherePipesFreezeFirst_v5",
       "youtube_title": "Where Do Pipes Freeze First?",
       "caption": "Frozen pipes while you're away: where they freeze first.\n\nThree spots go first: the outdoor tap, pipes along outside walls, and where the water line comes in through the foundation. Before you leave, unscrew the hose, shut off the outdoor tap from inside and let it drain. Keep the heat on so rooms with pipes stay above 8°C, and know where your main water shut-off is.\n\nMany home insurance policies also expect someone to check on the house in winter. Check yours before you go.\n\nSend this to someone travelling this Christmas.",
       "extra_tags": "#frozenpipes #wintertips",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1
     },
     {
       "id": "27-attic-hatch-sealed",
-      "file": "IsYourAtticHatchSealed",
+      "file": "IsYourAtticHatchSealed_v5",
       "youtube_title": "Is Your Attic Hatch Sealed?",
       "caption": "Attic hatch mildew and stains: why they show up in winter.\n\nWarm house air pushes up and out near the top of the house. A loose attic hatch with no insulation lets that warm, moist air into the cold attic, where it condenses on the wood. That's where the stains and mildew come from.\n\nA good hatch is insulated on top, fits tight and has weather-stripping around the edge. Pull-down attic stairs need the same.\n\nSend this to someone with a hatch in their closet ceiling.",
       "extra_tags": "#attic #insulation",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1
     },
     {
       "id": "28-floors-rot-around-toilets",
