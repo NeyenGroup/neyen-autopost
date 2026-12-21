@@ -1,5 +1,5 @@
 {
-  "ideas_left": 117,
+  "ideas_left": 115,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -301,6 +301,24 @@
       "lane": "growth",
       "youtube": false,
       "test": "real-footage B (AI clips, labelled), audit 2026-12-21"
+    },
+    {
+      "id": "34-dont-fill-weep-holes",
+      "file": "DontFillTheseGaps",
+      "youtube_title": "Don't Fill These Gaps in Brick",
+      "caption": "Gaps along the bottom of a brick wall are weep holes, not missing mortar. Don't fill them.\n\nWind drives rain through brick, so some water always gets behind it. Weep holes, about every fourth or fifth brick in the bottom row, let that water drain back out. Fill them and the water stays in the wall, against the wood frame behind. Putting them back later can mean taking out the bottom rows of brick.\n\nSend this to someone who just caulked their brick.",
+      "extra_tags": "#brickhouse #weepholes",
+      "lane": "growth",
+      "test": "remix of #13 (2x TikTok median) on the #01 weep-holes topic; audit rules §3a"
+    },
+    {
+      "id": "35-spot-the-problem-4-vent",
+      "file": "SpotTheProblem4Vent",
+      "youtube_title": "Spot the Problem: After the Storm",
+      "caption": "Furnace vent buried in snow? Spot the problem #4.\n\nThe vent on the side of your house is where furnace exhaust leaves. Ontario's carbon monoxide advice: keep outside vents for the furnace, dryer and other fuel-burning appliances clear of snow. CO has no colour or smell; only a working CO alarm can detect it. If you have a gas furnace, Ontario requires a CO alarm on every storey and outside sleeping areas.\n\nSend this to someone who just got hit with snow.",
+      "extra_tags": "#carbonmonoxide #wintersafety",
+      "lane": "growth",
+      "test": "follow-up to #15 IG outlier (story Spot the Problem)"
     }
   ]
 }
