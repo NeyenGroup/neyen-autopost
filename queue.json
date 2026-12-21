@@ -155,8 +155,8 @@
       "extra_tags": "#trees #gutters",
       "media_rev": 4,
       "_redo": "2026-12-20: redone as a story Spot the Problem, v4 style (construction-reels src/story/TreeStory.tsx, BATCH11_FOR_REVIEW.md). | 2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md).",
-      "cover_ms": 300,
-      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 300 ms (D: covers specific to the topic); media_rev raised to re-create the posts with it"
+      "cover_ms": 50,
+      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 50 ms (before the first caption word) (D: covers specific to the topic); media_rev raised to re-create the posts with it"
     },
     {
       "id": "13b-brick-hook-test",
@@ -253,8 +253,8 @@
       "lane": "growth",
       "media_rev": 3,
       "_redo": "2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md).",
-      "cover_ms": 300,
-      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 300 ms (D: covers specific to the topic); media_rev raised to re-create the posts with it"
+      "cover_ms": 50,
+      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 50 ms (before the first caption word) (D: covers specific to the topic); media_rev raised to re-create the posts with it"
     },
     {
       "id": "28-floors-rot-around-toilets",
@@ -265,8 +265,8 @@
       "lane": "growth",
       "media_rev": 2,
       "_redo": "2026-12-21 (second redo): rebuilt to construction-reels/REFERENCE_V4.md, QA PASS (BATCH16_FOR_REVIEW.md).",
-      "cover_ms": 300,
-      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 300 ms (D: covers specific to the topic); media_rev raised to re-create the posts with it"
+      "cover_ms": 50,
+      "_cover": "2026-12-21: TikTok/IG cover = hook close-up at 50 ms (before the first caption word) (D: covers specific to the topic); media_rev raised to re-create the posts with it"
     },
     {
       "id": "29-new-windows-heating-bill",

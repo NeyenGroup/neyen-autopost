@@ -182,7 +182,7 @@ def sig(inp):
 
 def cover_ms(v, path):
     """TikTok/Instagram cover frame. A video with "cover_ms" in queue.json uses that frame: the story reels set it to
-    the hook close-up (~300 ms in: the topic's key visual, problem circled, headline), which media/<file>_Cover.png
+    the hook close-up (~50 ms in, before the first caption word: the topic's key visual, problem circled, headline), which media/<file>_Cover.png
     copies. Older videos without it end on their designed cover for 0.6 s, so they keep the last-frame offset."""
     if v.get("cover_ms") is not None:
         return max(0, int(v["cover_ms"]))
