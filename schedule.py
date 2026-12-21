@@ -180,6 +180,15 @@ def sig(inp):
     return hashlib.sha1((inp["text"] + "|" + title).encode()).hexdigest()[:12]
 
 
+def cover_ms(v, path):
+    """TikTok/Instagram cover frame. A video with "cover_ms" in queue.json uses that frame: the story reels set it to
+    the hook close-up (~300 ms in: the topic's key visual, problem circled, headline), which media/<file>_Cover.png
+    copies. Older videos without it end on their designed cover for 0.6 s, so they keep the last-frame offset."""
+    if v.get("cover_ms") is not None:
+        return max(0, int(v["cover_ms"]))
+    return max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
+
+
 def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     tags = " ".join(x for x in (v.get("extra_tags", ""), settings.get("hashtags", "")) if x).strip()
     text = f"{v['caption']}\n\n{tags}".strip()
@@ -482,7 +491,7 @@ def main():
                     rec.setdefault("swap_pending", [])
                     if svc not in rec["swap_pending"]:
                         rec["swap_pending"].append(svc)
-                thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
+                thumb = cover_ms(v, path)
                 inp = build_input(svc, channels[svc]["id"], v, settings, svc_due(rec, svc), url, thumb)
                 res = gql(key, CREATE, {"input": inp})["createPost"]
                 if res["__typename"] == "PostActionSuccess":
@@ -500,8 +509,8 @@ def main():
                 failures += 1
                 print(f"  FAIL swap {vid} on {svc}: {e}")
 
-    # every video needs a YouTube-ready title (<40 chars) and its cover image (media/<file>_Cover.png, also the last
-    # 0.6 s of the video, which thumbnailOffset points at for TikTok/Instagram)
+    # every video needs a YouTube-ready title (<40 chars) and its cover image (media/<file>_Cover.png: the frame
+    # thumbnailOffset points at for TikTok/Instagram, see cover_ms)
     for v in queue["videos"]:
         t = v.get("youtube_title_short") or v.get("youtube_title", "")
         if not t or len(t) >= 40:
@@ -513,7 +522,7 @@ def main():
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
     for v, rec, todo in work:
         path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
-        thumb = max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
+        thumb = cover_ms(v, path)
         url = f"{base}/media/{v['file']}.mp4" if base else f"<MEDIA_BASE_URL>/media/{v['file']}.mp4"
         yt_note = f" (YouTube {rec['due_by']['youtube']})" if "youtube" in todo and rec.get("due_by", {}).get("youtube", rec["due"]) != rec["due"] else ""
         print(f"\n{v['id']}  ->  {rec['due']}{yt_note}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
