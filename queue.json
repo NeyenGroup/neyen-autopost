@@ -160,40 +160,48 @@
     },
     {
       "id": "13b-brick-hook-test",
-      "file": "MostBrickHousesArentBrick_HookB_v5",
+      "file": "MostBrickHousesArentBrick_HookB_v6",
       "youtube_title": "Is Your Brick House Really Brick?",
       "caption": "Brick veneer vs solid brick: is your brick house really brick?\n\nMost brick houses are wood frame houses with one layer of brick in front, held on with small metal ties and resting on the foundation. That's brick veneer. Older homes can have solid brick walls, two or three layers thick, that hold up the floors and roof.\n\nHow to tell: rows of short brick ends (headers) usually mean solid brick.\n\nSend this to someone who owns a brick house.",
       "extra_tags": "#brick #brickveneer",
       "_note": "Hook A/B test (2026-12-12): same reel and caption as #13, only the first ~5 s differ (question hook). Results: NEYEN sheet tab 5 row 7 / tab 1.",
-      "media_rev": 2,
-      "_redo": "2026-12-18: redone in the hook-story-explanation-CTA format, v4 style (construction-reels src/story/BrickStory.tsx, BATCH10_FOR_REVIEW.md). A/B test kept: only the hook line differs."
+      "media_rev": 3,
+      "_redo": "2026-12-18: redone in the hook-story-explanation-CTA format, v4 style (construction-reels src/story/BrickStory.tsx, BATCH10_FOR_REVIEW.md). A/B test kept: only the hook line differs.",
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was MostBrickHousesArentBrick_HookB_v5; cover = hook frame at 50 ms"
     },
     {
       "id": "18-winter-ceiling-crack",
-      "file": "WinterCeilingCrack_v4",
+      "file": "WinterCeilingCrack_v6",
       "youtube_title": "Ceiling Crack Only in Winter?",
       "caption": "Ceiling crack that opens in winter and closes in summer: truss uplift.\n\nIn cold weather the bottom of a roof truss can arch up in the middle and lift the ceiling off an inside wall. The best explanation: the bottom chord stays warm in the insulation while the top sits in the cold, damp attic, soaks up moisture and gets a little longer. The ends are fixed, so it bows up.\n\nIt's cosmetic, not structural. In warmer weather the ceiling drops back down.\n\nSend this to someone who owns a house.",
       "extra_tags": "#trussuplift #drywall",
       "lane": "growth",
-      "media_rev": 1
+      "media_rev": 2,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WinterCeilingCrack_v4; cover = hook frame at 50 ms"
     },
     {
       "id": "19-weeping-tile-holes",
-      "file": "WhichWayDoDrainHolesFace_v4",
+      "file": "WhichWayDoDrainHolesFace_v6",
       "youtube_title": "Which Way Do Drain Pipe Holes Face?",
       "caption": "Weeping tile holes: up or down? Down.\n\nThe perforated drain pipe around a basement sits beside the footing under crushed stone. Its job is draining water that rises up toward the foundation, not catching water falling on it. So the holes face down.\n\nSend this to someone who owns a house.",
       "extra_tags": "#basement #foundation",
       "lane": "growth",
-      "media_rev": 1
+      "media_rev": 2,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhichWayDoDrainHolesFace_v4; cover = hook frame at 50 ms"
     },
     {
       "id": "20-dark-stripes-on-walls",
-      "file": "DarkStripesOnOldWalls_v4",
+      "file": "DarkStripesOnOldWalls_v6",
       "youtube_title": "Dark Stripes on an Old Wall?",
       "caption": "Dark stripes on walls that follow the studs: thermal bridging.\n\nWood studs carry heat through a wall more easily than insulation, so the surface over each stud runs a little cooler. Cool spots collect a little moisture, moisture holds dust, and over years without paint the dust shows the framing. In old plaster walls the lines can follow the wood lath instead.\n\nSend this to someone who owns a house.",
       "extra_tags": "#insulation #oldhouse",
       "lane": "growth",
-      "media_rev": 1
+      "media_rev": 2,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was DarkStripesOnOldWalls_v4; cover = hook frame at 50 ms"
     },
     {
       "id": "21-nail-pops",
@@ -270,27 +278,36 @@
     },
     {
       "id": "29-new-windows-heating-bill",
-      "file": "WillNewWindowsCutYourBill",
+      "file": "WillNewWindowsCutYourBill_v6",
       "youtube_title": "Will New Windows Cut Your Bill?",
       "caption": "Do new windows lower your heating bill? Not by much, and here's the number.\n\nR-value is how well something slows heat down. A modern insulated wall is about R-20. A double-pane window is about R-2, triple-pane about R-3, and even the best windows don't reach R-5. New or old, the window is still the weak spot in the wall.\n\nWhat new windows do give you: fewer drafts, more comfort, easier opening and a better look.\n\nSend this to someone pricing new windows.",
       "extra_tags": "#windows #heatingbill",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WillNewWindowsCutYourBill; cover = hook frame at 50 ms"
     },
     {
       "id": "30-old-drafty-houses-didnt-rot",
-      "file": "WhyOldDraftyHousesDidntRot",
+      "file": "WhyOldDraftyHousesDidntRot_v6",
       "youtube_title": "Why Old Drafty Houses Didn't Rot",
       "caption": "Why old houses didn't have condensation problems.\n\nHouses built before the 1950s leaked so much air that it moved through the walls too fast to condense. Little insulation kept the walls warm, and any damp dried out in summer. After the 1970s energy crisis we added insulation and sealed the leaks, so walls got colder and the moist air that still gets in has time to condense inside the wall.\n\nThat's why a tight house needs fans that vent outside and good air sealing.\n\nSend this to someone who lives in an old house.",
       "extra_tags": "#oldhouse #condensation",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhyOldDraftyHousesDidntRot; cover = hook frame at 50 ms"
     },
     {
       "id": "31-range-hood-backdrafting",
-      "file": "CanYourRangeHoodPullFumesIn",
+      "file": "CanYourRangeHoodPullFumesIn_v6",
       "youtube_title": "Can Your Range Hood Pull Fumes In?",
       "caption": "Range hood backdrafting: can a kitchen fan pull exhaust into your house?\n\nA big exhaust fan pushes air out of the house and lowers the pressure inside. With low enough pressure, air can be pulled back down the chimney, bringing exhaust gases from a furnace, water heater or fireplace with it. That's backdrafting. Many newer appliances take their air from outside or use a fan to push exhaust out, so it's less of a worry.\n\nOlder gas water heater or a fireplace, plus a big new fan? Have a pro check for backdrafting.\n\nSend this to someone redoing their kitchen.",
       "extra_tags": "#homesafety #kitchen",
-      "lane": "growth"
+      "lane": "growth",
+      "media_rev": 1,
+      "cover_ms": 50,
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was CanYourRangeHoodPullFumesIn; cover = hook frame at 50 ms"
     },
     {
       "id": "32-icicles-heat-loss",
