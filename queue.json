@@ -155,16 +155,16 @@
     },
     {
       "id": "15b-sill-remake-v10",
-      "file": "SpotTheProblem2Sill_v16",
+      "file": "SpotTheProblem2Sill_v17c",
       "youtube_title": "Can You Spot the Sill Problem?",
       "caption": "Window sill slope: which sill is wrong? Two sills, one holds water.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.\n\nSend this to someone with an older house.",
       "extra_tags": "#windowsill #spottheproblem",
       "lane": "remake",
       "youtube": false,
-      "cover_ms": 6900,
+      "cover_ms": 7000,
       "_note": "2026-12-21: remake of #15 after D's feedback (sloppy animation, A/B looked the same). construction-reels src/story/SillStoryV9.tsx, render SpotTheProblem2Sill_v10 (QA PASS). Cover = the 'It's B' frame. Replaces #15 on TikTok + Instagram; no YouTube.",
-      "media_rev": 1,
-      "_swap": "2026-12-22: video swapped to SpotTheProblem2Sill_v16 (all-3D Blender version, QA PASS); D approved it ('Much better. Use this.'). Same caption and time; cover = the 'It's B' frame."
+      "media_rev": 2,
+      "_swap": "2026-12-22: D picked pacing C (\"Use C\"): v17c (all-3D + window fix + steady phrase-by-phrase voice), re-encoded to the platform spec (audio 122 kbps, 21.8 MB). QA PASS. Same caption and time; cover = the \"It's B\" frame."
     },
     {
       "id": "16-spot-the-problem-3-tree",
@@ -297,55 +297,62 @@
     },
     {
       "id": "29-new-windows-heating-bill",
-      "file": "WillNewWindowsCutYourBill_v6",
+      "file": "WillNewWindowsCutYourBill_v6_s",
       "youtube_title": "Will New Windows Cut Your Bill?",
       "caption": "Do new windows lower your heating bill? Not by much, and here's the number.\n\nR-value is how well something slows heat down. A modern insulated wall is about R-20. A double-pane window is about R-2, triple-pane about R-3, and even the best windows don't reach R-5. New or old, the window is still the weak spot in the wall.\n\nWhat new windows do give you: fewer drafts, more comfort, easier opening and a better look.\n\nSend this to someone pricing new windows.",
       "extra_tags": "#windows #heatingbill",
       "lane": "growth",
-      "media_rev": 1,
+      "media_rev": 2,
       "cover_ms": 50,
-      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WillNewWindowsCutYourBill; cover = hook frame at 50 ms"
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WillNewWindowsCutYourBill; cover = hook frame at 50 ms",
+      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
     },
     {
       "id": "30-old-drafty-houses-didnt-rot",
-      "file": "WhyOldDraftyHousesDidntRot_v6",
+      "file": "WhyOldDraftyHousesDidntRot_v6_s",
       "youtube_title": "Why Old Drafty Houses Didn't Rot",
       "caption": "Why old houses didn't have condensation problems.\n\nHouses built before the 1950s leaked so much air that it moved through the walls too fast to condense. Little insulation kept the walls warm, and any damp dried out in summer. After the 1970s energy crisis we added insulation and sealed the leaks, so walls got colder and the moist air that still gets in has time to condense inside the wall.\n\nThat's why a tight house needs fans that vent outside and good air sealing.\n\nSend this to someone who lives in an old house.",
       "extra_tags": "#oldhouse #condensation",
       "lane": "growth",
-      "media_rev": 1,
+      "media_rev": 2,
       "cover_ms": 50,
-      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhyOldDraftyHousesDidntRot; cover = hook frame at 50 ms"
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhyOldDraftyHousesDidntRot; cover = hook frame at 50 ms",
+      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
     },
     {
       "id": "31-range-hood-backdrafting",
-      "file": "CanYourRangeHoodPullFumesIn_v6",
+      "file": "CanYourRangeHoodPullFumesIn_v6_s",
       "youtube_title": "Can Your Range Hood Pull Fumes In?",
       "caption": "Range hood backdrafting: can a kitchen fan pull exhaust into your house?\n\nA big exhaust fan pushes air out of the house and lowers the pressure inside. With low enough pressure, air can be pulled back down the chimney, bringing exhaust gases from a furnace, water heater or fireplace with it. That's backdrafting. Many newer appliances take their air from outside or use a fan to push exhaust out, so it's less of a worry.\n\nOlder gas water heater or a fireplace, plus a big new fan? Have a pro check for backdrafting.\n\nSend this to someone redoing their kitchen.",
       "extra_tags": "#homesafety #kitchen",
       "lane": "growth",
-      "media_rev": 1,
+      "media_rev": 2,
       "cover_ms": 50,
-      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was CanYourRangeHoodPullFumesIn; cover = hook frame at 50 ms"
+      "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was CanYourRangeHoodPullFumesIn; cover = hook frame at 50 ms",
+      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
     },
     {
       "id": "32-icicles-heat-loss",
-      "file": "IciclesMeanHeatLoss",
+      "file": "IciclesMeanHeatLoss_s",
       "youtube_title": "Big Icicles on Your Roof?",
       "caption": "Big icicles and ice dams on your roof edge: often a sign of heat leaking into the attic.\n\nWarm air gets into the attic and melts the snow from underneath. The water runs down to the cold roof edge and freezes again. That's an ice dam. The next melt backs up under the shingles and can soak the insulation. A good attic stays cold.\n\nSend this to someone with icicles on their roof right now.",
       "extra_tags": "#icedam #winterhome",
       "lane": "growth",
-      "test": "real-footage A (free Pexels stock), audit 2026-12-21"
+      "test": "real-footage A (free Pexels stock), audit 2026-12-21",
+      "media_rev": 1,
+      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
     },
     {
       "id": "33-black-spots-behind-couch",
-      "file": "BlackSpotsBehindTheCouch",
+      "file": "BlackSpotsBehindTheCouch_s",
       "youtube_title": "Black Spots Behind Your Couch?",
       "caption": "Black spots or mildew behind the couch on an outside wall: why that corner gets it.\n\nFurniture against an outside wall keeps the room's heat off that patch, so it stays colder. Damp house air reaches the cold spot and condenses, and mildew grows on the wet surface. No leak needed: the water was already in your air. Give furniture a gap from outside walls and keep the humidity down.\n\nScenes in this video are AI-generated; the facts are from building-science sources.\n\nSend this to someone with a couch on an outside wall.",
       "extra_tags": "#mildew #condensation",
       "lane": "growth",
       "youtube": false,
-      "test": "real-footage B (AI clips, labelled), audit 2026-12-21"
+      "test": "real-footage B (AI clips, labelled), audit 2026-12-21",
+      "media_rev": 1,
+      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
     },
     {
       "id": "36-gutter-pulling-away",
