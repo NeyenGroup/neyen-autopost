@@ -1028,6 +1028,21 @@
       "media_rev": {
         "tiktok": 2,
         "instagram": 2
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-21T19:04:45.488Z"
+        },
+        "instagram": {
+          "at": "2026-12-21T19:04:46.746Z"
+        }
       }
     },
     "29-new-windows-heating-bill": {
@@ -1100,7 +1115,8 @@
       "sig": {
         "tiktok": "81c0825a4903",
         "instagram": "81c0825a4903"
-      }
+      },
+      "media_rev": {}
     },
     "33-black-spots-behind-couch": {
       "date": "2026-12-27",
