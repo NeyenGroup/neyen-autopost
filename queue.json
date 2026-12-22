@@ -346,6 +346,16 @@
       "test": "real-footage B (AI clips, labelled), audit 2026-12-21"
     },
     {
+      "id": "36-gutter-pulling-away",
+      "file": "GutterPullingAway",
+      "youtube_title": "Why Is My Gutter Pulling Away?",
+      "caption": "Gutter pulling away from the house? Check the board behind it.\n\nIce can pull a gutter loose. But if it keeps coming loose, the screws may not be the problem. Gutters hang on a board called the fascia. When a gutter clogs and overflows, that board gets soaked, and wet wood can rot. A rotten board is too weak to hold a gutter.\n\nFrom the ground, look for:\n• stains on the board or the soffit\n• peeling paint\n• a gap behind the gutter\n\nIf you see any of those, have the board checked before the gutter goes back up.\n\nSend this to someone who has a loose gutter.",
+      "extra_tags": "#gutters #homemaintenance",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "follow-up to #10 TikTok outlier; phrase pauses (Suggestions row 51); 'Something didn't look right' opener"
+    },
+    {
       "id": "34-dont-fill-weep-holes",
       "file": "DontFillTheseGaps",
       "youtube_title": "Don't Fill These Gaps in Brick",
@@ -362,6 +372,17 @@
       "extra_tags": "#carbonmonoxide #wintersafety",
       "lane": "growth",
       "test": "follow-up to #15 IG outlier (story Spot the Problem)"
+    },
+    {
+      "id": "37-sams-couch",
+      "file": "SamsCouch",
+      "youtube_title": "Black Spots Behind Sam's Couch?",
+      "caption": "Black spots on the wall behind the couch: it isn't always a leak.\n\nA couch pushed against an outside wall keeps the room's heat off that patch. The patch stays colder, damp house air touches it and turns back into water, and mildew can grow there.\n\nWhat helps:\n• leave a gap between furniture and outside walls\n• run the bathroom fan\n\nIf the spots keep coming back, or the wall feels wet, have it checked.\n\n(Sam is a made-up example. The cause is real.)\n\nSend this to someone who has a couch on an outside wall.",
+      "extra_tags": "#mildew #condensation",
+      "lane": "growth",
+      "cover_ms": 50,
+      "youtube": false,
+      "test": "P-003 (D ticked OK 2026-12-18): story vs explainer #25, same facts; phrase pauses. Off YouTube: same topic as #25/#33"
     }
   ]
 }
