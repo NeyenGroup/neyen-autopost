@@ -133,7 +133,9 @@
       "caption": "Brick veneer vs solid brick: is your brick house really brick?\n\nMost brick houses are wood frame houses with one layer of brick in front, held on with small metal ties and resting on the foundation. That's brick veneer. Older homes can have solid brick walls, two or three layers thick, that hold up the floors and roof.\n\nHow to tell: rows of short brick ends (headers) usually mean solid brick.\n\nSend this to someone who owns a brick house.",
       "extra_tags": "#brick #brickveneer",
       "media_rev": 1,
-      "_redo": "2026-12-18: redone in the hook-story-explanation-CTA format, v4 style (construction-reels src/story/BrickStory.tsx, BATCH10_FOR_REVIEW.md). A/B test kept: only the hook line differs."
+      "_redo": "2026-12-18: redone in the hook-story-explanation-CTA format, v4 style (construction-reels src/story/BrickStory.tsx, BATCH10_FOR_REVIEW.md). A/B test kept: only the hook line differs.",
+      "youtube": false,
+      "_youtube": "2026-12-23: kept off YouTube: same video as 13b (only the first line differs), which is on YouTube since Dec 22. Monetization guardrail: no near-copies."
     },
     {
       "id": "14-spot-the-problem-1-window",
