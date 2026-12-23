@@ -309,27 +309,27 @@
     },
     {
       "id": "30-old-drafty-houses-didnt-rot",
-      "file": "WhyOldDraftyHousesDidntRot_v6_s",
+      "file": "WhyOldDraftyHousesDidntRot_3d",
       "youtube_title": "Why Old Drafty Houses Didn't Rot",
       "caption": "Why old houses didn't have condensation problems.\n\nHouses built before the 1950s leaked so much air that it moved through the walls too fast to condense. Little insulation kept the walls warm, and any damp dried out in summer. After the 1970s energy crisis we added insulation and sealed the leaks, so walls got colder and the moist air that still gets in has time to condense inside the wall.\n\nThat's why a tight house needs fans that vent outside and good air sealing.\n\nSend this to someone who lives in an old house.",
       "extra_tags": "#oldhouse #condensation",
       "lane": "growth",
-      "media_rev": 2,
-      "cover_ms": 50,
+      "media_rev": 3,
+      "cover_ms": 1000,
       "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhyOldDraftyHousesDidntRot; cover = hook frame at 50 ms",
-      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 43.6 s, 15.3 MB. Same caption; topic cover."
     },
     {
       "id": "31-range-hood-backdrafting",
-      "file": "CanYourRangeHoodPullFumesIn_v6_s",
+      "file": "CanYourRangeHoodPullFumesIn_3d",
       "youtube_title": "Can Your Range Hood Pull Fumes In?",
       "caption": "Range hood backdrafting: can a kitchen fan pull exhaust into your house?\n\nA big exhaust fan pushes air out of the house and lowers the pressure inside. With low enough pressure, air can be pulled back down the chimney, bringing exhaust gases from a furnace, water heater or fireplace with it. That's backdrafting. Many newer appliances take their air from outside or use a fan to push exhaust out, so it's less of a worry.\n\nOlder gas water heater or a fireplace, plus a big new fan? Have a pro check for backdrafting.\n\nSend this to someone redoing their kitchen.",
       "extra_tags": "#homesafety #kitchen",
       "lane": "growth",
-      "media_rev": 2,
-      "cover_ms": 50,
+      "media_rev": 3,
+      "cover_ms": 1000,
       "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was CanYourRangeHoodPullFumesIn; cover = hook frame at 50 ms",
-      "_swap": "2026-12-22: same video re-encoded to the platform spec (audio was 317 kbps, Instagram limit 128)"
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 42.4 s, 18.6 MB. Same caption; topic cover."
     },
     {
       "id": "32-icicles-heat-loss",
@@ -356,31 +356,39 @@
     },
     {
       "id": "36-gutter-pulling-away",
-      "file": "GutterPullingAway",
+      "file": "GutterPullingAway_3d",
       "youtube_title": "Why Is My Gutter Pulling Away?",
       "caption": "Gutter pulling away from the house? Check the board behind it.\n\nIce can pull a gutter loose. But if it keeps coming loose, the screws may not be the problem. Gutters hang on a board called the fascia. When a gutter clogs and overflows, that board gets soaked, and wet wood can rot. A rotten board is too weak to hold a gutter.\n\nFrom the ground, look for:\n• stains on the board or the soffit\n• peeling paint\n• a gap behind the gutter\n\nIf you see any of those, have the board checked before the gutter goes back up.\n\nSend this to someone who has a loose gutter.",
       "extra_tags": "#gutters #homemaintenance",
       "lane": "growth",
-      "cover_ms": 50,
-      "test": "follow-up to #10 TikTok outlier; phrase pauses (Suggestions row 51); 'Something didn't look right' opener"
+      "cover_ms": 1000,
+      "test": "follow-up to #10 TikTok outlier; phrase pauses (Suggestions row 51); 'Something didn't look right' opener",
+      "media_rev": 1,
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 40.1 s, 14.4 MB. Same caption; topic cover."
     },
     {
       "id": "34-dont-fill-weep-holes",
-      "file": "DontFillTheseGaps",
+      "file": "DontFillTheseGaps_3d",
       "youtube_title": "Don't Fill These Gaps in Brick",
       "caption": "Gaps along the bottom of a brick wall are weep holes, not missing mortar. Don't fill them.\n\nWind drives rain through brick, so some water always gets behind it. Weep holes, about every fourth or fifth brick in the bottom row, let that water drain back out. Fill them and the water stays in the wall, against the wood frame behind. Putting them back later can mean taking out the bottom rows of brick.\n\nSend this to someone who just caulked their brick.",
       "extra_tags": "#brickhouse #weepholes",
       "lane": "growth",
-      "test": "remix of #13 (2x TikTok median) on the #01 weep-holes topic; audit rules §3a"
+      "test": "remix of #13 (2x TikTok median) on the #01 weep-holes topic; audit rules §3a",
+      "media_rev": 1,
+      "cover_ms": 1000,
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.4 s, 15.5 MB. Same caption; topic cover."
     },
     {
       "id": "35-spot-the-problem-4-vent",
-      "file": "SpotTheProblem4Vent",
+      "file": "SpotTheProblem4Vent_3d",
       "youtube_title": "Spot the Problem: After the Storm",
       "caption": "Furnace vent buried in snow? Spot the problem #4.\n\nThe vent on the side of your house is where furnace exhaust leaves. Ontario's carbon monoxide advice: keep outside vents for the furnace, dryer and other fuel-burning appliances clear of snow. CO has no colour or smell; only a working CO alarm can detect it. If you have a gas furnace, Ontario requires a CO alarm on every storey and outside sleeping areas.\n\nSend this to someone who just got hit with snow.",
       "extra_tags": "#carbonmonoxide #wintersafety",
       "lane": "growth",
-      "test": "follow-up to #15 IG outlier (story Spot the Problem)"
+      "test": "follow-up to #15 IG outlier (story Spot the Problem)",
+      "media_rev": 1,
+      "cover_ms": 37000,
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 37.3 s, 12.7 MB. Same caption; topic cover."
     },
     {
       "id": "37-sams-couch",
