@@ -369,15 +369,15 @@
     },
     {
       "id": "34-dont-fill-weep-holes",
-      "file": "DontFillTheseGaps_3d",
+      "file": "DontFillTheseGaps_3d2",
       "youtube_title": "Don't Fill These Gaps in Brick",
       "caption": "Gaps along the bottom of a brick wall are weep holes, not missing mortar. Don't fill them.\n\nWind drives rain through brick, so some water always gets behind it. Weep holes, about every fourth or fifth brick in the bottom row, let that water drain back out. Fill them and the water stays in the wall, against the wood frame behind. Putting them back later can mean taking out the bottom rows of brick.\n\nSend this to someone who just caulked their brick.",
       "extra_tags": "#brickhouse #weepholes",
       "lane": "growth",
       "test": "remix of #13 (2x TikTok median) on the #01 weep-holes topic; audit rules §3a",
-      "media_rev": 1,
+      "media_rev": 2,
       "cover_ms": 1000,
-      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.4 s, 15.5 MB. Same caption; topic cover."
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.4 s, 15.5 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): camera follows the voice, weep holes open while they drain, labels clear of the headline, sound at -14 LUFS. QA PASS 38.4 s, 15.7 MB."
     },
     {
       "id": "35-spot-the-problem-4-vent",
