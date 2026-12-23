@@ -298,15 +298,15 @@
     },
     {
       "id": "29-new-windows-heating-bill",
-      "file": "WillNewWindowsCutYourBill_3d",
+      "file": "WillNewWindowsCutYourBill_3d2",
       "youtube_title": "Will New Windows Cut Your Bill?",
-      "caption": "Do new windows lower your heating bill? Not by much, and here's the number.\n\nR-value is how well something slows heat down. A modern insulated wall is about R-20. A double-pane window is about R-2, triple-pane about R-3, and even the best windows don't reach R-5. New or old, the window is still the weak spot in the wall.\n\nWhat new windows do give you: fewer drafts, more comfort, easier opening and a better look.\n\nSend this to someone pricing new windows.",
+      "caption": "Do new windows lower your heating bill? Not by much, and here's the number.\n\nR-value is how well something slows heat down. A modern insulated wall is about R-20. A double-pane window is about R-2, triple-pane about R-3. The best ones sold today reach about R-5 or R-6, still far below the wall. New or old, the window is the weak spot.\n\nWhat new windows do give you: fewer drafts, more comfort, easier opening and a better look.\n\nSend this to someone pricing new windows.",
       "extra_tags": "#windows #heatingbill",
       "lane": "growth",
-      "media_rev": 3,
+      "media_rev": 4,
       "cover_ms": 1000,
       "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WillNewWindowsCutYourBill; cover = hook frame at 50 ms",
-      "_swap": "2026-12-22: rebuilt all-3D (Blender, the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 43.5 s, 22.3 MB. Same caption and time; cover = hook frame (window circled)."
+      "_swap": "2026-12-22: rebuilt all-3D (Blender, the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 43.5 s, 22.3 MB. Same caption and time; cover = hook frame (window circled). 2026-12-23 review fix (_3d2): R-5 claim corrected (PNNL high-R windows), sound raised to -14 LUFS. QA PASS 41.1 s, 21.2 MB."
     },
     {
       "id": "30-old-drafty-houses-didnt-rot",
