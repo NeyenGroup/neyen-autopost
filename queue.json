@@ -1,5 +1,5 @@
 {
-  "ideas_left": 115,
+  "ideas_left": 112,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -406,6 +406,39 @@
       "test": "P-003 (D ticked OK 2026-12-18): story vs explainer #25, same facts; phrase pauses. Off YouTube: same topic as #25/#33",
       "media_rev": 2,
       "_swap": "2026-12-23: rebuilt all-3D (new Blender room scene, thermal x-ray explanation) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.0 s, 15.9 MB. Same caption; cover = black spots on the wall. 2026-12-23 review fix (_3d2): labels clear of the headline, end lines on one row each, sound at -14 LUFS. QA PASS 38.0 s, 15.9 MB."
+    },
+    {
+      "id": "38-bathroom-fan-dripping",
+      "file": "BathroomFanDripping_3d",
+      "youtube_title": "Bathroom Fan Dripping in Winter?",
+      "caption": "Why is my bathroom fan dripping water in winter?\n\nIt isn't always a roof leak. The fan pushes warm, damp air through a duct in the cold attic. If the duct isn't insulated, that damp can turn to water inside it. If the duct slopes back, the water can run to the fan.\n\nAsk for two checks: is the duct insulated, and, where possible, does it slope away from the fan? It should end outdoors, not in the attic. A fan flap (damper) that doesn't close can add to the drips by letting cold air in. If you're not sure where the water comes from, have a pro look.\n\nSend this to someone with a dripping fan.",
+      "extra_tags": "#bathroomfan #condensation",
+      "lane": "growth",
+      "cover_ms": 300,
+      "test": "short test 25-32 s (D, card 2026-12-23: \"Test 3 short ones\"): #38, #39, #40 vs the 38-45 s videos after 48 h",
+      "_note": "QA PASS --short: 30.4 s, 13.0 MB, -14.1 LUFS. Batch 18."
+    },
+    {
+      "id": "39-frost-attic-nails",
+      "file": "FrostOnAtticNails_3d",
+      "youtube_title": "Frost on Your Attic Nails?",
+      "caption": "Why is there frost in my attic?\n\nCold is only half of it. The water usually comes from inside the house: warm, damp air leaks up through gaps in the ceiling, touches the cold nails and freezes. If it keeps happening, mold and rot can follow.\n\nTwo things to check: gaps in the ceiling, and a bathroom fan that blows into the attic instead of outside. Seal the leaks first. Poor attic venting can add to the problem, so have a pro look if there's a lot of frost.\n\nSend this to someone with a frosty attic.",
+      "extra_tags": "#attic #frost",
+      "lane": "growth",
+      "cover_ms": 29800,
+      "test": "short test 25-32 s (D, card 2026-12-23: \"Test 3 short ones\"): #38, #39, #40 vs the 38-45 s videos after 48 h",
+      "_note": "QA PASS --short: 30.2 s, 16.7 MB, -14.2 LUFS. Batch 18."
+    },
+    {
+      "id": "40-cold-floor-over-garage",
+      "file": "ColdFloorOverGarage_3d",
+      "youtube_title": "Cold Floor Over the Garage?",
+      "caption": "Why is the floor cold in the room over my garage?\n\nThe heater's thermostat feels the warm room air, not the floor. So it can shut off while heat slips out through the floor, and cold air can leak in through gaps.\n\nWhat usually helps: seal the gaps first, then insulate snug against the underside of the floor. The floor may still feel a little cool, because insulation slows heat but doesn't stop it. Sealing also helps keep car exhaust and fumes out of the room.\n\nSend this to someone with a room over a garage.",
+      "extra_tags": "#garage #coldfloor",
+      "lane": "growth",
+      "cover_ms": 30900,
+      "test": "short test 25-32 s (D, card 2026-12-23: \"Test 3 short ones\"): #38, #39, #40 vs the 38-45 s videos after 48 h",
+      "_note": "QA PASS --short: 31.3 s, 13.9 MB, -14.1 LUFS. Batch 18."
     }
   ]
 }
