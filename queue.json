@@ -155,7 +155,7 @@
     },
     {
       "id": "15b-sill-remake-v10",
-      "file": "SpotTheProblem2Sill_v17c",
+      "file": "SpotTheProblem2Sill_v17c_loud",
       "youtube_title": "Can You Spot the Sill Problem?",
       "caption": "Window sill slope: which sill is wrong? Two sills, one holds water.\n\nA good sill slopes away from the house and sticks out past the wall, with a small groove underneath (a capillary break) so water drips clear. A sill that slopes back toward the wall holds water, and surfaces that hold water rot and break down faster.\n\nIt can be built that way, or happen later as the house frame shrinks and the window moves.\n\nSend this to someone with an older house.",
       "extra_tags": "#windowsill #spottheproblem",
@@ -163,8 +163,9 @@
       "youtube": false,
       "cover_ms": 7000,
       "_note": "2026-12-21: remake of #15 after D's feedback (sloppy animation, A/B looked the same). construction-reels src/story/SillStoryV9.tsx, render SpotTheProblem2Sill_v10 (QA PASS). Cover = the 'It's B' frame. Replaces #15 on TikTok + Instagram; no YouTube.",
-      "media_rev": 2,
-      "_swap": "2026-12-22: D picked pacing C (\"Use C\"): v17c (all-3D + window fix + steady phrase-by-phrase voice), re-encoded to the platform spec (audio 122 kbps, 21.8 MB). QA PASS. Same caption and time; cover = the \"It's B\" frame."
+      "media_rev": 3,
+      "_swap": "2026-12-22: D picked pacing C (\"Use C\"): v17c (all-3D + window fix + steady phrase-by-phrase voice), re-encoded to the platform spec (audio 122 kbps, 21.8 MB). QA PASS. Same caption and time; cover = the \"It's B\" frame.",
+      "_loud": "2026-12-23: same v17c video (stream copied), audio raised from -18.8 to -14.1 LUFS (two-pass loudnorm, true peak -2.3 dBTP), AAC-LC 122 kbps. Same caption, time and cover."
     },
     {
       "id": "16-spot-the-problem-3-tree",
