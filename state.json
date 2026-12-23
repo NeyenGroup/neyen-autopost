@@ -1090,6 +1090,21 @@
       "media_rev": {
         "tiktok": 4,
         "instagram": 4
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:19:40.460Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:19:42.473Z"
+        }
       }
     },
     "30-old-drafty-houses-didnt-rot": {
@@ -1154,6 +1169,21 @@
       "media_rev": {
         "tiktok": 3,
         "instagram": 3
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:20:02.673Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:20:04.498Z"
+        }
       }
     },
     "33-black-spots-behind-couch": {
@@ -1176,12 +1206,16 @@
       "date": "2026-12-28",
       "due": "2026-12-28T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2bca8acdc497646c7fc813",
-        "instagram": "6b2bca8bcdc497646c7fc814"
+        "tiktok": "6b2c1c974ffc351fd5783354",
+        "instagram": "6b2c1c986298a848ccc5b53d"
       },
       "sig": {
         "tiktok": "c1fcd17299d4",
         "instagram": "c1fcd17299d4"
+      },
+      "media_rev": {
+        "tiktok": 2,
+        "instagram": 2
       }
     }
   },
