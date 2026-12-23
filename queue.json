@@ -381,15 +381,15 @@
     },
     {
       "id": "35-spot-the-problem-4-vent",
-      "file": "SpotTheProblem4Vent_3d",
+      "file": "SpotTheProblem4Vent_3d2",
       "youtube_title": "Furnace Vent Buried in Snow?",
       "caption": "Furnace vent buried in snow? Spot the problem.\n\nThe vent on the side of your house is where furnace exhaust leaves. Ontario's carbon monoxide advice: keep outside vents for the furnace, dryer and other fuel-burning appliances clear of snow. CO has no colour or smell; only a working CO alarm can detect it. If you have a gas furnace, Ontario requires a CO alarm on every storey and outside sleeping areas.\n\nSend this to someone who just got hit with snow.",
       "extra_tags": "#carbonmonoxide #wintersafety",
       "lane": "growth",
       "test": "follow-up to #15 IG outlier (story Spot the Problem)",
-      "media_rev": 1,
+      "media_rev": 2,
       "cover_ms": 37000,
-      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 37.3 s, 12.7 MB. Same caption; topic cover.",
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 37.3 s, 12.7 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): camera follows the voice, countdown clear of the headline, sound at -14 LUFS. QA PASS 37.4 s, 12.5 MB.",
       "_title": "2026-12-23: title/caption made topic-led, no episode number (D, Dec 21: no need to say \"Spot the problem #N\")."
     },
     {
