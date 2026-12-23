@@ -357,15 +357,15 @@
     },
     {
       "id": "36-gutter-pulling-away",
-      "file": "GutterPullingAway_3d",
+      "file": "GutterPullingAway_3d2",
       "youtube_title": "Why Is My Gutter Pulling Away?",
       "caption": "Gutter pulling away from the house? Check the board behind it.\n\nIce can pull a gutter loose. But if it keeps coming loose, the screws may not be the problem. Gutters hang on a board called the fascia. When a gutter clogs and overflows, that board gets soaked, and wet wood can rot. A rotten board is too weak to hold a gutter.\n\nFrom the ground, look for:\n• stains on the board or the soffit\n• peeling paint\n• a gap behind the gutter\n\nIf you see any of those, have the board checked before the gutter goes back up.\n\nSend this to someone who has a loose gutter.",
       "extra_tags": "#gutters #homemaintenance",
       "lane": "growth",
       "cover_ms": 1000,
       "test": "follow-up to #10 TikTok outlier; phrase pauses (Suggestions row 51); 'Something didn't look right' opener",
-      "media_rev": 1,
-      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 40.1 s, 14.4 MB. Same caption; topic cover."
+      "media_rev": 2,
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 40.1 s, 14.4 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): labels and chips clear of the headline, sound at -14 LUFS. QA PASS 40.2 s, 14.5 MB."
     },
     {
       "id": "34-dont-fill-weep-holes",
