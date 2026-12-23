@@ -310,15 +310,15 @@
     },
     {
       "id": "30-old-drafty-houses-didnt-rot",
-      "file": "WhyOldDraftyHousesDidntRot_3d",
+      "file": "WhyOldDraftyHousesDidntRot_3d2",
       "youtube_title": "Why Old Drafty Houses Didn't Rot",
       "caption": "Why old houses didn't have condensation problems.\n\nHouses built before the 1950s leaked so much air that it moved through the walls too fast to condense. Little insulation kept the walls warm, and any damp dried out in summer. After the 1970s energy crisis we added insulation and sealed the leaks, so walls got colder and the moist air that still gets in has time to condense inside the wall.\n\nThat's why a tight house needs fans that vent outside and good air sealing.\n\nSend this to someone who lives in an old house.",
       "extra_tags": "#oldhouse #condensation",
       "lane": "growth",
-      "media_rev": 3,
+      "media_rev": 4,
       "cover_ms": 1000,
       "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was WhyOldDraftyHousesDidntRot; cover = hook frame at 50 ms",
-      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 43.6 s, 15.3 MB. Same caption; topic cover."
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 43.6 s, 15.3 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): camera follows the voice, labels clear of the headline, sound at -14 LUFS. QA PASS 43.7 s, 15.5 MB."
     },
     {
       "id": "31-range-hood-backdrafting",
