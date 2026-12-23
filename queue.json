@@ -392,14 +392,16 @@
     },
     {
       "id": "37-sams-couch",
-      "file": "SamsCouch",
+      "file": "SamsCouch_3d",
       "youtube_title": "Black Spots Behind Sam's Couch?",
       "caption": "Black spots on the wall behind the couch: it isn't always a leak.\n\nA couch pushed against an outside wall keeps the room's heat off that patch. The patch stays colder, damp house air touches it and turns back into water, and mildew can grow there.\n\nWhat helps:\n• leave a gap between furniture and outside walls\n• run the bathroom fan\n\nIf the spots keep coming back, or the wall feels wet, have it checked.\n\n(Sam is a made-up example. The cause is real.)\n\nSend this to someone who has a couch on an outside wall.",
       "extra_tags": "#mildew #condensation",
       "lane": "growth",
-      "cover_ms": 50,
+      "cover_ms": 4000,
       "youtube": false,
-      "test": "P-003 (D ticked OK 2026-12-18): story vs explainer #25, same facts; phrase pauses. Off YouTube: same topic as #25/#33"
+      "test": "P-003 (D ticked OK 2026-12-18): story vs explainer #25, same facts; phrase pauses. Off YouTube: same topic as #25/#33",
+      "media_rev": 1,
+      "_swap": "2026-12-23: rebuilt all-3D (new Blender room scene, thermal x-ray explanation) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.0 s, 15.9 MB. Same caption; cover = black spots on the wall."
     }
   ]
 }
