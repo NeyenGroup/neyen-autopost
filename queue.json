@@ -322,15 +322,15 @@
     },
     {
       "id": "31-range-hood-backdrafting",
-      "file": "CanYourRangeHoodPullFumesIn_3d",
+      "file": "CanYourRangeHoodPullFumesIn_3d2",
       "youtube_title": "Can Your Range Hood Pull Fumes In?",
       "caption": "Range hood backdrafting: can a kitchen fan pull exhaust into your house?\n\nA big exhaust fan pushes air out of the house and lowers the pressure inside. With low enough pressure, air can be pulled back down the chimney, bringing exhaust gases from a furnace, water heater or fireplace with it. That's backdrafting. Many newer appliances take their air from outside or use a fan to push exhaust out, so it's less of a worry.\n\nOlder gas water heater or a fireplace, plus a big new fan? Have a pro check for backdrafting.\n\nSend this to someone redoing their kitchen.",
       "extra_tags": "#homesafety #kitchen",
       "lane": "growth",
-      "media_rev": 3,
+      "media_rev": 4,
       "cover_ms": 1000,
       "_redo2": "2026-12-21: rebuilt to REFERENCE_V4 (BATCH16), was CanYourRangeHoodPullFumesIn; cover = hook frame at 50 ms",
-      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 42.4 s, 18.6 MB. Same caption; topic cover."
+      "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 42.4 s, 18.6 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): camera follows the voice, labels clear of the headline, sound at -14 LUFS. QA PASS 42.5 s, 18.8 MB."
     },
     {
       "id": "32-icicles-heat-loss",
