@@ -1,5 +1,5 @@
 {
-  "ideas_left": 110,
+  "ideas_left": 108,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -382,6 +382,17 @@
       "_swap": "2026-12-23: rebuilt all-3D (the look D approved on sill v16) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.4 s, 15.5 MB. Same caption; topic cover. 2026-12-23 review fix (_3d2): camera follows the voice, weep holes open while they drain, labels clear of the headline, sound at -14 LUFS. QA PASS 38.4 s, 15.7 MB."
     },
     {
+      "id": "43-retaining-wall-lean",
+      "file": "RetainWall_3d",
+      "youtube_title": "Is Your Wall Leaning the Right Way?",
+      "caption": "Should a retaining wall lean?\n\nYes, a little, back into the hill. That helps it hold the soil. A wall that leans out, away from the hill, has moved. Water trapped behind a wall is one of the most common reasons.\n\nCheck yours from the side:\n• a slight lean into the hill is good\n• leaning out, bulging or cracked means it has moved\n• look for drain holes along the bottom, or a drain pipe at the end\n\nCollapse is unusual, but nobody can tell you when a moving wall will go. Have a pro look at it. (Both leans are exaggerated here so you can see them.)\n\n(Ana is a made-up example. The cause is real.)\n\nSend this to someone with a retaining wall.",
+      "extra_tags": "#retainingwall #landscaping",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "story remake of #07 (G0b); 'two of the same, one is wrong' follow-up to the #15b Instagram outlier; top-3 idea list (row 54)",
+      "_batch": "BATCH20 (2026-12-24), all-3D, pacing C, QA PASS 40.8 s, 20.0 MB. Placed ahead of #35 on purpose (follow-up within a few days of the outlier)."
+    },
+    {
       "id": "35-spot-the-problem-4-vent",
       "file": "SpotTheProblem4Vent_3d2",
       "youtube_title": "Furnace Vent Buried in Snow?",
@@ -439,6 +450,17 @@
       "cover_ms": 30900,
       "test": "short test 25-32 s (D, card 2026-12-23: \"Test 3 short ones\"): #38, #39, #40 vs the 38-45 s videos after 48 h",
       "_note": "QA PASS --short: 31.3 s, 13.9 MB, -14.1 LUFS. Batch 18."
+    },
+    {
+      "id": "44-tie-rod-holes",
+      "file": "RodHoles_3d",
+      "youtube_title": "Little Round Leaks in the Wall?",
+      "caption": "Why is my basement wall leaking from small round holes?\n\nThey're probably tie-rod holes. Steel rods held the forms together while the wall was poured. When the rods came out, they left holes, and the builder plugged them. Years later a plug can fail and let water in.\n\nWhat to do:\n• most of these leaks don't mean the wall is failing\n• have the holes plugged again with a product made for wet concrete\n• check your gutters and downspouts, so roof water ends up away from the house\n\nStill leaking, or is there a crack too? Have a pro look at it. Some walls have metal ties left inside instead of open holes.\n\n(Marcus is a made-up example. The cause is real.)\n\nSend this to someone with a damp basement.",
+      "extra_tags": "#basement #basementleak",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "hidden cause other channels skip (trend twist #6b), basement topic",
+      "_batch": "BATCH20 (2026-12-24), all-3D, pacing C, QA PASS 45.1 s, 18.0 MB. Placed between #40 and #41 so it is not next to #42 (also a basement)."
     },
     {
       "id": "41-wavy-siding",
