@@ -1129,6 +1129,21 @@
       "media_rev": {
         "tiktok": 4,
         "instagram": 4
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:19:48.677Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:19:50.961Z"
+        }
       }
     },
     "31-range-hood-backdrafting": {
@@ -1238,12 +1253,16 @@
       "date": "2026-12-29",
       "due": "2026-12-29T17:00:00.000Z",
       "posts": {
-        "tiktok": "6b2d1b94f3f624c49fe2c4f9",
-        "instagram": "6b2d1b95f3f624c49fe2c4fa"
+        "tiktok": "6b2d6c907d6a8c0c228a6b53",
+        "instagram": "6b2d6c91799bc4be8f322be7"
       },
       "sig": {
         "tiktok": "ea5c97c0e44f",
         "instagram": "ea5c97c0e44f"
+      },
+      "media_rev": {
+        "tiktok": 2,
+        "instagram": 2
       }
     }
   },
