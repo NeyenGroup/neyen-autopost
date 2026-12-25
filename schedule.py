@@ -518,6 +518,14 @@ def main():
         if not os.path.exists(os.path.join(ROOT, "media", f"{v['file']}_Cover.png")):
             print(f"  WARNING {v['id']}: no cover image media/{v['file']}_Cover.png")
 
+    # why Buffer refused a new post, readable without the run log (daily review reads state.json create_errors)
+    def note_error(vid, svc, msg):
+        text = str(msg)
+        if key:
+            text = text.replace(key, "***")
+        state.setdefault("create_errors", []).append({"at": now.strftime("%Y-%m-%dT%H:%MZ"), "video": vid, "service": svc, "message": text[:300]})
+        state["create_errors"] = state["create_errors"][-20:]
+
     if not work:
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
     for v, rec, todo in work:
@@ -546,9 +554,11 @@ def main():
                 else:
                     failures += 1
                     print(f"  FAIL {svc}: {res.get('message')}")
+                    note_error(v["id"], svc, res.get("message"))
             except Exception as e:  # keep going with the other channels
                 failures += 1
                 print(f"  FAIL {svc}: {e}")
+                note_error(v["id"], svc, e)
         if not dry and (rec["posts"] or rec.get("due_by") or rec.get("youtube_skipped")):
             state["scheduled"][v["id"]] = rec
 
