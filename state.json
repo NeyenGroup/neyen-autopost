@@ -338,11 +338,13 @@
       "due": "2026-12-15T22:00:00.000Z",
       "posts": {
         "tiktok": "6b1807e08a30e5efa6d26a49",
-        "instagram": "6b1807e137d5e8c5125e32d3"
+        "instagram": "6b1807e137d5e8c5125e32d3",
+        "youtube": "6b2ebd6120526577bb75da15"
       },
       "sig": {
         "tiktok": "064cf6f47983",
-        "instagram": "064cf6f47983"
+        "instagram": "064cf6f47983",
+        "youtube": "82d40d20e3e5"
       },
       "youtube_failed_days": [
         "2026-12-15"
@@ -1171,6 +1173,21 @@
       "media_rev": {
         "tiktok": 4,
         "instagram": 4
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:19:55.080Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:19:55.897Z"
+        }
       }
     },
     "32-icicles-heat-loss": {
