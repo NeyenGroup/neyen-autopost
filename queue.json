@@ -1,9 +1,9 @@
 {
-  "ideas_left": 108,
+  "ideas_left": 107,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
-    "lookahead_days": 5,
+    "lookahead_days": 4,
     "youtube_category_id": "27",
     "hashtags": "#homeinspection #homeowner #buildingscience",
     "ideas_alert": 20,
@@ -18,7 +18,8 @@
     "_youtube_note": "2026-12-20 (D: channel verified, staying on Buffer free): YouTube gets 1 Short per Toronto day, chosen by a daily pick. New videos go to TikTok + Instagram only. Each workflow run fills the next empty YouTube day (today or tomorrow, at youtube_time_utc) with the best TikTok+IG performer (Buffer metrics: views + 3 likes + 5 comments + 10 shares + 10 saves) that has been out youtube_pick_min_hours and was never on YouTube; no stats -> oldest of D's queue. Picks are logged in state.json youtube_picks. \"youtube\": false keeps a video off YouTube; youtube_title_short overrides a title of 40+ chars. A failed YouTube post goes back into the pool once (youtube_retries); Buffer's error text is in state.json youtube_errors.",
     "lanes": {
       "growth": [
-        "17:00"
+        "17:00",
+        "20:00"
       ],
       "remake": [
         "15:00"
@@ -27,7 +28,8 @@
     "max_scheduled_per_channel": 9,
     "youtube_retries": 1,
     "youtube_pick_min_hours": 48,
-    "_remake_lane_note": "2026-12-21 (D approved the #15 sill remake: 'Delete the old and replace with new'): lane 'remake' = replacements of posted videos, 15:00 UTC (10 am Toronto), on top of the normal lanes; a replacement, not an extra episode."
+    "_remake_lane_note": "2026-12-21 (D approved the #15 sill remake: 'Delete the old and replace with new'): lane 'remake' = replacements of posted videos, 15:00 UTC (10 am Toronto), on top of the normal lanes; a replacement, not an extra episode.",
+    "_growth_note": "2026-12-25: back to 2 growth posts a day (17:00 + 20:00 UTC) because #16 v6 (787) and #15b (711), both made after the Dec 21 rules, passed 700 TikTok views (STRATEGY 3a trigger). 2 slots x 4 days = 8, under the 9-post cap."
   },
   "videos": [
     {
@@ -393,6 +395,17 @@
       "_batch": "BATCH20 (2026-12-24), all-3D, pacing C, QA PASS 40.8 s, 20.0 MB. Placed ahead of #35 on purpose (follow-up within a few days of the outlier)."
     },
     {
+      "id": "45-two-houses-in-the-rain",
+      "file": "Overhang_3d",
+      "youtube_title": "Which House Stays Dry in the Rain?",
+      "caption": "Do roof overhangs protect your walls?\n\nYes. When the roof sticks out past the wall, most of the rain lands away from the siding. When it stops at the wall, rain hits the siding and runs down around the windows.\n\nOne study on the B.C. coast looked at 72 walls. Nearly 90% of the walls with no overhang had moisture problems. With a 2-foot overhang it was 25%. That's a very wet place, so your odds may differ. Wind and taller walls matter too.\n\nShort overhang?\n• keep the gutters clear\n• have the flashing around your windows checked\n• look for stains or soft wood near the windows\n\n(Priya is a made-up example. The cause is real.)\n\nSend this to someone whose walls get soaked every time it rains.",
+      "extra_tags": "#siding #roofing",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "'two of the same, one is wrong' again after #15/#15b (Instagram 1,182 and 1,122); 48 h Instagram views",
+      "_batch": "BATCH21 (2026-12-25), all-3D, pacing C. Placed right after #43 on purpose (follow-up to the #15b outlier)."
+    },
+    {
       "id": "35-spot-the-problem-4-vent",
       "file": "SpotTheProblem4Vent_3d2",
       "youtube_title": "Furnace Vent Buried in Snow?",
@@ -417,6 +430,17 @@
       "test": "P-003 (D ticked OK 2026-12-18): story vs explainer #25, same facts; phrase pauses. Off YouTube: same topic as #25/#33",
       "media_rev": 2,
       "_swap": "2026-12-23: rebuilt all-3D (new Blender room scene, thermal x-ray explanation) with voice pacing C (D: \"Use C\"), platform-spec encode. QA PASS 38.0 s, 15.9 MB. Same caption; cover = black spots on the wall. 2026-12-23 review fix (_3d2): labels clear of the headline, end lines on one row each, sound at -14 LUFS. QA PASS 38.0 s, 15.9 MB."
+    },
+    {
+      "id": "46-deck-ledger-nails",
+      "file": "DeckLedger_3d",
+      "youtube_title": "Is Your Deck Just Nailed to the House?",
+      "caption": "What holds a deck to the house?\n\nOn most attached decks it's one board, called the ledger. One whole side of the deck hangs on it. Nails alone aren't enough: when people walk around on the deck, nails can bend and pull out.\n\nLook at that board from below:\n• bolts or big lag screws are what you want to see\n• only nail heads? Stay off the deck and call a pro\n• look for rust, soft wood, or a gap at the wall\n• there should be metal flashing over the top\n\nRules differ, so check your local building code. (The gap and the drop are exaggerated so you can see them.)\n\n(Marco is a made-up example. The cause is real.)\n\nSend this to someone with a deck.",
+      "extra_tags": "#deck #deckbuilding",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "story remake of #05 (G0b no. 3): 1-week views and watch vs #05 (TikTok 407, 6.9 s; YouTube 487)",
+      "_batch": "BATCH21 (2026-12-25), all-3D, pacing C."
     },
     {
       "id": "38-bathroom-fan-dripping",
