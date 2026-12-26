@@ -471,6 +471,12 @@ def main():
                 continue
             if dt.datetime.fromisoformat(svc_due(rec, svc).replace("Z", "+00:00")) <= now + dt.timedelta(minutes=45):
                 continue  # too close to (or past) posting time: leave the old version
+            if svc == "youtube" and tday(svc_due(rec, svc)) <= tday(now):
+                # 2026-12-25: delete + re-create on the posting day counted against Buffer's daily YouTube limit
+                # ("The daily posting limit for this channel has been reached!", #13 Dec 18, #15 Dec 20).
+                # Never swap a YouTube post on its own Toronto posting day: it keeps the old video.
+                print(f"  SWAP SKIP {vid} on youtube: it posts today (Toronto), keeping the booked video")
+                continue
             path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
             url = f"{base}/media/{v['file']}.mp4"
             if not base or not os.path.exists(path) or not url_ok(url):
