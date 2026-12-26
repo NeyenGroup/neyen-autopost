@@ -970,7 +970,7 @@
       "posts": {
         "tiktok": "6b2927b2a4e740bf158b9167",
         "instagram": "6b2927b34241eed151a3ab91",
-        "youtube": "6b2fbb24b240e18b87f1688a"
+        "youtube": "6b300e7c2b0a87107464c9e6"
       },
       "sig": {
         "tiktok": "1c38b54c4e55",
@@ -979,7 +979,8 @@
       },
       "media_rev": {
         "tiktok": 1,
-        "instagram": 1
+        "instagram": 1,
+        "youtube": 1
       },
       "metrics": {
         "tiktok": {
@@ -1217,6 +1218,21 @@
       "media_rev": {
         "tiktok": 1,
         "instagram": 1
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:19:58.334Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:19:59.330Z"
+        }
       }
     },
     "15b-sill-remake-v10": {
