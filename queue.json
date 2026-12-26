@@ -1,5 +1,5 @@
 {
-  "ideas_left": 107,
+  "ideas_left": 105,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -507,6 +507,28 @@
       "cover_ms": 1500,
       "test": "doubter in the story beat (trend twist #4a/#5a); top-3 idea list (row 54)",
       "_batch": "BATCH19 (2026-12-23), all-3D, pacing C, QA PASS"
+    },
+    {
+      "id": "47-behind-the-brick",
+      "file": "BrickSteps_3d",
+      "youtube_title": "What's Really Behind Your Brick?",
+      "caption": "What's behind a brick wall?\n\nOn most newer brick houses the brick is the last layer, not the wall that holds the house up. In order:\n1. Foundation: a ledge that carries the heavy brick\n2. Flashing: a waterproof strip that catches water\n3. Metal ties: hold the brick to the house\n4. An empty gap: lets water run down\n5. Brick, with small weep holes along the bottom to let the water out\n\nWhich of the five didn't you know about?\n\nCrews don't all work in exactly this order, and details depend on your local building code. (Nadia is a made-up example.)\n\nSend this to someone who's building with brick.",
+      "extra_tags": "#brickwork #newbuild",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "numbered build-up + before/after split + 5-part progress bar (Suggestions row 60): 1-week views and watch vs medians",
+      "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
+    },
+    {
+      "id": "48-buried-roof-vents",
+      "file": "BuriedVent_3d",
+      "youtube_title": "Did Insulation Bury Your Roof Vents?",
+      "caption": "Can attic insulation block your roof vents?\n\nYes. Many roofs pull air in through small vents under the roof edge (soffit vents) and let it out up high. If insulation covers the low ones, damp air from the house can get stuck in the attic, freeze on the cold boards, and in time rot them.\n\nWhat to check this winter:\n• can you see daylight or a clear path at the roof edge?\n• is there a plastic or cardboard chute (a baffle) holding the insulation back?\n• any frost or dark stains on the boards?\n\nSome attics are built without soffit vents, so ask a pro before changing anything.\n\nSource for the mistake: ENERGY STAR, About Attic Ventilation. (Dev is a made-up example.)\n\nSend this to someone who just insulated their attic.",
+      "extra_tags": "#attic #insulation",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "clock + source named on screen (Suggestions row 62): 1-week views and watch vs medians",
+      "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
     }
   ]
 }
