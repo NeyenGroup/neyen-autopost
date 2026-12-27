@@ -1093,7 +1093,7 @@
       "posts": {
         "tiktok": "6b2bca6ccdc497646c7fb82e",
         "instagram": "6b2bca6eddcefce61a046fbd",
-        "youtube": "6b310d7fbdeb193644b52631"
+        "youtube": "6b316012cd21efd262b14fe8"
       },
       "sig": {
         "tiktok": "e5fce3bf8abb",
@@ -1102,7 +1102,8 @@
       },
       "media_rev": {
         "tiktok": 4,
-        "instagram": 4
+        "instagram": 4,
+        "youtube": 4
       },
       "metrics": {
         "tiktok": {
@@ -1301,6 +1302,21 @@
       "media_rev": {
         "tiktok": 1,
         "instagram": 1
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-23T13:20:06.581Z"
+        },
+        "instagram": {
+          "at": "2026-12-23T13:20:08.046Z"
+        }
       }
     },
     "36-gutter-pulling-away": {
@@ -1375,12 +1391,16 @@
       "date": "2026-12-31",
       "due": "2026-12-31T20:00:00.000Z",
       "posts": {
-        "tiktok": "6b310d7c7b4f623d926dc0a0",
-        "instagram": "6b310d7c099bea9d03052849"
+        "tiktok": "6b316012becfa982019612c6",
+        "instagram": "6b316013becfa9820196132a"
       },
       "sig": {
         "tiktok": "a6a5f8884a80",
         "instagram": "a6a5f8884a80"
+      },
+      "media_rev": {
+        "tiktok": 2,
+        "instagram": 2
       }
     }
   },
