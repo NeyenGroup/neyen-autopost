@@ -1388,6 +1388,21 @@
       "media_rev": {
         "tiktok": 2,
         "instagram": 2
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-24T19:03:44.452Z"
+        },
+        "instagram": {
+          "at": "2026-12-24T19:03:45.610Z"
+        }
       }
     },
     "43-retaining-wall-lean": {
@@ -1577,6 +1592,12 @@
     },
     {
       "at": "2026-12-29T13:18Z",
+      "video": "29-new-windows-heating-bill",
+      "service": "youtube",
+      "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+    },
+    {
+      "at": "2026-12-29T19:12Z",
       "video": "29-new-windows-heating-bill",
       "service": "youtube",
       "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
