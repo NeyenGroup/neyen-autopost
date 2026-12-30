@@ -1425,6 +1425,21 @@
       "sig": {
         "tiktok": "99c260409d7f",
         "instagram": "99c260409d7f"
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-25T13:07:40.182Z"
+        },
+        "instagram": {
+          "at": "2026-12-25T13:07:40.780Z"
+        }
       }
     },
     "45-two-houses-in-the-rain": {
@@ -1529,6 +1544,18 @@
       "sig": {
         "tiktok": "718f7d6c0c96",
         "instagram": "718f7d6c0c96"
+      }
+    },
+    "39-frost-attic-nails": {
+      "date": "2027-01-03",
+      "due": "2027-01-03T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b355748efeef029ca3694ba",
+        "instagram": "6b3557496fcef7f14c20be8b"
+      },
+      "sig": {
+        "tiktok": "bc6712a41d00",
+        "instagram": "bc6712a41d00"
       }
     }
   },
@@ -1647,6 +1674,18 @@
     {
       "at": "2026-12-30T13:15Z",
       "video": "28-floors-rot-around-toilets",
+      "service": "youtube",
+      "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+    },
+    {
+      "at": "2026-12-30T19:10Z",
+      "video": "28-floors-rot-around-toilets",
+      "service": "youtube",
+      "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+    },
+    {
+      "at": "2026-12-30T19:10Z",
+      "video": "29-new-windows-heating-bill",
       "service": "youtube",
       "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
     }
