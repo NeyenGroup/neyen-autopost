@@ -13,6 +13,8 @@
       "22:00"
     ],
     "_post_times_note": "2026-12-16 (D): Claude's own videos (lane 'growth') post alongside D's queue: growth slots 17:00 + 20:00 UTC (noon + 3 pm Toronto), D's videos keep 22:00 (5 pm). Never more than max_scheduled_per_channel (9) future posts per channel, because Buffer free holds 10. YouTube max 1/day. Rules: neyen-growth/STRATEGY.md section 4.",
+    "youtube_auto": false,
+    "_youtube_auto_note": "2026-12-31: Buffer turned automatic YouTube posting off on the Free plan on Dec 28 (temporary, see status.buffer.com). false = send Buffer nothing for YouTube. Set to true once Buffer brings it back or the plan is upgraded.",
     "youtube_max_per_day": 1,
     "youtube_time_utc": "22:00",
     "_youtube_note": "2026-12-20 (D: channel verified, staying on Buffer free): YouTube gets 1 Short per Toronto day, chosen by a daily pick. New videos go to TikTok + Instagram only. Each workflow run fills the next empty YouTube day (today or tomorrow, at youtube_time_utc) with the best TikTok+IG performer (Buffer metrics: views + 3 likes + 5 comments + 10 shares + 10 saves) that has been out youtube_pick_min_hours and was never on YouTube; no stats -> oldest of D's queue. Picks are logged in state.json youtube_picks. \"youtube\": false keeps a video off YouTube; youtube_title_short overrides a title of 40+ chars. A failed YouTube post goes back into the pool once (youtube_retries); Buffer's error text is in state.json youtube_errors.",

@@ -141,6 +141,14 @@ def failed_posts(key, channel):
     return [e["node"] for e in edges]
 
 
+SCHEDULED = """
+query Scheduled($org: OrganizationId!, $ch: ChannelId!) {
+  posts(first: 50, input: { organizationId: $org, filter: { status: [scheduled], channelIds: [$ch] } }) {
+    edges { node { id dueAt text } }
+  }
+}"""
+
+
 METRICS = """
 query Sent($org: OrganizationId!, $ch: ChannelId!, $after: String) {
   posts(first: 50, after: $after, input: { organizationId: $org, filter: { status: [sent], channelIds: [$ch] } }) {
@@ -263,8 +271,30 @@ def main():
     # Each pick is logged in state.json "youtube_picks". "youtube": false on a video keeps it off YouTube.
     # A YouTube post Buffer could not publish goes back into the pool (once, youtube_retries); Buffer's error text
     # is saved in state.json "youtube_errors".
+    #
+    # 2026-12-31 (D: "I keep getting emails of exceeding posting limits"):
+    # - Buffer turned automatic YouTube posting off on the Free plan on Dec 28 (status.buffer.com, "temporary").
+    #   settings.youtube_auto = false: nothing is sent to Buffer for YouTube at all. Set it to true once Buffer
+    #   brings it back or the plan is upgraded.
+    # - A YouTube post is created once and never edited, deleted or re-created. Creates that Buffer refuses are not
+    #   retried that day.
+    # - Buffer counts a rolling 24 h, so two posts at exactly 22:00 can be seconds too close: each one goes out at
+    #   least 24 h 15 min after the last. When that drifts 2 h past the slot, one day is left out.
+    yt_auto = settings.get("youtube_auto", True) is not False
+
     def svc_due(rec, svc):
         return rec.get("due_by", {}).get(svc, rec["due"])
+
+    if key and "youtube" in channels:
+        try:
+            edges = gql(key, SCHEDULED, {"org": channels["youtube"]["org"], "ch": channels["youtube"]["id"]})["posts"]["edges"] or []
+            live = [{"post": e["node"]["id"], "due": e["node"].get("dueAt"), "text": (e["node"].get("text") or "")[:60]} for e in edges]
+            state["youtube_in_buffer"] = {"at": now.strftime("%Y-%m-%dT%H:%MZ"), "scheduled": live}
+            print(f"YouTube posts scheduled in Buffer right now: {len(live)}")
+            for x in live:
+                print(f"  {x['due']}  {x['post']}  {x['text']}")
+        except Exception as e:  # read-only check: must never stop the posting
+            print(f"  (could not list scheduled YouTube posts: {e})")
 
     if key and "youtube" in channels:
         try:
@@ -311,6 +341,12 @@ def main():
                         x.setdefault("metrics", {})[s] = dict(m, at=p.get("metricsUpdatedAt"))
             except Exception as e:
                 print(f"  (could not read {sv} metrics from Buffer: {e})")
+
+    # a pick that never became a Buffer post and is past or paused goes back into the pool
+    for x in state["scheduled"].values():
+        if "youtube" in x.get("due_by", {}) and "youtube" not in x["posts"]:
+            if not yt_auto or dt.datetime.fromisoformat(x["due_by"]["youtube"].replace("Z", "+00:00")) <= now:
+                del x["due_by"]["youtube"]
 
     yt_max = int(settings.get("youtube_max_per_day") or 1)
     yh, ym = map(int, settings.get("youtube_time_utc", settings.get("post_time_utc", "22:00")).split(":"))
@@ -402,9 +438,17 @@ def main():
               else "no TikTok/IG stats yet: oldest of D's queue first") + "):")
         for sc, first, v, rec in pool[:8]:
             print(f"  {v['id']:<32} score {sc:>7.0f}   on TikTok/IG since {first:%Y-%m-%d}")
-    for add in range(2):  # today, then tomorrow (Toronto)
+    booked = [dt.datetime.fromisoformat(svc_due(x, "youtube").replace("Z", "+00:00"))
+              for x in state["scheduled"].values() if "youtube" in x["posts"] or "youtube" in x.get("due_by", {})]
+    if not yt_auto:
+        print("\nYouTube is paused (settings.youtube_auto = false): nothing sent to Buffer for YouTube")
+    for add in range(2 if yt_auto else 0):  # today, then tomorrow (Toronto)
         day = tday(now) + dt.timedelta(days=add)
         t = dt.datetime(day.year, day.month, day.day, yh, ym, tzinfo=dt.timezone.utc)
+        slot = t
+        t = max([t] + [b + dt.timedelta(hours=24, minutes=15) for b in booked])
+        if t > slot + dt.timedelta(hours=2) or tday(t) != day:
+            continue  # less than 24 h after the last one: leave this day out
         if t <= now + dt.timedelta(hours=1) or yt_count.get(day.isoformat(), 0) >= yt_max:
             continue
         if not pool or "youtube" not in channels:
@@ -434,6 +478,8 @@ def main():
             continue
         sigs = rec.setdefault("sig", {})
         for svc, post_id in rec["posts"].items():
+            if svc == "youtube":
+                continue  # never touched after booking
             if dt.datetime.fromisoformat(svc_due(rec, svc).replace("Z", "+00:00")) <= now + dt.timedelta(minutes=30):
                 continue
             want = build_input(svc, channels.get(svc, {}).get("id", ""), v, settings, svc_due(rec, svc), "", 0)
@@ -465,18 +511,14 @@ def main():
         if not v or want_rev == 0:
             continue
         revs = rec.setdefault("media_rev", {})
-        svcs = [sv for sv in channels if sv in rec["posts"] or sv in rec.get("swap_pending", [])]
+        # YouTube is left out: delete + re-create counted against Buffer's limit (#13 Dec 18, #15 Dec 20), and fresh
+        # picks were swapped for the same file on the next run (#26, #29, #28 on Dec 26-28)
+        svcs = [sv for sv in channels if sv != "youtube" and (sv in rec["posts"] or sv in rec.get("swap_pending", []))]
         for svc in svcs:
             if revs.get(svc, 0) >= want_rev:
                 continue
             if dt.datetime.fromisoformat(svc_due(rec, svc).replace("Z", "+00:00")) <= now + dt.timedelta(minutes=45):
                 continue  # too close to (or past) posting time: leave the old version
-            if svc == "youtube" and tday(svc_due(rec, svc)) <= tday(now):
-                # 2026-12-25: delete + re-create on the posting day counted against Buffer's daily YouTube limit
-                # ("The daily posting limit for this channel has been reached!", #13 Dec 18, #15 Dec 20).
-                # Never swap a YouTube post on its own Toronto posting day: it keeps the old video.
-                print(f"  SWAP SKIP {vid} on youtube: it posts today (Toronto), keeping the booked video")
-                continue
             path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
             url = f"{base}/media/{v['file']}.mp4"
             if not base or not os.path.exists(path) or not url_ok(url):
@@ -565,6 +607,10 @@ def main():
                 failures += 1
                 print(f"  FAIL {svc}: {e}")
                 note_error(v["id"], svc, e)
+            if svc == "youtube" and "youtube" not in rec["posts"]:
+                # one try per day: this day is used up, and the video goes back into the pick pool
+                rec.setdefault("youtube_failed_days", []).append(tday(svc_due(rec, svc)).isoformat())
+                rec.get("due_by", {}).pop("youtube", None)
         if not dry and (rec["posts"] or rec.get("due_by") or rec.get("youtube_skipped")):
             state["scheduled"][v["id"]] = rec
 
