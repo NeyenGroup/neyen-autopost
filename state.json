@@ -1498,6 +1498,21 @@
       "sig": {
         "tiktok": "c158e6f6fbbc",
         "instagram": "c158e6f6fbbc"
+      },
+      "metrics": {
+        "tiktok": {
+          "reactions": 0,
+          "comments": 0,
+          "views": 0,
+          "shares": 0,
+          "reach": 0,
+          "totalTimeWatched": 0,
+          "averageTimeWatched": 0,
+          "at": "2026-12-27T13:07:04.776Z"
+        },
+        "instagram": {
+          "at": "2026-12-27T13:07:06.773Z"
+        }
       }
     },
     "37-sams-couch": {
@@ -1602,6 +1617,18 @@
       "sig": {
         "tiktok": "8b7b4d7e908c",
         "instagram": "8b7b4d7e908c"
+      }
+    },
+    "40-cold-floor-over-garage": {
+      "date": "2027-01-04",
+      "due": "2027-01-04T20:00:00.000Z",
+      "posts": {
+        "tiktok": "6b36a64b897ea290663a17d9",
+        "instagram": "6b36a65ce2ea5b483673ac7d"
+      },
+      "sig": {
+        "tiktok": "d83bde9987da",
+        "instagram": "d83bde9987da"
       }
     }
   },
@@ -1751,6 +1778,18 @@
     {
       "at": "2026-12-31T13:13Z",
       "video": "21-nail-pops",
+      "service": "youtube",
+      "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+    },
+    {
+      "at": "2026-12-31T19:00Z",
+      "video": "21-nail-pops",
+      "service": "youtube",
+      "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+    },
+    {
+      "at": "2026-12-31T19:00Z",
+      "video": "28-floors-rot-around-toilets",
       "service": "youtube",
       "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
     }
