@@ -1,5 +1,5 @@
 {
-  "ideas_left": 103,
+  "ideas_left": 102,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -576,6 +576,17 @@
       "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
     },
     {
+      "id": "53-three-spots-before-thaw",
+      "file": "HouseCheck_3d",
+      "youtube_title": "Check These 3 Spots Before the Thaw",
+      "caption": "Water in the basement? Check these 3 spots outside first.\n\nWhen snow melts, the water has to go somewhere. One walk around the house shows you where:\n\n1. Downspout: it should let go at least 6 ft from the wall.\n2. Ground: it should slope away from the house. Soil beside the wall settles over the years.\n3. Garden beds: keep soil off the siding, so you can see about 6 inches of foundation.\n\nSave this for the first mild day. If water still gets in after that, have the foundation looked at.\n\n(Nora is a made-up example. The causes are real, from home inspection course material.)\n\nSend this to someone who has a damp basement.",
+      "extra_tags": "#wetbasement #drainage",
+      "lane": "growth",
+      "cover_ms": 930,
+      "test": "numbered checks inside a story, timed to the January thaw (trend twist 2026-12-31 c): 48 h views vs medians, saves",
+      "_batch": "BATCH25 (2026-12-31), all-3D, pacing C."
+    },
+    {
       "id": "52-dont-seal-your-brick",
       "file": "BrickSeal_3d",
       "youtube_title": "Don't Seal Your Brick Yet",
@@ -585,6 +596,17 @@
       "cover_ms": 930,
       "test": "follow-up to #34 (Don't + a mistake people make at home) + shot rules (Suggestions row 71): 48 h TikTok views vs #34 and the median, 1-week watch",
       "_batch": "BATCH24 (2026-12-31), all-3D, pacing C."
+    },
+    {
+      "id": "54-two-basement-windows",
+      "file": "Egress_3d",
+      "youtube_title": "Which Window Can You Climb Out Of?",
+      "caption": "Basement bedroom window size in Ontario: is yours big enough to climb out of?\n\nOpen it all the way and measure the gap, not the glass:\n• the opening: at least 0.35 m² (3.8 sq ft)\n• no side under 380 mm (15 in)\n• opens from inside without tools\n• window well: 550 mm (about 22 in) clear in front\n\n15 x 15 in only gives you 1.6 sq ft, so it has to pass both tests.\n\nThis is the Ontario Building Code rule for a floor with a bedroom. A door straight outside on that floor can count instead. Older homes and rentals can have other rules, so ask your city before you build or rent.\n\nSource: City of Ottawa, Egress Windows advisory (Aug 2025). (Omar is a made-up example.)\n\nSend this to someone who sleeps in a basement.",
+      "extra_tags": "#basement #firesafety",
+      "lane": "growth",
+      "cover_ms": 930,
+      "test": "'two of the same, one is wrong', weekly slot (after #15b, #43, #45): 48 h Instagram views, 3x median = keep it weekly; sends",
+      "_batch": "BATCH25 (2026-12-31), all-3D, pacing C."
     }
   ]
 }
