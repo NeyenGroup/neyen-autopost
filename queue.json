@@ -574,6 +574,17 @@
       "cover_ms": 50,
       "test": "clock + source named on screen (Suggestions row 62): 1-week views and watch vs medians",
       "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
+    },
+    {
+      "id": "52-dont-seal-your-brick",
+      "file": "BrickSeal_3d",
+      "youtube_title": "Don't Seal Your Brick Yet",
+      "caption": "Should you seal a brick wall?\n\nNot before you know where the water comes from. Brick takes in a little water and dries back out through its face. A sealer that can't breathe can trap that water. When it freezes, the front of the brick can break off (it's called spalling).\n\nCheck these first:\n• a leaky gutter or downspout\n• missing or crumbling mortar\n• soil piled up against the brick\n\nBreathable (vapour-permeable) products exist, so ask a mason before you coat anything.\n\nSources: US National Park Service and the Utah historic preservation office. (Owen is a made-up example.)\n\nSend this to someone who's about to seal their brick.",
+      "extra_tags": "#brick #masonry",
+      "lane": "growth",
+      "cover_ms": 930,
+      "test": "follow-up to #34 (Don't + a mistake people make at home) + shot rules (Suggestions row 71): 48 h TikTok views vs #34 and the median, 1-week watch",
+      "_batch": "BATCH24 (2026-12-31), all-3D, pacing C."
     }
   ]
 }
