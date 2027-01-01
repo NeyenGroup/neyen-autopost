@@ -184,9 +184,10 @@ def pick_score(rec):
 
 
 def sig(inp):
-    """Fingerprint of the editable text of a post (caption + YouTube title)."""
+    """Fingerprint of the editable parts of a post (caption + YouTube title + Instagram reel kept off the grid)."""
     title = inp.get("metadata", {}).get("youtube", {}).get("title", "")
-    return hashlib.sha1((inp["text"] + "|" + title).encode()).hexdigest()[:12]
+    off_grid = inp.get("metadata", {}).get("instagram", {}).get("shouldShareToFeed") is False
+    return hashlib.sha1((inp["text"] + "|" + title + ("|off-grid" if off_grid else "")).encode()).hexdigest()[:12]
 
 
 def cover_ms(v, path):
@@ -227,7 +228,8 @@ def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     if v.get("images"):
         inp["assets"] = image_assets(v, video_url or [])
     if svc == "instagram":
-        inp["metadata"] = {"instagram": {"type": "post" if v.get("images") else "reel", "shouldShareToFeed": True}}
+        on_grid = bool(v.get("images")) or settings.get("instagram_reels_on_grid", True)
+        inp["metadata"] = {"instagram": {"type": "post" if v.get("images") else "reel", "shouldShareToFeed": on_grid}}
     elif svc == "youtube":
         inp["metadata"] = {
             "youtube": {

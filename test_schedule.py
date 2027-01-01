@@ -23,6 +23,7 @@ class Buffer:
     """Fake Buffer: records every write as (action, service, due)."""
     def __init__(self, refuse_youtube=False):
         self.calls, self.n, self.refuse, self.live, self.inputs = [], 0, refuse_youtube, {}, []
+        self.edits = []
 
     def __call__(self, key, query, variables=None):
         i = (variables or {}).get("input", {})
@@ -40,6 +41,7 @@ class Buffer:
             return {"deletePost": {"__typename": "DeletePostSuccess"}}
         if "editPost" in query:
             self.calls.append(("edit", self.live.get(i["id"], "?"), i["id"]))
+            self.edits.append(i)
             return {"editPost": {"__typename": "PostActionSuccess", "post": {"id": i["id"]}}}
         return {"posts": {"edges": [], "pageInfo": {"hasNextPage": False, "endCursor": None}}}
 
@@ -115,6 +117,16 @@ def main():
         assert i["dueAt"][:10] >= v.get("not_before", ""), i["dueAt"]
         assert all(os.path.exists(os.path.join(s.ROOT, "media", f)) for f in v["images"])
     assert all("video" in a for i in fake.inputs for a in i["assets"] if i.get("metadata", {}).get("instagram", {}).get("type") == "reel") if fake.inputs else True
+
+    # 6. Instagram grid: reels follow settings.instagram_reels_on_grid, stills/carousels always show; booked posts edited at most once
+    on_grid = QUEUE["settings"].get("instagram_reels_on_grid", True)
+    for i in fake.inputs + fake.edits:
+        ig = i.get("metadata", {}).get("instagram")
+        if ig:
+            assert ig["shouldShareToFeed"] is (on_grid if ig["type"] == "reel" else True), i
+    edited = [i["id"] for i in fake.edits]
+    assert len(edited) == len(set(edited)), edited
+    print(f"\nedits: {len(edited)}, off-grid: {sum(i.get('metadata', {}).get('instagram', {}).get('shouldShareToFeed') is False for i in fake.edits)}")
     print("\nALL YOUTUBE AND IMAGE RULES OK")
 
 

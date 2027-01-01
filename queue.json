@@ -4,6 +4,8 @@
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
     "lookahead_days": 4,
+    "instagram_reels_on_grid": false,
+    "_instagram_grid_note": "2027-01-01 (D, 2026-12-31: grid less cluttered, videos still public): reels go to the Reels tab only, stills and carousels show on the grid. Set to true to put new reels back on the grid and in followers' feeds.",
     "youtube_category_id": "27",
     "hashtags": "#homeinspection #homeowner #buildingscience",
     "ideas_alert": 20,
