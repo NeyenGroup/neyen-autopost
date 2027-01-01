@@ -10,6 +10,7 @@ Runs daily from GitHub Actions (.github/workflows/schedule.yml). Standard librar
 Each run: picks the next unscheduled videos from queue.json for TikTok + Instagram at their slots, until the schedule
 reaches today + settings.lookahead_days, and records the result in state.json. YouTube gets one "pick" a day: the best
 TikTok/Instagram performer not yet on YouTube (see the YOUTUBE comment in main).
+An entry with "images" (1 = still, 2-10 = carousel) posts those pictures instead of a video; "services" limits its channels.
 A channel that fails is retried on the next run (if its date is still in the future).
 """
 import datetime as dt
@@ -197,6 +198,21 @@ def cover_ms(v, path):
     return max(0, mp4_duration_ms(path) - COVER_TAIL_MS // 2)
 
 
+def services_of(v):
+    """Channels a queue entry goes to. "services": ["instagram"] limits it; default is every channel."""
+    return v.get("services") or SERVICES
+
+
+def media_files(v):
+    """Files in media/ that an entry posts: its "images" in slide order (one = still, 2-10 = carousel), else its mp4."""
+    return list(v["images"]) if v.get("images") else [f"{v['file']}.mp4"]
+
+
+def image_assets(v, urls):
+    alts = v.get("image_alts") or []
+    return [{"image": {"url": u, "metadata": {"altText": alts[i] if i < len(alts) else v["caption"].split("\n")[0]}}} for i, u in enumerate(urls)]
+
+
 def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     tags = " ".join(x for x in (v.get("extra_tags", ""), settings.get("hashtags", "")) if x).strip()
     text = f"{v['caption']}\n\n{tags}".strip()
@@ -208,8 +224,10 @@ def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
         "dueAt": due,
         "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumb_ms}}}],
     }
+    if v.get("images"):
+        inp["assets"] = image_assets(v, video_url or [])
     if svc == "instagram":
-        inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+        inp["metadata"] = {"instagram": {"type": "post" if v.get("images") else "reel", "shouldShareToFeed": True}}
     elif svc == "youtube":
         inp["metadata"] = {
             "youtube": {
@@ -237,7 +255,7 @@ def youtube_pool(queue, state, now, by_hand=False):
     for v in queue["videos"]:
         rec = state["scheduled"].get(v["id"])
         on = [s for s in ("tiktok", "instagram") if rec and s in rec["posts"]]
-        if not on or v["id"] in manual or v.get("youtube", True) is False:
+        if not on or v["id"] in manual or v.get("youtube", True) is False or v.get("images"):
             continue
         if "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}):
             continue
@@ -421,7 +439,7 @@ def main():
         if rec:
             todo = []
             for s in channels:
-                if s in rec["posts"]:
+                if s in rec["posts"] or s not in services_of(v):
                     continue
                 if s == "youtube" and "youtube" not in rec.get("due_by", {}):
                     continue  # not picked for YouTube (yet)
@@ -432,10 +450,13 @@ def main():
         else:
             lane = lane_of.get(v["id"])
             slot = cursor[lane]
-            if slot.date() > horizon or any(future.get(sv, 0) >= cap for sv in channels if sv != "youtube"):
+            if v.get("not_before"):  # "YYYY-MM-DD" (UTC date): earliest day for this entry
+                nb = dt.datetime.fromisoformat(v["not_before"]).replace(tzinfo=dt.timezone.utc) - dt.timedelta(seconds=1)
+                slot = next_slot(max(slot - dt.timedelta(seconds=1), nb), lane_slots(lane))
+            if slot.date() > horizon or any(future.get(sv, 0) >= cap for sv in channels if sv != "youtube" and sv in services_of(v)):
                 continue
             rec = {"date": slot.date().isoformat(), "due": slot.strftime("%Y-%m-%dT%H:%M:00.000Z"), "posts": {}}
-            todo = [sv for sv in channels if sv != "youtube"]
+            todo = [sv for sv in channels if sv != "youtube" and sv in services_of(v)]
             for sv in todo:
                 future[sv] = future.get(sv, 0) + 1
             work.append((v, rec, todo))
@@ -519,7 +540,7 @@ def main():
     for vid, rec in state["scheduled"].items():
         v = by_id.get(vid)
         want_rev = int((v or {}).get("media_rev", 0))
-        if not v or want_rev == 0:
+        if not v or want_rev == 0 or v.get("images"):
             continue
         revs = rec.setdefault("media_rev", {})
         # YouTube is left out: delete + re-create counted against Buffer's limit (#13 Dec 18, #15 Dec 20), and fresh
@@ -571,6 +592,8 @@ def main():
     # every video needs a YouTube-ready title (<40 chars) and its cover image (media/<file>_Cover.png: the frame
     # thumbnailOffset points at for TikTok/Instagram, see cover_ms)
     for v in queue["videos"]:
+        if v.get("images"):
+            continue
         t = v.get("youtube_title_short") or v.get("youtube_title", "")
         if not t or len(t) >= 40:
             print(f"  WARNING {v['id']}: YouTube title missing or {len(t)} chars (needs youtube_title_short under 40)")
@@ -588,14 +611,15 @@ def main():
     if not work:
         print(f"Nothing to do: schedule already reaches {horizon} or the queue is empty.")
     for v, rec, todo in work:
-        path = os.path.join(ROOT, "media", f"{v['file']}.mp4")
-        thumb = cover_ms(v, path)
-        url = f"{base}/media/{v['file']}.mp4" if base else f"<MEDIA_BASE_URL>/media/{v['file']}.mp4"
+        urls = [f"{base or '<MEDIA_BASE_URL>'}/media/{f}" for f in media_files(v)]
+        thumb = 0 if v.get("images") else cover_ms(v, os.path.join(ROOT, "media", f"{v['file']}.mp4"))
+        url = urls if v.get("images") else urls[0]
         yt_note = f" (YouTube {rec['due_by']['youtube']})" if "youtube" in todo and rec.get("due_by", {}).get("youtube", rec["due"]) != rec["due"] else ""
         print(f"\n{v['id']}  ->  {rec['due']}{yt_note}  ({', '.join(todo)})  thumbnail @ {thumb} ms")
         if base:
-            if not url_ok(url):
-                print(f"  SKIP: media not reachable yet at {url} (GitHub Pages may still be deploying)")
+            bad = [u for u in urls if not url_ok(u)]
+            if bad:
+                print(f"  SKIP: media not reachable yet at {', '.join(bad)} (GitHub Pages may still be deploying)")
                 failures += 1
                 continue
             print(f"  media OK: {url}")

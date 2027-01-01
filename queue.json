@@ -25,13 +25,17 @@
       ],
       "remake": [
         "15:00"
+      ],
+      "images": [
+        "23:00"
       ]
     },
     "max_scheduled_per_channel": 9,
     "youtube_retries": 1,
     "youtube_pick_min_hours": 48,
     "_remake_lane_note": "2026-12-21 (D approved the #15 sill remake: 'Delete the old and replace with new'): lane 'remake' = replacements of posted videos, 15:00 UTC (10 am Toronto), on top of the normal lanes; a replacement, not an extra episode.",
-    "_growth_note": "2026-12-25: back to 2 growth posts a day (17:00 + 20:00 UTC) because #16 v6 (787) and #15b (711), both made after the Dec 21 rules, passed 700 TikTok views (STRATEGY 3a trigger). 2 slots x 4 days = 8, under the 9-post cap."
+    "_growth_note": "2026-12-25: back to 2 growth posts a day (17:00 + 20:00 UTC) because #16 v6 (787) and #15b (711), both made after the Dec 21 rules, passed 700 TikTok views (STRATEGY 3a trigger). 2 slots x 4 days = 8, under the 9-post cap.",
+    "_images_note": "2026-12-31 (D: 'Test them out. Remove if no good. Your mission is to gain followers.'): lane 'images' = Instagram-only carousels and stills, 23:00 UTC (6 pm Toronto), one of each a week until the Jan 22 review, next to the videos. Entry fields: images (files in media/, slide order), image_alts, services, not_before."
   },
   "videos": [
     {
@@ -609,6 +613,54 @@
       "cover_ms": 930,
       "test": "'two of the same, one is wrong', weekly slot (after #15b, #43, #45): 48 h Instagram views, 3x median = keep it weekly; sends",
       "_batch": "BATCH25 (2026-12-31), all-3D, pacing C."
+    },
+    {
+      "id": "c1-house-walk-carousel",
+      "images": [
+        "C1_HouseWalk_1.jpg",
+        "C1_HouseWalk_2.jpg",
+        "C1_HouseWalk_3.jpg",
+        "C1_HouseWalk_4.jpg",
+        "C1_HouseWalk_5.jpg",
+        "C1_HouseWalk_6.jpg",
+        "C1_HouseWalk_7.jpg"
+      ],
+      "image_alts": [
+        "Roof stops at the wall and rain soaks the siding, next to a roof that sticks out and keeps the wall dry",
+        "Window sill that tips back and holds water, next to a sill that tips out",
+        "Downspout ending at the wall, next to one that ends 6 ft away",
+        "Ground tipping toward the house, next to ground sloping away",
+        "Soil piled on the siding, next to 6 inches of foundation showing",
+        "Retaining wall leaning out, next to one leaning into the hill",
+        "Checklist of six things to look at on one walk around your house"
+      ],
+      "services": [
+        "instagram"
+      ],
+      "youtube": false,
+      "lane": "images",
+      "not_before": "2027-01-01",
+      "caption": "How to check the outside of your house for water problems: 6 things, one walk.\n\nSwipe through. Left is risky, right is better.\n\n1. Roof edge: sticking out past the wall keeps rain off it\n2. Window sills: tipped outward\n3. Downspout: ends at least 6 ft away\n4. Ground: slopes away from the house\n5. Siding: about 6 inches of foundation showing below it\n6. Retaining wall: leans into the hill, not out\n\nA roof with no overhang isn't a defect by itself. It just means the gutters and flashing have more work to do.\n\nSave this for the next rainy day, and follow @neyengroup to see how houses really work.",
+      "extra_tags": "#drainage #hometips",
+      "test": "image test: carousel (follows, saves, sends, reach at 7 days vs reel medians)"
+    },
+    {
+      "id": "s1-wall-quiz-still",
+      "images": [
+        "S1_WallQuiz.jpg"
+      ],
+      "image_alts": [
+        "Two retaining walls facing each other in a cutaway yard, both leaning the same way, marked A and B"
+      ],
+      "services": [
+        "instagram"
+      ],
+      "youtube": false,
+      "lane": "images",
+      "not_before": "2027-01-04",
+      "caption": "Is your retaining wall leaning the right way? One of these is failing. A or B?\n\nPick before you read on.\n\n.\n.\n.\n\nIt's B. Look at which side the soil is on.\n\nA leans back into its hill, which helps it hold the soil. B leans out, away from its hill. That means the soil and water behind it are pushing it over.\n\nLook at yours from the side. Leaning out, bulging or cracked? Have a pro look at it.\n\nFollow @neyengroup to see how houses really work.",
+      "extra_tags": "#retainingwall #landscaping",
+      "test": "image test: quiz still (follows, comments, saves, reach at 7 days vs reel medians)"
     }
   ]
 }

@@ -22,13 +22,14 @@ class Clock(dt.datetime):
 class Buffer:
     """Fake Buffer: records every write as (action, service, due)."""
     def __init__(self, refuse_youtube=False):
-        self.calls, self.n, self.refuse, self.live = [], 0, refuse_youtube, {}
+        self.calls, self.n, self.refuse, self.live, self.inputs = [], 0, refuse_youtube, {}, []
 
     def __call__(self, key, query, variables=None):
         i = (variables or {}).get("input", {})
         if "createPost" in query:
             svc = i["channelId"]
             self.calls.append(("create", svc, i["dueAt"]))
+            self.inputs.append(i)
             if svc == "youtube" and self.refuse:
                 return {"createPost": {"__typename": "InvalidInputError", "message": OFF}}
             self.n += 1
@@ -97,7 +98,24 @@ def main():
     assert fake.youtube() and not {s.tday(c[2]).isoformat() for c in fake.youtube()} & {m["date"] for m in log}
     picked = [p["video"] for p in st["youtube_picks"] if p not in STATE["youtube_picks"]]
     assert not set(picked) & {m["video"] for m in log}, picked
-    print("\nALL YOUTUBE RULES OK")
+
+    # 5. Stills and carousels ("images"): Instagram only, once each, as a feed post with its pictures in order, never early
+    pics = [v for v in QUEUE["videos"] if v.get("images")]
+    fake, st = simulate(True)
+    for v in pics:
+        mine = [i for i in fake.inputs if i["text"].startswith(v["caption"])]
+        if v["id"] in STATE["scheduled"]:
+            assert not mine, v["id"]
+            continue
+        assert [i["channelId"] for i in mine] == ["instagram"], (v["id"], mine)
+        i = mine[0]
+        assert [a["image"]["url"].rsplit("/", 1)[1] for a in i["assets"]] == v["images"] and len(v["images"]) <= 10
+        assert all(a["image"]["metadata"]["altText"] for a in i["assets"])
+        assert i["metadata"]["instagram"]["type"] == "post"
+        assert i["dueAt"][:10] >= v.get("not_before", ""), i["dueAt"]
+        assert all(os.path.exists(os.path.join(s.ROOT, "media", f)) for f in v["images"])
+    assert all("video" in a for i in fake.inputs for a in i["assets"] if i.get("metadata", {}).get("instagram", {}).get("type") == "reel") if fake.inputs else True
+    print("\nALL YOUTUBE AND IMAGE RULES OK")
 
 
 if __name__ == "__main__":
