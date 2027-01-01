@@ -1793,5 +1793,31 @@
       "service": "youtube",
       "message": "Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
     }
+  ],
+  "youtube_manual": [
+    {
+      "date": "2027-01-01",
+      "due": "2027-01-01T22:00:00.000Z",
+      "video": "28-floors-rot-around-toilets",
+      "title": "Why Floors Rot Around Toilets",
+      "url": "https://youtube.com/shorts/Wnw6t7eQrN4",
+      "logged_at": "2027-01-01T02:07Z"
+    },
+    {
+      "date": "2027-01-02",
+      "due": "2027-01-02T22:00:00.000Z",
+      "video": "29-new-windows-heating-bill",
+      "title": "Will New Windows Cut Your Bill?",
+      "url": "https://youtube.com/shorts/rZOO_bXOy_s",
+      "logged_at": "2027-01-01T02:07Z"
+    },
+    {
+      "date": "2027-01-03",
+      "due": "2027-01-03T22:00:00.000Z",
+      "video": "21-nail-pops",
+      "title": "Nail Pops: The Nail Didn't Move",
+      "url": "https://youtube.com/shorts/AMZWBbyfpbE",
+      "logged_at": "2027-01-01T02:07Z"
+    }
   ]
 }

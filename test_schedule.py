@@ -87,6 +87,16 @@ def main():
     fake, _ = simulate(True, refuse=True)
     days = [s.tday(c[2]) for c in fake.youtube()]
     assert len(days) == len(set(days)), days
+
+    # 4. Shorts uploaded in YouTube Studio (youtube_manual): never picked again, and their days stay free of Buffer posts
+    log = [{"date": f"2027-01-0{n}", "due": f"2027-01-0{n}T22:00:00.000Z", "video": v["id"]} for n, v in zip((2, 3, 4), QUEUE["videos"][-20:])]
+    old, STATE["youtube_manual"] = STATE.get("youtube_manual", []), log
+    fake, st = simulate(True)
+    STATE["youtube_manual"] = old
+    assert st["youtube_manual"] == log
+    assert fake.youtube() and not {s.tday(c[2]).isoformat() for c in fake.youtube()} & {m["date"] for m in log}
+    picked = [p["video"] for p in st["youtube_picks"] if p not in STATE["youtube_picks"]]
+    assert not set(picked) & {m["video"] for m in log}, picked
     print("\nALL YOUTUBE RULES OK")
 
 

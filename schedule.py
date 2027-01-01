@@ -224,6 +224,39 @@ def build_input(svc, channel_id, v, settings, due, video_url, thumb_ms):
     return inp
 
 
+def youtube_pool(queue, state, now, by_hand=False):
+    """Videos that can go to YouTube next, best first: [(score, first_post, video, record)], have_stats.
+    Videos in state["youtube_manual"] (uploaded in YouTube Studio, see youtube_next.py) are never offered again.
+    by_hand=True: for Studio uploads, where an earlier failure inside Buffer does not rule a video out."""
+    settings = queue["settings"]
+    lanes = settings.get("lanes") or {}
+    min_age = dt.timedelta(hours=float(settings.get("youtube_pick_min_hours", 48)))
+    retries = int(settings.get("youtube_retries", 1))
+    manual = {m["video"] for m in state.get("youtube_manual", [])}
+    pool = []
+    for v in queue["videos"]:
+        rec = state["scheduled"].get(v["id"])
+        on = [s for s in ("tiktok", "instagram") if rec and s in rec["posts"]]
+        if not on or v["id"] in manual or v.get("youtube", True) is False:
+            continue
+        if "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}):
+            continue
+        if not by_hand and (rec.get("youtube_skipped") or rec.get("youtube_failed", 0) > retries):
+            continue
+        first = min(dt.datetime.fromisoformat((rec.get("due_by", {}).get(s) or rec["due"]).replace("Z", "+00:00")) for s in on)
+        if now - first < min_age:
+            continue
+        title = v.get("youtube_title_short") or v["youtube_title"]
+        if len(title) >= 40:
+            print(f"  (YouTube pick skips {v['id']}: title is {len(title)} chars, needs youtube_title_short under 40)")
+            continue
+        pool.append((pick_score(rec), first, v, rec))
+    have_stats = any(sc > 0 for sc, *_ in pool)
+    # no stats: D's oldest first, then the oldest of ours
+    pool.sort(key=lambda x: (-x[0], x[1]) if have_stats else (x[2].get("lane") in lanes, x[1]))
+    return pool, have_stats
+
+
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
     key = os.environ.get("BUFFER_API_KEY", "")
@@ -357,6 +390,9 @@ def main():
         if "youtube" in x["posts"] or "youtube" in x.get("due_by", {}):
             d = tday(svc_due(x, "youtube")).isoformat()
             yt_count[d] = yt_count.get(d, 0) + 1
+    manual = [m["due"] for m in state.get("youtube_manual", [])]  # Shorts uploaded in YouTube Studio use up their day too
+    for due in manual:
+        yt_count[tday(due).isoformat()] = yt_count.get(tday(due).isoformat(), 0) + 1
 
     # Lanes (2026-12-16, D: Claude's own videos run alongside D's queue). A video with "lane": "<name>" uses
     # settings.lanes[name] as its daily slots and its own cursor; videos without a lane use post_times_utc.
@@ -406,33 +442,7 @@ def main():
             cursor[lane] = next_slot(slot, lane_slots(lane))
 
     # 3) the daily YouTube pick
-    min_age = dt.timedelta(hours=float(settings.get("youtube_pick_min_hours", 48)))
-    retries = int(settings.get("youtube_retries", 1))
-    def first_post(rec):
-        return min(dt.datetime.fromisoformat(svc_due(rec, s).replace("Z", "+00:00")) for s in ("tiktok", "instagram") if s in rec["posts"])
-    pool = []
-    for v in queue["videos"]:
-        rec = state["scheduled"].get(v["id"])
-        if not rec or not any(s in rec["posts"] for s in ("tiktok", "instagram")):
-            continue
-        if "youtube" in rec["posts"] or "youtube" in rec.get("due_by", {}) or rec.get("youtube_skipped"):
-            continue
-        if v.get("youtube", True) is False or rec.get("youtube_failed", 0) > retries:
-            continue
-        if now - first_post(rec) < min_age:
-            continue
-        title = v.get("youtube_title_short") or v["youtube_title"]
-        if len(title) >= 40:
-            print(f"  (YouTube pick skips {v['id']}: title is {len(title)} chars, needs youtube_title_short under 40)")
-            continue
-        pool.append((pick_score(rec), first_post(rec), v, rec))
-    have_stats = any(sc > 0 for sc, *_ in pool)
-    def rank(item):
-        sc, first, v, rec = item
-        if have_stats:
-            return (-sc, first)
-        return (lane_of[v["id"]] is not None, first)  # no stats: D's oldest first, then the oldest of ours
-    pool.sort(key=rank)
+    pool, have_stats = youtube_pool(queue, state, now)
     if pool:
         print("\nYouTube pick pool (" + ("score = TikTok+IG views + 3 likes + 5 comments + 10 shares + 10 saves" if have_stats
               else "no TikTok/IG stats yet: oldest of D's queue first") + "):")
@@ -440,6 +450,7 @@ def main():
             print(f"  {v['id']:<32} score {sc:>7.0f}   on TikTok/IG since {first:%Y-%m-%d}")
     booked = [dt.datetime.fromisoformat(svc_due(x, "youtube").replace("Z", "+00:00"))
               for x in state["scheduled"].values() if "youtube" in x["posts"] or "youtube" in x.get("due_by", {})]
+    booked += [dt.datetime.fromisoformat(due.replace("Z", "+00:00")) for due in manual]
     if not yt_auto:
         print("\nYouTube is paused (settings.youtube_auto = false): nothing sent to Buffer for YouTube")
     for add in range(2 if yt_auto else 0):  # today, then tomorrow (Toronto)
