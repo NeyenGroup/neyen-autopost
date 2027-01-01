@@ -1,5 +1,5 @@
 {
-  "ideas_left": 102,
+  "ideas_left": 101,
   "settings": {
     "post_time_utc": "22:00",
     "_post_time_note": "22:00 UTC = 5:00 pm Toronto (EST). Change to 21:00 during daylight time if you want to keep 5 pm.",
@@ -621,15 +621,15 @@
       "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
     },
     {
-      "id": "48-buried-roof-vents",
-      "file": "BuriedVent_3d",
-      "youtube_title": "Did Insulation Bury Your Roof Vents?",
-      "caption": "Can attic insulation block your roof vents?\n\nYes. Many roofs pull air in through small vents under the roof edge (soffit vents) and let it out up high. If insulation covers the low ones, damp air from the house can get stuck in the attic, freeze on the cold boards, and in time rot them.\n\nWhat to check this winter:\n• can you see daylight or a clear path at the roof edge?\n• is there a plastic or cardboard chute (a baffle) holding the insulation back?\n• any frost or dark stains on the boards?\n\nSome attics are built without soffit vents, so ask a pro before changing anything.\n\nSource for the mistake: ENERGY STAR, About Attic Ventilation. (Dev is a made-up example.)\n\nSend this to someone who just insulated their attic.",
-      "extra_tags": "#attic #insulation",
+      "id": "54-two-basement-windows",
+      "file": "Egress_3d",
+      "youtube_title": "Which Window Can You Climb Out Of?",
+      "caption": "Basement bedroom window size in Ontario: is yours big enough to climb out of?\n\nOpen it all the way and measure the gap, not the glass:\n• the opening: at least 0.35 m² (3.8 sq ft)\n• no side under 380 mm (15 in)\n• opens from inside without tools\n• window well: 550 mm (about 22 in) clear in front\n\n15 x 15 in only gives you 1.6 sq ft, so it has to pass both tests.\n\nThis is the Ontario Building Code rule for a floor with a bedroom. A door straight outside on that floor can count instead. Older homes and rentals can have other rules, so ask your city before you build or rent.\n\nSource: City of Ottawa, Egress Windows advisory (Aug 2025). (Omar is a made-up example.)\n\nSend this to someone who sleeps in a basement.",
+      "extra_tags": "#basement #firesafety",
       "lane": "growth",
-      "cover_ms": 50,
-      "test": "clock + source named on screen (Suggestions row 62): 1-week views and watch vs medians",
-      "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
+      "cover_ms": 930,
+      "test": "'two of the same, one is wrong', weekly slot (after #15b, #43, #45): 48 h Instagram views, 3x median = keep it weekly; sends",
+      "_batch": "BATCH25 (2026-12-31), all-3D, pacing C."
     },
     {
       "id": "53-three-spots-before-thaw",
@@ -654,15 +654,37 @@
       "_batch": "BATCH24 (2026-12-31), all-3D, pacing C."
     },
     {
-      "id": "54-two-basement-windows",
-      "file": "Egress_3d",
-      "youtube_title": "Which Window Can You Climb Out Of?",
-      "caption": "Basement bedroom window size in Ontario: is yours big enough to climb out of?\n\nOpen it all the way and measure the gap, not the glass:\n• the opening: at least 0.35 m² (3.8 sq ft)\n• no side under 380 mm (15 in)\n• opens from inside without tools\n• window well: 550 mm (about 22 in) clear in front\n\n15 x 15 in only gives you 1.6 sq ft, so it has to pass both tests.\n\nThis is the Ontario Building Code rule for a floor with a bedroom. A door straight outside on that floor can count instead. Older homes and rentals can have other rules, so ask your city before you build or rent.\n\nSource: City of Ottawa, Egress Windows advisory (Aug 2025). (Omar is a made-up example.)\n\nSend this to someone who sleeps in a basement.",
-      "extra_tags": "#basement #firesafety",
+      "id": "48-buried-roof-vents",
+      "file": "BuriedVent_3d",
+      "youtube_title": "Did Insulation Bury Your Roof Vents?",
+      "caption": "Can attic insulation block your roof vents?\n\nYes. Many roofs pull air in through small vents under the roof edge (soffit vents) and let it out up high. If insulation covers the low ones, damp air from the house can get stuck in the attic, freeze on the cold boards, and in time rot them.\n\nWhat to check this winter:\n• can you see daylight or a clear path at the roof edge?\n• is there a plastic or cardboard chute (a baffle) holding the insulation back?\n• any frost or dark stains on the boards?\n\nSome attics are built without soffit vents, so ask a pro before changing anything.\n\nSource for the mistake: ENERGY STAR, About Attic Ventilation. (Dev is a made-up example.)\n\nSend this to someone who just insulated their attic.",
+      "extra_tags": "#attic #insulation",
+      "lane": "growth",
+      "cover_ms": 50,
+      "test": "clock + source named on screen (Suggestions row 62): 1-week views and watch vs medians",
+      "_batch": "BATCH22 (2026-12-26), all-3D, pacing C."
+    },
+    {
+      "id": "55-dont-carpet-wood-steps",
+      "file": "CarpetSteps_3d",
+      "youtube_title": "Don't Put Carpet on Wood Steps",
+      "caption": "Outdoor carpet on wood steps: it can hide rot until someone's foot goes through.\n\nCarpet soaks up rain and holds it against the wood. The boards stay damp, damp wood rots, and nobody sees it.\n\nIf yours are carpeted:\n• look at the boards from underneath\n• peel back a corner and press the wood\n• soft or crumbly? Stay off it and call a pro\n• taking the carpet off lets the wood dry, and lets you check it\n\nSource: home inspection course material on exterior steps and landings. (Grace is a made-up example. The water is drawn thicker than in real life.)\n\nSend this to someone who has carpet on their back steps.",
+      "extra_tags": "#deck #woodrot",
       "lane": "growth",
       "cover_ms": 930,
-      "test": "'two of the same, one is wrong', weekly slot (after #15b, #43, #45): 48 h Instagram views, 3x median = keep it weekly; sends",
-      "_batch": "BATCH25 (2026-12-31), all-3D, pacing C."
+      "test": "pattern-interrupt opening, angle: from underneath (D, 2027-01-01) + 'Don't ___' shape (#34, #52): 48 h views vs the 14-day story median, 2-3 s hold; saves",
+      "_batch": "BATCH26 (2027-01-01), all-3D, pacing C."
+    },
+    {
+      "id": "56-two-garages",
+      "file": "TwoGarages_3d",
+      "youtube_title": "Which Garage Leaks Into the House?",
+      "caption": "Garage door to house: is yours keeping car exhaust out?\n\nOntario's building code wants two things from the door between an attached garage and the home:\n• it fits tight, with weatherstripping all the way around\n• it closes by itself\n\nTest it tonight: open it, let go, and see if it shuts. Then look for daylight around the edges and gaps around pipes in that wall.\n\nNever warm up the car in the garage, even with a good door. Carbon monoxide has no smell, so keep your CO alarms working too.\n\nThe rule is written for new work, so an older house may not have this. It's still worth fixing.\n\nSources: Ontario Building Code 2024 (9.10.13.15 and 9.10.9.18), ontario.ca, Health Canada. (Ray is a made-up example. The smoke is drawn darker than in real life.)\n\nSend this to someone who has an attached garage.",
+      "extra_tags": "#garage #carbonmonoxide",
+      "lane": "growth",
+      "cover_ms": 930,
+      "test": "pattern-interrupt opening, angle: straight top-down (D, 2027-01-01) + 'two of the same, one is wrong' weekly slot: 48 h Instagram views (3x median), sends; also fumes made visible vs #31 (67 TikTok)",
+      "_batch": "BATCH26 (2027-01-01), all-3D, pacing C."
     }
   ]
 }
